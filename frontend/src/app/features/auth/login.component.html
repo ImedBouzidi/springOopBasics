@@ -1,0 +1,95 @@
+<div class="login">
+  <section class="login__brand">
+    <div class="login__brand-head">
+      <div class="login__emblem">CC</div>
+      <div>
+        <p class="login__eyebrow">République · Système de commandement</p>
+        <h1>Command Center</h1>
+      </div>
+    </div>
+
+    <div class="login__pitch">
+      <h2>Gestion militaire<br>sous contrôle.</h2>
+      <p>
+        Bases, unités, effectifs, missions et affectations. Une API Spring Boot
+        sécurisée par JWT, un front Angular 19 réactif.
+      </p>
+    </div>
+
+    <ul class="login__features">
+      <li><span>01</span> Authentification JWT stateless</li>
+      <li><span>02</span> Rôles ADMIN et OFFICIER</li>
+      <li><span>03</span> Jeton expirant, logout révocable</li>
+    </ul>
+
+    <p class="login__stack">Java 17 · Spring Boot 4 · Spring Security · Angular 19</p>
+  </section>
+
+  <section class="login__panel">
+    <form class="login-card" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="login-card__head">
+        <span class="badge badge--dark">Accès sécurisé</span>
+        <h2>Connexion</h2>
+        <p>Identifiez-vous pour accéder au théâtre d’opérations.</p>
+      </div>
+
+      @if (expired) {
+        <div class="alert alert--info">
+          Votre session a expiré ou a été révoquée. Reconnectez-vous.
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="alert alert--danger">{{ errorMessage() }}</div>
+      }
+
+      <div class="field">
+        <label for="username">Nom d’utilisateur</label>
+        <input id="username" formControlName="username" autocomplete="username"
+               placeholder="admin" autofocus>
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <span class="field__error">Le nom d’utilisateur est obligatoire.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <div class="password-row">
+          <input id="password" formControlName="password" autocomplete="current-password"
+                 [type]="showPassword() ? 'text' : 'password'" placeholder="••••••••">
+          <button type="button" class="password-toggle" (click)="showPassword.set(!showPassword())"
+                  [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+            {{ showPassword() ? 'Masquer' : 'Afficher' }}
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="field__error">Le mot de passe est obligatoire.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn--primary login-card__submit" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spinner"></span> Vérification…
+        } @else {
+          Se connecter
+        }
+      </button>
+
+      <div class="login-card__demo">
+        <p>Comptes de démonstration</p>
+        <div class="row">
+          <button type="button" class="btn btn--sm" (click)="fillDemo('admin', 'Admin@2026')">
+            admin · Administrateur
+          </button>
+          <button type="button" class="btn btn--sm" (click)="fillDemo('officier', 'Officier@2026')">
+            officier · Officier
+          </button>
+        </div>
+        <p class="login-card__hint">
+          Les mots de passe sont hachés en BCrypt côté serveur. Ce sont des comptes
+          de démonstration : à remplacer en production.
+        </p>
+      </div>
+    </form>
+  </section>
+</div>

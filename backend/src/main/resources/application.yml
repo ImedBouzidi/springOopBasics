@@ -1,0 +1,110 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: military-management
+
+  # ---------------------------------------------------------------------------
+  # Base de données de démonstration : H2 en mémoire.
+  # Pour PostgreSQL, activez le profil "postgres" (docker compose) :
+  #   ./manage.sh start --postgres
+  # ou le profil "prod" (seeder désactivé) :
+  #   SPRING_PROFILES_ACTIVE=prod mvn spring-boot:run
+  # ---------------------------------------------------------------------------
+  datasource:
+    url: jdbc:h2:mem:military;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    open-in-view: false          # pas de session ouverte pendant la sérialisation JSON
+    hibernate:
+      ddl-auto: create-drop      # démo uniquement ; en prod : validate + Flyway
+    properties:
+      hibernate:
+        format_sql: true
+        # generate_statistics: true   # décommentez pour compter les requêtes (N+1)
+    show-sql: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jackson:
+    default-property-inclusion: non_null
+
+# ---------------------------------------------------------------------------
+# Configuration métier (externalisée : jamais de secret dans le code).
+# ---------------------------------------------------------------------------
+app:
+  seed:
+    enabled: true
+  cors:
+    allowed-origins: "http://localhost:4200"
+  security:
+    # Comptes de démonstration admin / officier créés au démarrage.
+    demo-users:
+      enabled: true
+    jwt:
+      issuer: military-management
+      # Clé HMAC Base64 (>= 256 bits). En production : JWT_SECRET=... en variable d'environnement.
+      secret: ${JWT_SECRET:bWlsaXRhcnktbWFuYWdlbWVudC1kZW1vLWp3dC1zZWNyZXQtY2hhbmdlLW1lLTIwMjYh}
+      access-token-ttl: PT8H
+
+logging:
+  level:
+    com.military.management: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.security: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/military}
+    username: ${DB_USER:military}
+    password: ${DB_PASSWORD:military}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+
+app:
+  seed:
+    enabled: false
+
+---
+# ---------------------------------------------------------------------------
+# Profil PostgreSQL (docker compose fourni à la racine).
+#   SPRING_PROFILES_ACTIVE=postgres ./manage.sh start --postgres
+# Le seeder reste actif : pratique pour une démo avec une vraie base.
+# ---------------------------------------------------------------------------
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/military}
+    username: ${DB_USER:military}
+    password: ${DB_PASSWORD:military}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}

@@ -1,0 +1,420 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Missions opérationnelles</h1>
+      <p class="page-subtitle">
+        Chaque mission est une entité qui protège son cycle de vie : on ne démarre pas une
+        mission vide, on n’annule pas une mission terminée. Les affectations sont une relation
+        <span class="mono">&#64;ManyToMany LAZY</span> chargée uniquement sur la fiche détaillée.
+      </p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn--primary" (click)="openCreate()">+ Nouvelle mission</button>
+    </div>
+  </header>
+
+  <section class="grid grid--4">
+    <article class="card stat-card">
+      <p class="stat-card__label">Missions</p>
+      <p class="stat-card__value">{{ totals().total }}</p>
+      <p class="stat-card__hint">toutes catégories</p>
+    </article>
+    <article class="card stat-card">
+      <p class="stat-card__label">En cours</p>
+      <p class="stat-card__value">{{ totals().running }}</p>
+      <p class="stat-card__hint">opérations actives</p>
+    </article>
+    <article class="card stat-card">
+      <p class="stat-card__label">Planifiées</p>
+      <p class="stat-card__value">{{ totals().planned }}</p>
+      <p class="stat-card__hint">en attente de départ</p>
+    </article>
+    <article class="card stat-card">
+      <p class="stat-card__label">Affectations</p>
+      <p class="stat-card__value">{{ totals().assigned }}</p>
+      <p class="stat-card__hint">militaires engagés</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <div class="field">
+        <label for="mission-unit-filter">Filtrer par unité</label>
+        <select id="mission-unit-filter" [formControl]="unitFilter">
+          <option [ngValue]="null">Toutes les unités</option>
+          @for (unit of units(); track unit.id) {
+            <option [ngValue]="unit.id">{{ unit.code }} — {{ unit.name }}</option>
+          }
+        </select>
+      </div>
+      <p class="small muted mt-1">
+        Le tri par priorité est fait en base : <span class="mono">order by m.priority desc</span>.
+      </p>
+    </div>
+  </section>
+
+  @if (loading()) {
+    <div class="card loading-row"><span class="spinner"></span> Chargement des opérations…</div>
+  } @else if (missions().length === 0) {
+    <div class="empty-state">
+      <strong>Aucune mission</strong>
+      <span>Planifiez une première opération pour voir le cycle de vie complet.</span>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Mission</th>
+            <th>Unité</th>
+            <th>Priorité</th>
+            <th>Statut</th>
+            <th>Dates</th>
+            <th>Effectif</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (mission of missions(); track mission.id) {
+            <tr>
+              <td class="mono">{{ mission.code }}</td>
+              <td>
+                <div class="cell-primary">{{ mission.title }}</div>
+                <div class="cell-muted">{{ mission.assignedCount }} affecté(s)</div>
+              </td>
+              <td>
+                <div>{{ mission.unitName }}</div>
+                <div class="cell-muted mono">{{ mission.unitCode }}</div>
+              </td>
+              <td><span [class]="priorityClass(mission.priority)">{{ mission.priorityLabel }}</span></td>
+              <td><span [class]="statusClass(mission.status)">{{ mission.statusLabel }}</span></td>
+              <td class="small">
+                {{ formatDate(mission.startDate) }} → {{ formatDate(mission.endDate) }}
+              </td>
+              <td>{{ mission.assignedCount }}</td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn btn--sm" (click)="view(mission)">Détail</button>
+                  <button type="button" class="btn btn--sm btn--danger" (click)="askDelete(mission)">Suppr.</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+<!-- ============================================================ Détail mission -->
+@if (selected(); as mission) {
+  <div class="modal-backdrop" (click)="closeDetail()">
+    <section class="modal modal--wide" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>{{ mission.title }}</h2>
+          <p>{{ mission.code }} · {{ mission.unitCode }} — {{ mission.unitName }}</p>
+        </div>
+        <button type="button" class="modal__close" (click)="closeDetail()" aria-label="Fermer">×</button>
+      </header>
+
+      <div class="modal__body">
+        <div class="row">
+          <span [class]="statusClass(mission.status)">{{ mission.statusLabel }}</span>
+          <span [class]="priorityClass(mission.priority)">{{ mission.priorityLabel }}</span>
+          <span class="badge badge--neutral">{{ mission.assignedPersonnel.length }} affecté(s)</span>
+        </div>
+
+        @if (mission.description) {
+          <p class="mission-description">{{ mission.description }}</p>
+        }
+
+        <dl class="detail-list mt-2">
+          <div><dt>Début</dt><dd>{{ formatDate(mission.startDate) }}</dd></div>
+          <div><dt>Fin</dt><dd>{{ formatDate(mission.endDate) }}</dd></div>
+          <div><dt>Unité</dt><dd>{{ mission.unitName }}</dd></div>
+          <div><dt>Version JPA</dt><dd class="mono">{{ mission.version }}</dd></div>
+        </dl>
+
+        @if (mission.cancellationReason) {
+          <div class="alert alert--danger mt-2">
+            <strong>Motif d’annulation :</strong> {{ mission.cancellationReason }}
+          </div>
+        }
+
+        <div class="card__head mt-2">
+          <div>
+            <h3 class="card__title">Personnel affecté</h3>
+            <p class="card__subtitle">
+              Relation N-N. Chargée via <span class="mono">&#64;EntityGraph</span> sur la fiche détaillée.
+            </p>
+          </div>
+          @if (mission.status === 'PLANIFIEE') {
+            <button type="button" class="btn btn--sm btn--accent" (click)="openAssign(mission)">
+              + Affecter
+            </button>
+          }
+        </div>
+
+        @if (mission.assignedPersonnel.length === 0) {
+          <div class="empty-state">
+            <strong>Aucun militaire affecté</strong>
+            <span>Une mission sans personnel ne peut pas démarrer.</span>
+          </div>
+        } @else {
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Matricule</th>
+                  <th>Militaire</th>
+                  <th>Grade</th>
+                  <th>Unité</th>
+                  <th class="actions">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (person of mission.assignedPersonnel; track person.id) {
+                  <tr>
+                    <td class="mono">{{ person.matricule }}</td>
+                    <td class="cell-primary">{{ person.fullName }}</td>
+                    <td>{{ person.rankLabel }}</td>
+                    <td class="mono">{{ person.unitCode }}</td>
+                    <td>
+                      <div class="actions">
+                        @if (mission.status === 'PLANIFIEE') {
+                          <button type="button" class="btn btn--sm btn--danger"
+                                  [disabled]="busy()" (click)="unassign(mission, person)">
+                            Retirer
+                          </button>
+                        } @else {
+                          <span class="cell-muted">Verrouillé</span>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+
+      <footer class="modal__foot">
+        @if (mission.status === 'PLANIFIEE') {
+          <button type="button" class="btn btn--primary" [disabled]="busy()" (click)="startMission(mission)">
+            {{ busy() ? 'Démarrage…' : 'Démarrer la mission' }}
+          </button>
+          <button type="button" class="btn btn--danger" [disabled]="busy()" (click)="openCancel(mission)">
+            Annuler la mission
+          </button>
+        }
+        @if (mission.status === 'EN_COURS') {
+          <button type="button" class="btn btn--primary" [disabled]="busy()" (click)="completeMission(mission)">
+            {{ busy() ? 'Clôture…' : 'Terminer la mission' }}
+          </button>
+          <button type="button" class="btn btn--danger" [disabled]="busy()" (click)="openCancel(mission)">
+            Annuler la mission
+          </button>
+        }
+        <button type="button" class="btn" (click)="closeDetail()">Fermer</button>
+      </footer>
+    </section>
+  </div>
+}
+
+<!-- ============================================================ Création -->
+@if (formOpen()) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <section class="modal modal--wide" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Nouvelle mission</h2>
+          <p>Le code est stable. Une mission démarre toujours au statut « Planifiée ».</p>
+        </div>
+        <button type="button" class="modal__close" (click)="closeForm()" aria-label="Fermer">×</button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="mission-code">Code</label>
+              <input id="mission-code" formControlName="code" placeholder="M-2026-06">
+              @if (fieldError('code')) {
+                <span class="field__error">{{ fieldError('code') }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="mission-priority">Priorité</label>
+              <select id="mission-priority" formControlName="priority">
+                @for (priority of priorities; track priority) {
+                  <option [value]="priority">{{ priorityLabels[priority] }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="mission-title">Titre</label>
+              <input id="mission-title" formControlName="title" placeholder="Opération Aube Claire">
+              @if (fieldError('title')) {
+                <span class="field__error">{{ fieldError('title') }}</span>
+              }
+            </div>
+
+            <div class="field full">
+              <label for="mission-description">Description</label>
+              <textarea id="mission-description" formControlName="description"
+                        placeholder="Objectif, zone, contraintes…"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="mission-start">Date de début</label>
+              <input id="mission-start" type="date" formControlName="startDate">
+            </div>
+
+            <div class="field">
+              <label for="mission-end">Date de fin</label>
+              <input id="mission-end" type="date" formControlName="endDate">
+            </div>
+
+            <div class="field full">
+              <label for="mission-unit">Unité</label>
+              <select id="mission-unit" formControlName="unitId">
+                <option [ngValue]="null" disabled>Choisir une unité…</option>
+                @for (unit of units(); track unit.id) {
+                  <option [ngValue]="unit.id">{{ unit.code }} — {{ unit.name }}</option>
+                }
+              </select>
+              @if (fieldError('unitId')) {
+                <span class="field__error">{{ fieldError('unitId') }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <footer class="modal__foot">
+          <button type="button" class="btn" (click)="closeForm()">Annuler</button>
+          <button type="submit" class="btn btn--primary" [disabled]="saving()">
+            {{ saving() ? 'Création…' : 'Créer la mission' }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+}
+
+<!-- ============================================================ Affectation -->
+@if (assignOpen()) {
+  <div class="modal-backdrop" (click)="closeAssign()">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Affecter du personnel</h2>
+          <p>Maximum 10 personnes par mission. Seul le personnel actif est déployable.</p>
+        </div>
+        <button type="button" class="modal__close" (click)="closeAssign()" aria-label="Fermer">×</button>
+      </header>
+
+      <div class="modal__body">
+        <div class="field">
+          <label for="assign-search">Rechercher</label>
+          <input id="assign-search" [value]="personnelSearch()" (input)="onPersonnelSearch($event)"
+                 placeholder="Nom, matricule ou unité…">
+        </div>
+
+        <div class="assign-list mt-2">
+          @for (person of filteredPersonnel(); track person.id) {
+            <label class="assign-item" [class.assign-item--selected]="isPersonnelSelected(person.id)">
+              <input type="checkbox"
+                     [checked]="isPersonnelSelected(person.id)"
+                     (change)="togglePersonnel(person.id)">
+              <span class="assign-item__main">
+                <strong>{{ person.rankLabel }} {{ person.fullName }}</strong>
+                <span class="cell-muted">{{ person.matricule }} · {{ person.unitCode }} · {{ person.category }}</span>
+              </span>
+              <span [class]="person.active ? 'badge badge--green' : 'badge badge--red'">
+                {{ person.active ? 'Actif' : 'Inactif' }}
+              </span>
+            </label>
+          } @empty {
+            <div class="empty-state">
+              <strong>Aucun militaire disponible</strong>
+              <span>Tous les militaires correspondants sont déjà affectés ou le filtre est trop strict.</span>
+            </div>
+          }
+        </div>
+
+        <p class="small muted mt-2">
+          {{ selectedPersonnelIds().length }} sélectionné(s).
+          L’API vérifiera la règle métier et renverra un HTTP 409 en cas de conflit.
+        </p>
+      </div>
+
+      <footer class="modal__foot">
+        <button type="button" class="btn" (click)="closeAssign()">Annuler</button>
+        <button type="button" class="btn btn--primary"
+                [disabled]="assigning() || selectedPersonnelIds().length === 0"
+                (click)="confirmAssign()">
+          {{ assigning() ? 'Affectation…' : 'Affecter la sélection' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}
+
+<!-- ============================================================ Annulation -->
+@if (cancelOpen() && cancelTarget(); as mission) {
+  <div class="modal-backdrop" (click)="closeCancel()">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Annuler {{ mission.code }}</h2>
+          <p>Le motif est obligatoire et restera visible sur la fiche.</p>
+        </div>
+        <button type="button" class="modal__close" (click)="closeCancel()" aria-label="Fermer">×</button>
+      </header>
+
+      <div class="modal__body">
+        <div class="field">
+          <label for="cancel-reason">Motif</label>
+          <textarea id="cancel-reason" [formControl]="cancelReason"
+                    placeholder="Conditions météo, repli stratégique…"></textarea>
+          @if (cancelReason.touched && cancelReason.invalid) {
+            <span class="field__error">Le motif est obligatoire.</span>
+          }
+        </div>
+      </div>
+
+      <footer class="modal__foot">
+        <button type="button" class="btn" (click)="closeCancel()">Retour</button>
+        <button type="button" class="btn btn--danger" [disabled]="busy()" (click)="confirmCancel()">
+          {{ busy() ? 'Annulation…' : 'Confirmer l’annulation' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}
+
+<!-- ============================================================ Suppression -->
+@if (deleteTarget(); as target) {
+  <div class="modal-backdrop" (click)="deleteTarget.set(null)">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Supprimer {{ target.code }} ?</h2>
+          <p>La mission et ses affectations seront retirées. Action définitive.</p>
+        </div>
+        <button type="button" class="modal__close" (click)="deleteTarget.set(null)" aria-label="Fermer">×</button>
+      </header>
+      <footer class="modal__foot">
+        <button type="button" class="btn" (click)="deleteTarget.set(null)">Annuler</button>
+        <button type="button" class="btn btn--danger" [disabled]="deleting()" (click)="confirmDelete()">
+          {{ deleting() ? 'Suppression…' : 'Supprimer' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}

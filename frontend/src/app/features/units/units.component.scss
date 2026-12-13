@@ -1,0 +1,10 @@
+:host {
+  display: block;
+}
+
+/* La page Unités réutilise le design system global. Ce fichier reste volontairement
+   léger : seules les nuances propres à l'écran sont définies ici. */
+
+.data-table td:first-child {
+  white-space: nowrap;
+}

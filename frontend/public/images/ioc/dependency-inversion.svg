@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Le contrôleur dépend de l’interface PersonnelService, derrière laquelle plusieurs implémentations sont interchangeables</title>
+  <defs>
+    <linearGradient id="inversion" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243020"/>
+      <stop offset="1" stop-color="#455638"/>
+    </linearGradient>
+    <style>
+      .flow { animation: flow 3s ease-in-out infinite; }
+      .glow { animation: glow 3s ease-in-out infinite; }
+      .link { stroke-dasharray: 4 8; animation: dash 1.6s linear infinite; }
+      .ring-a { animation: activeA 6s ease-in-out infinite; }
+      .ring-b { animation: activeB 6s ease-in-out infinite; }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(34px); opacity: 0; }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: 0.28; }
+        50% { opacity: 0.7; }
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes activeA {
+        0%, 40% { opacity: 1; }
+        52%, 92% { opacity: 0.12; }
+        100% { opacity: 1; }
+      }
+      @keyframes activeB {
+        0%, 40% { opacity: 0.12; }
+        52%, 92% { opacity: 1; }
+        100% { opacity: 0.12; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .glow, .link, .ring-a, .ring-b { animation: none; }
+        .ring-a, .ring-b { opacity: 0.85; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#inversion)"/>
+  <path d="M34 44h652M34 318h652" stroke="#D9E1C5" stroke-opacity=".16" stroke-dasharray="3 9"/>
+  <circle cx="617" cy="62" r="104" fill="#C9D6A4" fill-opacity=".07"/>
+
+  <rect x="34" y="108" width="184" height="132" rx="14" fill="#F7F4EA"/>
+  <text x="50" y="134" fill="#8C9183" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">CONTRÔLEUR REST</text>
+  <text x="50" y="161" fill="#252E20" font-family="monospace" font-size="12.5" font-weight="700">PersonnelController</text>
+  <path d="M50 176h152" stroke="#E2DDCF" stroke-width="2"/>
+  <text x="50" y="197" fill="#4F5548" font-family="Arial,sans-serif" font-size="10">dépend de l’interface</text>
+  <rect x="50" y="206" width="112" height="22" rx="11" fill="#E8EDDC"/>
+  <text x="64" y="221" fill="#415033" font-family="monospace" font-size="8.5" font-weight="700">&#64;RestController</text>
+
+  <path d="M222 174h30" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round"/>
+  <path d="m244 166 9 8-9 8" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="226" cy="174" r="5" fill="#EAF1E4"/>
+
+  <rect class="glow" x="260" y="90" width="210" height="180" rx="22" fill="none" stroke="#C9D6A4" stroke-width="2"/>
+  <rect x="266" y="96" width="198" height="168" rx="16" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="284" y="122" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">INTERFACE</text>
+  <text x="284" y="148" fill="#fff" font-family="monospace" font-size="14" font-weight="700">PersonnelService</text>
+  <path d="M284 160h164" stroke="#D9E1C5" stroke-opacity=".18" stroke-width="2"/>
+  <g font-family="monospace" font-size="10.5" fill="#E7E0CF">
+    <text x="284" y="184">list(page, size, ...)</text>
+    <text x="284" y="206">get(id)</text>
+    <text x="284" y="228">promote(id, policy)</text>
+    <text x="284" y="250">delete(id)</text>
+  </g>
+
+  <g class="link" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round">
+    <path d="M464 158c22 0 26-40 50-40"/>
+    <path d="M464 202c22 0 26 40 50 40"/>
+  </g>
+  <path d="m506 110 10 8-10 8" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m506 234 10 8-10 8" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="ring-a" x="512" y="68" width="180" height="100" rx="16" fill="none" stroke="#A8B97D" stroke-width="2.5"/>
+  <rect class="ring-b" x="512" y="192" width="180" height="100" rx="16" fill="none" stroke="#A8B97D" stroke-width="2.5"/>
+
+  <rect x="520" y="76" width="164" height="84" rx="12" fill="#F7F4EA"/>
+  <rect x="520" y="76" width="7" height="84" rx="3.5" fill="#A8B97D"/>
+  <text x="538" y="98" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.1">PRODUCTION</text>
+  <text x="538" y="118" fill="#252E20" font-family="monospace" font-size="10.5" font-weight="700">PersonnelServiceImpl</text>
+  <text x="538" y="137" fill="#72865A" font-family="monospace" font-size="9">&#64;Service</text>
+
+  <rect x="520" y="200" width="164" height="84" rx="12" fill="#F7F4EA"/>
+  <rect x="520" y="200" width="7" height="84" rx="3.5" fill="#72865A"/>
+  <text x="538" y="222" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.1">TEST</text>
+  <text x="538" y="242" fill="#252E20" font-family="monospace" font-size="10.5" font-weight="700">MockPersonnelService</text>
+  <text x="538" y="261" fill="#72865A" font-family="monospace" font-size="9">mock</text>
+
+  <text x="360" y="300" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LE CONTRÔLEUR NE CONNAÎT QUE LE CONTRAT</text>
+</svg>

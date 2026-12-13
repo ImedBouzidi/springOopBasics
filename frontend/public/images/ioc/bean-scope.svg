@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Trois requêtes réutilisent la même instance singleton du service, sans conserver d’état entre elles</title>
+  <defs>
+    <linearGradient id="scope" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .req-top { animation: reqTop 3.6s ease-in-out infinite; }
+      .req-mid { animation: reqMid 3.6s ease-in-out 0.6s infinite; }
+      .req-bot { animation: reqBot 3.6s ease-in-out 1.2s infinite; }
+      .req-link { animation: reqLink 2.8s ease-in-out infinite; }
+      .pulse { animation: pulse 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .halo { animation: halo 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .spin { animation: spin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .wire { stroke-dasharray: 4 8; animation: dash 1.8s linear infinite; }
+      .badge { animation: badge 3.6s ease-in-out infinite; }
+      @keyframes reqTop {
+        0% { transform: translate(0, 0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translate(56px, 32px); opacity: 0; }
+      }
+      @keyframes reqMid {
+        0% { transform: translate(0, 0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translate(64px, 0); opacity: 0; }
+      }
+      @keyframes reqBot {
+        0% { transform: translate(0, 0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translate(56px, -32px); opacity: 0; }
+      }
+      @keyframes reqLink {
+        0% { transform: translate(0, 0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translate(34px, 0); opacity: 0; }
+      }
+      @keyframes pulse {
+        0%, 20% { transform: scale(1); }
+        30% { transform: scale(1.035); }
+        45%, 100% { transform: scale(1); }
+      }
+      @keyframes halo {
+        0%, 100% { opacity: 0.16; }
+        50% { opacity: 0.34; }
+      }
+      @keyframes spin {
+        to { stroke-dashoffset: -120; }
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes badge {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .req-top, .req-mid, .req-bot, .req-link, .pulse, .halo, .spin, .wire, .badge { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#scope)"/>
+  <circle cx="614" cy="48" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="66" cy="326" r="108" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <g font-family="Arial,sans-serif">
+    <rect x="30" y="54" width="150" height="52" rx="10" fill="#F7F4EA" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="44" y="76" fill="#8C9183" font-size="8.5" font-weight="700" letter-spacing="1">REQUÊTE 01</text>
+    <text x="44" y="94" fill="#4F5548" font-size="9.5">appel du contrôleur</text>
+
+    <rect x="30" y="148" width="150" height="52" rx="10" fill="#F7F4EA" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="44" y="170" fill="#8C9183" font-size="8.5" font-weight="700" letter-spacing="1">REQUÊTE 02</text>
+    <text x="44" y="188" fill="#4F5548" font-size="9.5">appel du contrôleur</text>
+
+    <rect x="30" y="242" width="150" height="52" rx="10" fill="#F7F4EA" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="44" y="264" fill="#8C9183" font-size="8.5" font-weight="700" letter-spacing="1">REQUÊTE 03</text>
+    <text x="44" y="282" fill="#4F5548" font-size="9.5">appel du contrôleur</text>
+  </g>
+
+  <g class="wire" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M180 80c30 0 52 22 72 44"/>
+    <path d="M180 174h72"/>
+    <path d="M180 268c30 0 52-22 72-44"/>
+  </g>
+  <path d="m244 116 9 8-9 8" stroke="#72865A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m244 166 9 8-9 8" stroke="#72865A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m244 216 9 8-9 8" stroke="#72865A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle class="req-top" cx="188" cy="84" r="5" fill="#4F7A3F"/>
+  <circle class="req-mid" cx="188" cy="174" r="5" fill="#4F7A3F"/>
+  <circle class="req-bot" cx="188" cy="264" r="5" fill="#4F7A3F"/>
+
+  <circle class="halo" cx="362" cy="182" r="104" fill="#A8B97D" fill-opacity=".28"/>
+  <rect x="264" y="106" width="196" height="152" rx="16" fill="#fff" stroke="#72865A" stroke-width="2"/>
+  <text x="282" y="132" fill="#8C9183" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4">BEAN SPRING</text>
+  <text x="282" y="157" fill="#252E20" font-family="monospace" font-size="12.5" font-weight="700">PersonnelServiceImpl</text>
+  <path d="M282 168h160" stroke="#E2DDCF" stroke-width="2"/>
+  <text x="282" y="190" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".9">PORTÉE : SINGLETON</text>
+  <rect x="282" y="200" width="104" height="26" rx="13" fill="#EAF1E4"/>
+  <circle class="pulse" cx="297" cy="213" r="4" fill="#4F7A3F"/>
+  <text x="308" y="217" fill="#3D6130" font-family="Arial,sans-serif" font-size="8.5" font-weight="700">sans état</text>
+  <text x="282" y="238" fill="#6C7263" font-family="Arial,sans-serif" font-size="8.5">aucune donnée de requête stockée</text>
+
+  <path d="M462 180h50" stroke="#72865A" stroke-width="3" stroke-linecap="round"/>
+  <path d="m504 172 9 8-9 8" stroke="#72865A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="req-link" cx="470" cy="180" r="5" fill="#4F7A3F"/>
+
+  <circle class="halo" cx="616" cy="180" r="62" fill="#A8B97D" fill-opacity=".22"/>
+  <circle class="spin" cx="616" cy="180" r="54" fill="none" stroke="#72865A" stroke-width="2" stroke-dasharray="6 10"/>
+  <circle cx="616" cy="180" r="44" fill="#F7F4EA" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="616" y="186" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="30" font-weight="700">1</text>
+  <text x="616" y="204" text-anchor="middle" fill="#72865A" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.4">INSTANCE</text>
+  <text x="616" y="256" text-anchor="middle" fill="#4F5548" font-family="Arial,sans-serif" font-size="9.5">partagée par toutes</text>
+  <text x="616" y="270" text-anchor="middle" fill="#4F5548" font-family="Arial,sans-serif" font-size="9.5">les requêtes</text>
+
+  <g class="badge">
+    <rect x="286" y="282" width="152" height="24" rx="12" fill="#313C29"/>
+    <text x="362" y="298" text-anchor="middle" fill="#F2EEE2" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">SANS ÉTAT PARTAGÉ</text>
+  </g>
+
+  <text x="360" y="330" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">UNE SEULE INSTANCE, AUCUN ÉTAT DE REQUÊTE</text>
+</svg>

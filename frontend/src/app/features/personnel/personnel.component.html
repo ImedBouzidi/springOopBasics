@@ -1,0 +1,369 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Personnel militaire</h1>
+      <p class="page-subtitle">
+        Recherchez, créez et faites évoluer les militaires. Chaque ligne est un DTO
+        <span class="mono">PersonnelSummaryResponse</span> : l’entité JPA ne sort jamais de l’API.
+      </p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn--primary" (click)="openCreate()">+ Nouveau militaire</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="toolbar">
+      <div class="field field--search">
+        <label for="personnel-search">Recherche</label>
+        <input id="personnel-search" [formControl]="searchControl"
+               placeholder="Nom, prénom ou matricule…">
+      </div>
+
+      <div class="field">
+        <label for="personnel-unit">Unité</label>
+        <select id="personnel-unit" [formControl]="unitFilter">
+          <option [ngValue]="null">Toutes les unités</option>
+          @for (unit of units(); track unit.id) {
+            <option [ngValue]="unit.id">{{ unit.code }} — {{ unit.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="personnel-sort">Tri</label>
+        <select id="personnel-sort" [value]="sort()" (change)="onSortChange($event)">
+          <option value="lastName,asc">Nom (A → Z)</option>
+          <option value="lastName,desc">Nom (Z → A)</option>
+          <option value="rank,asc">Grade</option>
+          <option value="baseSalary,desc">Solde de base</option>
+          <option value="matricule,asc">Matricule</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn" (click)="resetFilters()">Réinitialiser</button>
+    </div>
+  </section>
+
+  @if (loading()) {
+    <div class="card loading-row"><span class="spinner"></span> Chargement des effectifs…</div>
+  } @else if ((pageData()?.content ?? []).length === 0) {
+    <div class="empty-state">
+      <strong>Aucun militaire trouvé</strong>
+      <span>Modifiez les filtres ou créez une nouvelle fiche.</span>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Matricule</th>
+            <th>Militaire</th>
+            <th>Grade</th>
+            <th>Catégorie</th>
+            <th>Unité</th>
+            <th>Solde</th>
+            <th>Statut</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (person of pageData()?.content ?? []; track person.id) {
+            <tr>
+              <td class="mono">{{ person.matricule }}</td>
+              <td>
+                <div class="cell-primary">{{ person.fullName }}</div>
+                <div class="cell-muted">{{ person.unitName }}</div>
+              </td>
+              <td>{{ person.rankLabel }}</td>
+              <td><span [class]="categoryClass(person.category)">{{ person.category }}</span></td>
+              <td class="mono">{{ person.unitCode }}</td>
+              <td>{{ person.monthlyAllowance | currency:'EUR':'symbol':'1.0-0' }}</td>
+              <td><span [class]="badgeForActive(person.active)">{{ person.active ? 'Actif' : 'Inactif' }}</span></td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn btn--sm" (click)="view(person)" title="Voir la fiche">Voir</button>
+                  <button type="button" class="btn btn--sm" (click)="openEdit(person)" title="Modifier">Éditer</button>
+                  <button type="button" class="btn btn--sm" (click)="openPromote(person)" title="Promouvoir">Promouvoir</button>
+                  <button type="button" class="btn btn--sm" (click)="toggleActive(person)">
+                    {{ person.active ? 'Désactiver' : 'Activer' }}
+                  </button>
+                  <button type="button" class="btn btn--sm btn--danger" (click)="askDelete(person)" title="Supprimer">Suppr.</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span>
+        Page {{ (pageData()?.page ?? 0) + 1 }} / {{ totalPages() || 1 }}
+        · {{ totalElements() }} militaire(s)
+      </span>
+      <div class="pagination__buttons">
+        <button type="button" class="btn btn--sm" [disabled]="isFirst()" (click)="goToPage(page() - 1)">← Précédent</button>
+        <button type="button" class="btn btn--sm" [disabled]="isLast()" (click)="goToPage(page() + 1)">Suivant →</button>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- ============================================================ Détail -->
+@if (selected(); as person) {
+  <div class="modal-backdrop" (click)="closeDetail()">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>{{ person.rankLabel }} {{ person.fullName }}</h2>
+          <p>{{ person.matricule }} · {{ person.category }} · {{ person.unitCode }}</p>
+        </div>
+        <button type="button" class="modal__close" (click)="closeDetail()" aria-label="Fermer">×</button>
+      </header>
+
+      <div class="modal__body">
+        <div class="row">
+          <span [class]="badgeForActive(person.active)">{{ person.active ? 'Actif' : 'Inactif' }}</span>
+          <span class="badge badge--neutral">{{ person.rank }}</span>
+          @if (person.specialtyLabel) {
+            <span class="badge badge--blue">{{ person.specialtyLabel }}</span>
+          }
+          @if (person.commandLevel) {
+            <span class="badge badge--dark">Commandement {{ person.commandLevel }}</span>
+          }
+          @if (person.staffOfficer) {
+            <span class="badge badge--amber">État-major</span>
+          }
+        </div>
+
+        <hr class="divider">
+
+        <dl class="detail-list">
+          <div><dt>Unité</dt><dd>{{ person.unitName }} ({{ person.unitCode }})</dd></div>
+          <div><dt>Base</dt><dd>{{ person.baseName }}</dd></div>
+          <div><dt>Solde de base</dt><dd>{{ person.baseSalary | currency:'EUR':'symbol':'1.2-2' }}</dd></div>
+          <div><dt>Solde mensuelle</dt><dd>{{ person.monthlyAllowance | currency:'EUR':'symbol':'1.2-2' }}</dd></div>
+          <div><dt>Version JPA</dt><dd class="mono">{{ person.version }} (verrouillage optimiste)</dd></div>
+          @if (person.equipmentSerial) {
+            <div>
+              <dt>Équipement</dt>
+              <dd>{{ person.equipmentType }} · {{ person.equipmentSerial }} ({{ person.equipmentCondition }})</dd>
+            </div>
+          }
+        </dl>
+
+        <h3 class="card__title mt-2">Compétences</h3>
+        @if (person.skills.length === 0) {
+          <p class="small muted">Aucune compétence renseignée.</p>
+        } @else {
+          <div class="tag-list">
+            @for (skill of person.skills; track skill) {
+              <span class="tag">{{ skill }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <footer class="modal__foot">
+        <button type="button" class="btn" (click)="openPromoteDetail(person)">Promouvoir</button>
+        <button type="button" class="btn" (click)="editFromDetail(person)">Modifier</button>
+        <button type="button" class="btn btn--primary" (click)="closeDetail()">Fermer</button>
+      </footer>
+    </section>
+  </div>
+}
+
+<!-- ============================================================ Formulaire -->
+@if (formOpen()) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <section class="modal modal--wide" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>{{ formMode() === 'create' ? 'Nouveau militaire' : 'Modifier la fiche' }}</h2>
+          <p>
+            Les règles métier sont vérifiées dans le domaine et dans les DTO.
+            {{ selectedType() === 'SOLDAT' ? 'Un soldat a une spécialité.' : 'Un officier a un niveau de commandement.' }}
+          </p>
+        </div>
+        <button type="button" class="modal__close" (click)="closeForm()" aria-label="Fermer">×</button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal__body">
+          <div class="form-grid">
+            @if (formMode() === 'create') {
+              <div class="field">
+                <label for="matricule">Matricule</label>
+                <input id="matricule" formControlName="matricule" placeholder="MIL-1234">
+                @if (fieldError('matricule')) {
+                  <span class="field__error">{{ fieldError('matricule') }}</span>
+                } @else if (form.controls.matricule.touched && form.controls.matricule.invalid) {
+                  <span class="field__error">Format attendu : MIL-1234</span>
+                }
+              </div>
+
+              <div class="field">
+                <label for="type">Type</label>
+                <select id="type" formControlName="type" (change)="onTypeChange($event)">
+                  <option value="SOLDAT">Soldat</option>
+                  <option value="OFFICIER">Officier</option>
+                </select>
+              </div>
+            }
+
+            <div class="field">
+              <label for="firstName">Prénom</label>
+              <input id="firstName" formControlName="firstName">
+              @if (fieldError('firstName')) {
+                <span class="field__error">{{ fieldError('firstName') }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="lastName">Nom</label>
+              <input id="lastName" formControlName="lastName">
+              @if (fieldError('lastName')) {
+                <span class="field__error">{{ fieldError('lastName') }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="rank">Grade</label>
+              <select id="rank" formControlName="rank">
+                @for (rank of ranks; track rank) {
+                  <option [value]="rank">{{ rankLabels[rank] }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="unitId">Unité</label>
+              <select id="unitId" formControlName="unitId">
+                <option [ngValue]="null" disabled>Choisir une unité…</option>
+                @for (unit of units(); track unit.id) {
+                  <option [ngValue]="unit.id">{{ unit.code }} — {{ unit.name }}</option>
+                }
+              </select>
+              @if (fieldError('unitId')) {
+                <span class="field__error">{{ fieldError('unitId') }}</span>
+              }
+            </div>
+
+            <div class="field">
+              <label for="baseSalary">Solde de base (€)</label>
+              <input id="baseSalary" type="number" min="0" step="10" formControlName="baseSalary">
+              @if (fieldError('baseSalary')) {
+                <span class="field__error">{{ fieldError('baseSalary') }}</span>
+              }
+            </div>
+
+            @if (selectedType() === 'SOLDAT') {
+              <div class="field">
+                <label for="specialty">Spécialité</label>
+                <select id="specialty" formControlName="specialty">
+                  <option [ngValue]="null">Choisir…</option>
+                  @for (specialty of specialties; track specialty) {
+                    <option [ngValue]="specialty">{{ specialtyLabels[specialty] }}</option>
+                  }
+                </select>
+                <span class="field__hint">La prime de spécialité est ajoutée au solde.</span>
+              </div>
+            }
+
+            @if (selectedType() === 'OFFICIER') {
+              <div class="field">
+                <label for="commandLevel">Niveau de commandement (1–5)</label>
+                <input id="commandLevel" type="number" min="1" max="5" formControlName="commandLevel">
+                <span class="field__hint">Prime : 250 € × niveau.</span>
+              </div>
+            }
+
+            <div class="field full">
+              <label for="skills">Compétences (séparées par des virgules)</label>
+              <input id="skills" formControlName="skillsText" placeholder="Tir de précision, Premiers secours">
+              @if (fieldError('skills')) {
+                <span class="field__error">{{ fieldError('skills') }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <footer class="modal__foot">
+          <button type="button" class="btn" (click)="closeForm()">Annuler</button>
+          <button type="submit" class="btn btn--primary" [disabled]="saving()">
+            {{ saving() ? 'Enregistrement…' : (formMode() === 'create' ? 'Créer le militaire' : 'Enregistrer') }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+}
+
+<!-- ============================================================ Suppression -->
+@if (deleteTarget(); as target) {
+  <div class="modal-backdrop" (click)="deleteTarget.set(null)">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Supprimer {{ target.fullName }} ?</h2>
+          <p>Cette action est définitive. Si le militaire est affecté à une mission, l’API refusera.</p>
+        </div>
+        <button type="button" class="modal__close" (click)="deleteTarget.set(null)" aria-label="Fermer">×</button>
+      </header>
+      <footer class="modal__foot">
+        <button type="button" class="btn" (click)="deleteTarget.set(null)">Annuler</button>
+        <button type="button" class="btn btn--danger" [disabled]="deleting()" (click)="confirmDelete()">
+          {{ deleting() ? 'Suppression…' : 'Supprimer' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}
+
+<!-- ============================================================ Promotion -->
+@if (promoteTarget(); as target) {
+  <div class="modal-backdrop" (click)="closePromote()">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Promouvoir {{ target.fullName }}</h2>
+          <p>Grade actuel : {{ target.rankLabel }}. Choisissez la politique appliquée.</p>
+        </div>
+        <button type="button" class="modal__close" (click)="closePromote()" aria-label="Fermer">×</button>
+      </header>
+      <div class="modal__body">
+        <div class="stack">
+          <label class="policy">
+            <input type="radio" name="policy" value="standardPromotionPolicy"
+                   [checked]="promotePolicy() === 'standardPromotionPolicy'"
+                   (change)="promotePolicy.set('standardPromotionPolicy')">
+            <span>
+              <strong>Promotion standard</strong>
+              <span class="small muted">Un grade à la fois. Implémentation : <span class="mono">StandardPromotionPolicy</span>.</span>
+            </span>
+          </label>
+          <label class="policy">
+            <input type="radio" name="policy" value="wartimePromotionPolicy"
+                   [checked]="promotePolicy() === 'wartimePromotionPolicy'"
+                   (change)="promotePolicy.set('wartimePromotionPolicy')">
+            <span>
+              <strong>Promotion temps de guerre</strong>
+              <span class="small muted">Saute un grade. Implémentation : <span class="mono">WartimePromotionPolicy</span>.</span>
+            </span>
+          </label>
+        </div>
+        <p class="small muted mt-2">
+          Le service injecte toutes les implémentations de <span class="mono">PromotionPolicy</span> dans une Map :
+          c’est de l’IoC + du polymorphisme.
+        </p>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn" (click)="closePromote()">Fermer</button>
+        <button type="button" class="btn btn--primary" [disabled]="promoting()" (click)="confirmPromote()">
+          {{ promoting() ? 'Promotion…' : 'Confirmer la promotion' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}

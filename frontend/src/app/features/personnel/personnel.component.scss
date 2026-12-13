@@ -1,0 +1,32 @@
+.policy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--sand-50);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.policy:hover {
+  border-color: var(--accent-500);
+  background: #fff;
+}
+
+.policy input {
+  margin-top: 0.2rem;
+  accent-color: var(--olive-700);
+}
+
+.policy strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--olive-900);
+}
+
+.policy .small {
+  display: block;
+  margin-top: 0.2rem;
+}

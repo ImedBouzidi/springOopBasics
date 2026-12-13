@@ -1,0 +1,162 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Unités & bases</h1>
+      <p class="page-subtitle">
+        Une unité appartient à une base (<span class="mono">&#64;ManyToOne EAGER</span>).
+        Ses militaires et ses missions sont chargés en <span class="mono">LAZY</span> : on ne
+        paie le coût que lorsqu’on en a besoin.
+      </p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn--primary" (click)="openCreate()">+ Nouvelle unité</button>
+    </div>
+  </header>
+
+  <section class="grid grid--3">
+    <article class="card stat-card">
+      <p class="stat-card__label">Unités</p>
+      <p class="stat-card__value">{{ totals().units }}</p>
+      <p class="stat-card__hint">sur {{ bases().length }} base(s)</p>
+    </article>
+    <article class="card stat-card">
+      <p class="stat-card__label">Personnel affecté</p>
+      <p class="stat-card__value">{{ totals().personnel }}</p>
+      <p class="stat-card__hint">toutes unités confondues</p>
+    </article>
+    <article class="card stat-card">
+      <p class="stat-card__label">Missions</p>
+      <p class="stat-card__value">{{ totals().missions }}</p>
+      <p class="stat-card__hint">opérations rattachées</p>
+    </article>
+  </section>
+
+  @if (loading()) {
+    <div class="card loading-row"><span class="spinner"></span> Chargement des unités…</div>
+  } @else if (units().length === 0) {
+    <div class="empty-state">
+      <strong>Aucune unité</strong>
+      <span>Créez une unité pour commencer.</span>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Unité</th>
+            <th>Type</th>
+            <th>Base</th>
+            <th>Effectif</th>
+            <th>Missions</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (unit of units(); track unit.id) {
+            <tr>
+              <td class="mono">{{ unit.code }}</td>
+              <td class="cell-primary">{{ unit.name }}</td>
+              <td><span class="badge badge--neutral">{{ unit.typeLabel }}</span></td>
+              <td>
+                <div>{{ unit.baseName }}</div>
+                <div class="cell-muted mono">{{ unit.baseCode }}</div>
+              </td>
+              <td>{{ unit.personnelCount }}</td>
+              <td>{{ unit.missionCount }}</td>
+              <td>
+                <div class="actions">
+                  <a class="btn btn--sm" [routerLink]="['/personnel']" [queryParams]="{ unitId: unit.id }">
+                    Voir l’effectif
+                  </a>
+                  <button type="button" class="btn btn--sm btn--danger" (click)="askDelete(unit)">Suppr.</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (formOpen()) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Nouvelle unité</h2>
+          <p>Le code est unique et ne pourra plus être modifié.</p>
+        </div>
+        <button type="button" class="modal__close" (click)="closeForm()" aria-label="Fermer">×</button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="unit-code">Code</label>
+              <input id="unit-code" formControlName="code" placeholder="1RI">
+              @if (fieldError('code')) {
+                <span class="field__error">{{ fieldError('code') }}</span>
+              }
+            </div>
+            <div class="field">
+              <label for="unit-name">Nom</label>
+              <input id="unit-name" formControlName="name" placeholder="1er Régiment d'Infanterie">
+              @if (fieldError('name')) {
+                <span class="field__error">{{ fieldError('name') }}</span>
+              }
+            </div>
+            <div class="field">
+              <label for="unit-type">Type</label>
+              <select id="unit-type" formControlName="type">
+                @for (type of unitTypes; track type) {
+                  <option [value]="type">{{ unitTypeLabels[type] }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="unit-base">Base</label>
+              <select id="unit-base" formControlName="baseId">
+                <option [ngValue]="null" disabled>Choisir une base…</option>
+                @for (base of bases(); track base.id) {
+                  <option [ngValue]="base.id">{{ base.code }} — {{ base.name }}</option>
+                }
+              </select>
+              @if (fieldError('baseId')) {
+                <span class="field__error">{{ fieldError('baseId') }}</span>
+              }
+            </div>
+          </div>
+        </div>
+        <footer class="modal__foot">
+          <button type="button" class="btn" (click)="closeForm()">Annuler</button>
+          <button type="submit" class="btn btn--primary" [disabled]="saving()">
+            {{ saving() ? 'Création…' : 'Créer l’unité' }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+}
+
+@if (deleteTarget(); as target) {
+  <div class="modal-backdrop" (click)="deleteTarget.set(null)">
+    <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <div>
+          <h2>Supprimer {{ target.code }} ?</h2>
+          <p>Une unité contenant du personnel ou des missions ne peut pas être supprimée.</p>
+        </div>
+        <button type="button" class="modal__close" (click)="deleteTarget.set(null)" aria-label="Fermer">×</button>
+      </header>
+      <footer class="modal__foot">
+        <button type="button" class="btn" (click)="deleteTarget.set(null)">Annuler</button>
+        <button type="button" class="btn btn--danger" [disabled]="deleting()" (click)="confirmDelete()">
+          {{ deleting() ? 'Suppression…' : 'Supprimer' }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}

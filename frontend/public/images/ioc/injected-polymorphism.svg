@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Une requête HTTP choisit une stratégie de promotion dans une Map de beans, puis l’implémentation correspondante s’exécute</title>
+  <defs>
+    <linearGradient id="strategy" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243020"/>
+      <stop offset="1" stop-color="#455638"/>
+    </linearGradient>
+    <style>
+      .flow { animation: flow 2.8s ease-in-out infinite; }
+      .d2 { animation-delay: 0.5s; }
+      .glow { animation: glow 2.8s ease-in-out infinite; }
+      .ring { animation: ring 6s ease-in-out infinite; }
+      .ring-a { animation: activeA 6s ease-in-out infinite; }
+      .ring-b { animation: activeB 6s ease-in-out infinite; }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(30px); opacity: 0; }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: 0.26; }
+        50% { opacity: 0.68; }
+      }
+      @keyframes ring {
+        0%, 38% { transform: translateY(0); }
+        50%, 88% { transform: translateY(56px); }
+        100% { transform: translateY(0); }
+      }
+      @keyframes activeA {
+        0%, 40% { opacity: 1; }
+        52%, 92% { opacity: 0.08; }
+        100% { opacity: 1; }
+      }
+      @keyframes activeB {
+        0%, 40% { opacity: 0.08; }
+        52%, 92% { opacity: 1; }
+        100% { opacity: 0.08; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .glow, .ring, .ring-a, .ring-b { animation: none; }
+        .ring-a, .ring-b { opacity: 0.85; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#strategy)"/>
+  <path d="M34 44h652M34 318h652" stroke="#D9E1C5" stroke-opacity=".16" stroke-dasharray="3 9"/>
+  <circle cx="617" cy="60" r="100" fill="#C9D6A4" fill-opacity=".07"/>
+
+  <rect x="34" y="92" width="196" height="152" rx="14" fill="#F7F4EA"/>
+  <text x="50" y="116" fill="#8C9183" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.2">REQUÊTE HTTP</text>
+  <text x="50" y="139" fill="#252E20" font-family="monospace" font-size="9.3" font-weight="700">POST /personnel/promote</text>
+  <path d="M50 152h164" stroke="#E2DDCF" stroke-width="2"/>
+  <text x="50" y="174" fill="#6C7263" font-family="monospace" font-size="10">policy</text>
+  <rect x="50" y="184" width="164" height="30" rx="8" fill="#E8EDDC"/>
+  <text x="61" y="204" fill="#3D6130" font-family="monospace" font-size="9.2" font-weight="700">wartimePromotionPolicy</text>
+  <text x="50" y="230" fill="#6C7263" font-family="Arial,sans-serif" font-size="8.5">nom du bean transmis par la requête</text>
+
+  <path d="M230 168h28" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round"/>
+  <path d="m250 160 9 8-9 8" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="234" cy="168" r="5" fill="#EAF1E4"/>
+
+  <rect class="glow" x="266" y="74" width="212" height="188" rx="22" fill="none" stroke="#C9D6A4" stroke-width="2"/>
+  <rect x="272" y="80" width="200" height="176" rx="15" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="290" y="106" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.3">MAP DE STRATÉGIES</text>
+  <text x="290" y="122" fill="#E7E0CF" fill-opacity=".72" font-family="Arial,sans-serif" font-size="8">clé = nom du bean</text>
+
+  <rect x="284" y="134" width="176" height="44" rx="9" fill="#3B4833"/>
+  <text x="296" y="153" fill="#F2EEE2" font-family="monospace" font-size="9" font-weight="700">standardPromotionPolicy</text>
+  <text x="296" y="169" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8">&#64;Primary · défaut</text>
+
+  <rect x="284" y="190" width="176" height="44" rx="9" fill="#3B4833"/>
+  <text x="296" y="209" fill="#F2EEE2" font-family="monospace" font-size="9" font-weight="700">wartimePromotionPolicy</text>
+  <text x="296" y="225" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8">bean nommé · option</text>
+
+  <rect class="ring" x="278" y="128" width="188" height="56" rx="12" fill="none" stroke="#C9D6A4" stroke-width="2"/>
+
+  <path d="M474 168h28" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round"/>
+  <path d="m494 160 9 8-9 8" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow d2" cx="478" cy="168" r="5" fill="#EAF1E4"/>
+
+  <rect class="ring-a" x="514" y="80" width="178" height="86" rx="16" fill="none" stroke="#A8B97D" stroke-width="2.5"/>
+  <rect class="ring-b" x="514" y="194" width="178" height="86" rx="16" fill="none" stroke="#A8B97D" stroke-width="2.5"/>
+
+  <g>
+    <rect x="520" y="86" width="166" height="74" rx="12" fill="#F7F4EA"/>
+    <rect x="520" y="86" width="7" height="74" rx="3.5" fill="#A8B97D"/>
+    <text x="538" y="108" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.1">STANDARD</text>
+    <text x="538" y="128" fill="#252E20" font-family="monospace" font-size="9.2" font-weight="700">StandardPromotionPolicy</text>
+    <text x="538" y="146" fill="#72865A" font-family="Arial,sans-serif" font-size="8">barème de paix</text>
+  </g>
+  <g>
+    <rect x="520" y="200" width="166" height="74" rx="12" fill="#F7F4EA"/>
+    <rect x="520" y="200" width="7" height="74" rx="3.5" fill="#72865A"/>
+    <text x="538" y="222" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.1">WARTIME</text>
+    <text x="538" y="242" fill="#252E20" font-family="monospace" font-size="9.2" font-weight="700">WartimePromotionPolicy</text>
+    <text x="538" y="260" fill="#72865A" font-family="Arial,sans-serif" font-size="8">barème de guerre</text>
+  </g>
+
+  <text x="360" y="300" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LE NOM DU BEAN SÉLECTIONNE LA STRATÉGIE</text>
+</svg>

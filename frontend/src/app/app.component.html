@@ -1,0 +1,83 @@
+<div class="shell" [class.shell--public]="!auth.isAuthenticated()">
+  @if (auth.isAuthenticated()) {
+    <aside class="sidebar" [class.sidebar--open]="menuOpen()">
+      <div class="brand">
+        <div class="brand__mark">CC</div>
+        <div>
+          <p class="brand__name">COMMAND CENTER</p>
+          <p class="brand__sub">Gestion militaire</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation principale">
+        @for (item of navItems; track item.path) {
+          <a class="nav__item" [routerLink]="item.path" routerLinkActive="nav__item--active"
+             (click)="menuOpen.set(false)">
+            <span class="nav__code">{{ item.code }}</span>
+            <span class="nav__text">
+              <span class="nav__label">{{ item.label }}</span>
+              <span class="nav__hint">{{ item.hint }}</span>
+            </span>
+          </a>
+        }
+      </nav>
+
+      <div class="sidebar__footer">
+        <p class="sidebar__title">Stack du projet</p>
+        <p>Java 17 · Spring Boot 4</p>
+        <p>JPA / Hibernate · Angular 19</p>
+        <p class="sidebar__muted">Démonstrateur pédagogique</p>
+      </div>
+    </aside>
+
+    <div class="backdrop" [class.backdrop--visible]="menuOpen()" (click)="menuOpen.set(false)"></div>
+  }
+
+  <div class="main">
+    @if (auth.isAuthenticated()) {
+      <header class="topbar">
+        <button type="button" class="menu-button" (click)="menuOpen.set(!menuOpen())"
+                aria-label="Ouvrir le menu">☰</button>
+        <div class="topbar__title">
+          <p class="eyebrow">République · Système de commandement</p>
+          <h1>Gestion militaire</h1>
+        </div>
+        <div class="topbar__meta">
+          <span class="status"><span class="status__dot"></span> API opérationnelle</span>
+          <span class="date">{{ today }}</span>
+
+          <div class="user-chip">
+            <span class="user-chip__avatar">{{ initials() }}</span>
+            <span class="user-chip__text">
+              <span class="user-chip__name">{{ auth.user()?.displayName }}</span>
+              <span class="user-chip__role">{{ auth.user()?.roleLabel }}</span>
+            </span>
+            <button type="button" class="btn btn--sm user-chip__logout"
+                    [disabled]="loggingOut()" (click)="logout()">
+              {{ loggingOut() ? '…' : 'Déconnexion' }}
+            </button>
+          </div>
+        </div>
+      </header>
+    }
+
+    <!--
+      Un seul <router-outlet> pour toute l'application.
+      Le placer dans un @if le recréerait au moment du logout : Angular
+      réactiverait alors la route courante (l'écran protégé) sans repasser les
+      guards, ce qui déclencherait des appels API sans jeton (401).
+    -->
+    <main class="content" [class.content--public]="!auth.isAuthenticated()">
+      <router-outlet />
+    </main>
+
+    @if (auth.isAuthenticated()) {
+      <footer class="footer">
+        <span>Projet pédagogique — POO, IoC, JPA, structures de données, Angular 19.</span>
+        <span>Les données sont fictives.</span>
+      </footer>
+    }
+  </div>
+</div>
+
+<app-toast />

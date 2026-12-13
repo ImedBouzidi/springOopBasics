@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Le même appel monthlyAllowance produit un calcul différent selon que l’objet réel est un soldat ou un officier</title>
+  <defs>
+    <linearGradient id="dispatch" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243020"/>
+      <stop offset="1" stop-color="#455638"/>
+    </linearGradient>
+    <style>
+      .trace-a { animation: traceA 4.8s ease-in-out infinite; }
+      .trace-b { animation: traceB 4.8s ease-in-out infinite; }
+      .call-glow { animation: glow 2.4s ease-in-out infinite; }
+      .flow { animation: flow 2.4s ease-in-out infinite; }
+      .branch-up { animation: up 2.4s ease-in-out infinite; }
+      .branch-down { animation: down 2.4s ease-in-out infinite; }
+      .row-a { animation: rowA 4.8s ease-in-out infinite; }
+      .row-b { animation: rowB 4.8s ease-in-out infinite; }
+      @keyframes traceA {
+        0%, 6% { opacity: 0; }
+        16%, 40% { opacity: 1; }
+        52%, 100% { opacity: 0; }
+      }
+      @keyframes traceB {
+        0%, 50% { opacity: 0; }
+        60%, 84% { opacity: 1; }
+        96%, 100% { opacity: 0; }
+      }
+      @keyframes rowA {
+        0%, 6% { opacity: 0.15; }
+        16%, 40% { opacity: 1; }
+        52%, 100% { opacity: 0.15; }
+      }
+      @keyframes rowB {
+        0%, 50% { opacity: 0.15; }
+        60%, 84% { opacity: 1; }
+        96%, 100% { opacity: 0.15; }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: 0.16; }
+        50% { opacity: 0.68; }
+      }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(34px); opacity: 0; }
+      }
+      @keyframes up {
+        0%, 100% { transform: translateY(0); opacity: 0; }
+        25% { opacity: 1; }
+        85% { transform: translateY(-46px); opacity: 0; }
+      }
+      @keyframes down {
+        0%, 100% { transform: translateY(0); opacity: 0; }
+        25% { opacity: 1; }
+        85% { transform: translateY(46px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .trace-a, .trace-b, .call-glow, .flow, .branch-up, .branch-down, .row-a, .row-b { animation: none; }
+        .trace-a, .trace-b { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#dispatch)"/>
+  <circle cx="610" cy="71" r="112" fill="#C9D6A4" fill-opacity=".08"/>
+  <path d="M34 48h652M34 313h652" stroke="#D9E1C5" stroke-opacity=".16" stroke-dasharray="3 9"/>
+
+  <rect x="44" y="101" width="164" height="154" rx="15" fill="#F7F4EA"/>
+  <rect x="44" y="101" width="164" height="39" rx="15" fill="#DFE6D0"/>
+  <path d="M44 126h164v14H44z" fill="#DFE6D0"/>
+  <text x="64" y="126" fill="#415033" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LISTE DU PERSONNEL</text>
+
+  <rect class="row-a" x="55" y="150" width="142" height="34" rx="8" fill="#EAF1E4"/>
+  <circle cx="77" cy="168" r="13" fill="#A8B97D"/>
+  <text x="100" y="165" fill="#252E20" font-family="Arial,sans-serif" font-size="12" font-weight="700">Soldat</text>
+  <text x="100" y="181" fill="#4F5548" font-family="Arial,sans-serif" font-size="10">spécialité : médecin</text>
+  <path d="M63 193h126" stroke="#E2DDCF" stroke-width="2"/>
+  <rect class="row-b" x="55" y="201" width="142" height="34" rx="8" fill="#EAF1E4"/>
+  <circle cx="77" cy="219" r="13" fill="#72865A"/>
+  <text x="100" y="216" fill="#252E20" font-family="Arial,sans-serif" font-size="12" font-weight="700">Officier</text>
+  <text x="100" y="232" fill="#4F5548" font-family="Arial,sans-serif" font-size="10">commandement : 3</text>
+
+  <path d="M220 178h53" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round"/>
+  <path d="m265 169 12 9-12 9" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="226" cy="178" r="5" fill="#EAF1E4"/>
+
+  <rect class="call-glow" x="284" y="113" width="185" height="127" rx="20" fill="none" stroke="#C9D6A4" stroke-width="2"/>
+  <rect x="288" y="117" width="177" height="119" rx="16" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="376" y="147" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.3">MÊME APPEL DE MÉTHODE</text>
+  <rect x="315" y="163" width="123" height="42" rx="8" fill="#1B2117"/>
+  <text x="376" y="189" text-anchor="middle" fill="#fff" font-family="monospace" font-size="13" font-weight="700">monthlyAllowance()</text>
+
+  <path d="M475 178h46" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round"/>
+  <path d="m513 169 12 9-12 9" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M541 179v-53h17M541 179v54h17" stroke="#C9D6A4" stroke-width="3" stroke-linecap="round"/>
+  <circle class="branch-up" cx="541" cy="176" r="4" fill="#EAF1E4"/>
+  <circle class="branch-down" cx="541" cy="182" r="4" fill="#EAF1E4"/>
+
+  <rect class="trace-a" x="554" y="89" width="140" height="78" rx="16" fill="none" stroke="#A8B97D" stroke-width="2"/>
+  <rect class="trace-b" x="554" y="194" width="140" height="78" rx="16" fill="none" stroke="#A8B97D" stroke-width="2"/>
+
+  <rect x="560" y="95" width="128" height="66" rx="12" fill="#F7F4EA"/>
+  <rect x="560" y="95" width="7" height="66" rx="3" fill="#A8B97D"/>
+  <text x="578" y="120" fill="#5A6052" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">SOLDAT</text>
+  <text x="578" y="139" fill="#252E20" font-family="Arial,sans-serif" font-size="12" font-weight="700">Base +</text>
+  <text x="578" y="153" fill="#252E20" font-family="Arial,sans-serif" font-size="12" font-weight="700">spécialité</text>
+
+  <rect x="560" y="200" width="128" height="66" rx="12" fill="#F7F4EA"/>
+  <rect x="560" y="200" width="7" height="66" rx="3" fill="#72865A"/>
+  <text x="578" y="225" fill="#5A6052" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">OFFICIER</text>
+  <text x="578" y="244" fill="#252E20" font-family="Arial,sans-serif" font-size="12" font-weight="700">Base +</text>
+  <text x="578" y="258" fill="#252E20" font-family="Arial,sans-serif" font-size="12" font-weight="700">commandement</text>
+
+  <text x="360" y="295" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LE TYPE RÉEL CHOISIT L’IMPLÉMENTATION</text>
+</svg>

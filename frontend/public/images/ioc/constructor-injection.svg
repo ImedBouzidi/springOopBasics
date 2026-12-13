@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Les dépendances déclarées dans le constructeur sont fournies par Spring au service PersonnelServiceImpl</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .flow { animation: flow 2.8s ease-in-out infinite; }
+      .d2 { animation-delay: 0.35s; }
+      .d3 { animation-delay: 0.7s; }
+      .d4 { animation-delay: 1.05s; }
+      .glow { animation: glow 2.8s ease-in-out infinite; }
+      .port { animation: port 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .p2 { animation-delay: 0.35s; }
+      .p3 { animation-delay: 0.7s; }
+      .p4 { animation-delay: 1.05s; }
+      .halo { animation: halo 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .check { stroke-dasharray: 62; stroke-dashoffset: 62; animation: draw 4s ease-in-out infinite; }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(60px); opacity: 0; }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: 0.28; }
+        50% { opacity: 0.72; }
+      }
+      @keyframes port {
+        0%, 100% { transform: scale(1); opacity: 0.7; }
+        50% { transform: scale(1.5); opacity: 1; }
+      }
+      @keyframes halo {
+        0%, 100% { transform: scale(0.92); opacity: 0.24; }
+        50% { transform: scale(1.12); opacity: 0.08; }
+      }
+      @keyframes draw {
+        0%, 10% { stroke-dashoffset: 62; opacity: 0; }
+        35%, 82% { stroke-dashoffset: 0; opacity: 1; }
+        94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .glow, .port, .halo, .check { animation: none; }
+        .check { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="98" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="108" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <g font-family="monospace" font-size="10.5" font-weight="700" fill="#252E20">
+    <rect x="36" y="54" width="200" height="46" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="50" y="69" width="16" height="16" rx="5" fill="#E8EDDC"/>
+    <circle cx="58" cy="77" r="3.5" fill="#72865A"/>
+    <text x="76" y="81">PersonnelRepository</text>
+
+    <rect x="36" y="110" width="200" height="46" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="50" y="125" width="16" height="16" rx="5" fill="#E8EDDC"/>
+    <circle cx="58" cy="133" r="3.5" fill="#72865A"/>
+    <text x="76" y="137">UnitRepository</text>
+
+    <rect x="36" y="166" width="200" height="46" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="50" y="181" width="16" height="16" rx="5" fill="#E8EDDC"/>
+    <circle cx="58" cy="189" r="3.5" fill="#72865A"/>
+    <text x="76" y="193">PersonnelMapper</text>
+
+    <rect x="36" y="222" width="200" height="46" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="50" y="237" width="16" height="16" rx="5" fill="#E8EDDC"/>
+    <circle cx="58" cy="245" r="3.5" fill="#72865A"/>
+    <text x="76" y="249" font-size="10">Map&lt;PromotionPolicy&gt;</text>
+  </g>
+
+  <g stroke="#72865A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 77h50"/>
+    <path d="m282 68 10 9-10 9"/>
+    <path d="M240 133h50"/>
+    <path d="m282 124 10 9-10 9"/>
+    <path d="M240 189h50"/>
+    <path d="m282 180 10 9-10 9"/>
+    <path d="M240 245h50"/>
+    <path d="m282 236 10 9-10 9"/>
+  </g>
+
+  <circle class="flow" cx="244" cy="77" r="5" fill="#4F7A3F"/>
+  <circle class="flow d2" cx="244" cy="133" r="5" fill="#4F7A3F"/>
+  <circle class="flow d3" cx="244" cy="189" r="5" fill="#4F7A3F"/>
+  <circle class="flow d4" cx="244" cy="245" r="5" fill="#4F7A3F"/>
+
+  <rect class="glow" x="318" y="72" width="252" height="216" rx="22" fill="none" stroke="#72865A" stroke-width="2"/>
+  <rect x="326" y="80" width="236" height="200" rx="16" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="346" y="108" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4">CONSTRUCTEUR DU SERVICE</text>
+  <text x="346" y="134" fill="#fff" font-family="monospace" font-size="15" font-weight="700">PersonnelServiceImpl</text>
+  <path d="M346 149h196" stroke="#D9E1C5" stroke-opacity=".18" stroke-width="2"/>
+
+  <g font-family="monospace" font-size="10" fill="#E7E0CF">
+    <circle class="port" cx="352" cy="171" r="4.5" fill="#A8B97D"/>
+    <text x="366" y="175">PersonnelRepository personnel</text>
+    <circle class="port p2" cx="352" cy="195" r="4.5" fill="#A8B97D"/>
+    <text x="366" y="199">UnitRepository units</text>
+    <circle class="port p3" cx="352" cy="219" r="4.5" fill="#A8B97D"/>
+    <text x="366" y="223">PersonnelMapper mapper</text>
+    <circle class="port p4" cx="352" cy="243" r="4.5" fill="#A8B97D"/>
+    <text x="366" y="247">Map&lt;PromotionPolicy&gt; policies</text>
+  </g>
+
+  <circle class="halo" cx="642" cy="150" r="46" fill="#A8B97D" fill-opacity=".24"/>
+  <circle cx="642" cy="150" r="40" fill="#fff" stroke="#72865A" stroke-width="2"/>
+  <path class="check" d="M624 150l12 13 24-27" stroke="#4F7A3F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="596" y="210" width="92" height="26" rx="13" fill="#313C29"/>
+  <text x="642" y="227" text-anchor="middle" fill="#F2EEE2" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">BEAN PRÊT</text>
+
+  <text x="360" y="330" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">SPRING INJECTE LES DÉPENDANCES DÉCLARÉES</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Un poste de mission demande une capacité à un contrat commun, sans connaître la classe concrète du militaire</title>
+  <defs>
+    <linearGradient id="ops" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243020"/>
+      <stop offset="1" stop-color="#455638"/>
+    </linearGradient>
+    <style>
+      .flow-left { animation: flowLeft 2.8s ease-in-out infinite; }
+      .flow-right { animation: flowRight 2.8s ease-in-out infinite; }
+      .contract-glow { animation: glow 2.8s ease-in-out infinite; }
+      .float-a { animation: float 4.4s ease-in-out infinite; }
+      .float-b { animation: float 4.4s ease-in-out 0.5s infinite; }
+      .request { animation: request 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes flowLeft {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(50px); opacity: 0; }
+      }
+      @keyframes flowRight {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(52px); opacity: 0; }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: 0.18; }
+        50% { opacity: 0.72; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes request {
+        0%, 100% { transform: translateX(0); }
+        45%, 60% { transform: translateX(3px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-left, .flow-right, .contract-glow, .float-a, .float-b, .request { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#ops)"/>
+  <path d="M32 47h656M32 313h656" stroke="#D9E1C5" stroke-opacity=".16" stroke-dasharray="3 9"/>
+  <circle cx="601" cy="67" r="93" fill="#A8B97D" fill-opacity=".08"/>
+
+  <g class="request">
+    <rect x="46" y="92" width="187" height="181" rx="15" fill="#F7F4EA"/>
+    <rect x="46" y="92" width="187" height="43" rx="15" fill="#DFE6D0"/>
+    <path d="M46 121h187v14H46z" fill="#DFE6D0"/>
+    <circle cx="69" cy="113" r="7" fill="#72865A"/>
+    <text x="85" y="117" fill="#415033" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">POSTE DE MISSION</text>
+    <text x="66" y="164" fill="#8C9183" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">DEMANDE</text>
+    <text x="66" y="187" fill="#252E20" font-family="Arial,sans-serif" font-size="16" font-weight="700">Déployer une équipe</text>
+    <path d="M66 204h144" stroke="#E2DDCF" stroke-width="2"/>
+    <rect x="66" y="220" width="143" height="32" rx="8" fill="#EAF1E4"/>
+    <circle cx="82" cy="236" r="5" fill="#4F7A3F"/>
+    <text x="95" y="240" fill="#3D6130" font-family="Arial,sans-serif" font-size="11" font-weight="700">Vérifier la disponibilité</text>
+  </g>
+
+  <path d="M246 182h64" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round"/>
+  <path d="m302 173 12 9-12 9" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow-left" cx="250" cy="182" r="5" fill="#EAF1E4"/>
+
+  <rect class="contract-glow" x="320" y="111" width="191" height="145" rx="21" fill="none" stroke="#C9D6A4" stroke-width="2"/>
+  <rect x="324" y="115" width="183" height="137" rx="17" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="415" y="146" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">CONTRAT COMMUN</text>
+  <text x="415" y="177" text-anchor="middle" fill="#fff" font-family="monospace" font-size="14" font-weight="700">MissionAssignable</text>
+  <path d="M355 197h120" stroke="#D9E1C5" stroke-opacity=".2"/>
+  <text x="415" y="220" text-anchor="middle" fill="#E7E0CF" font-family="monospace" font-size="11">canBeDeployed()</text>
+
+  <path d="M520 182h63" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round"/>
+  <path d="m575 173 12 9-12 9" stroke="#C9D6A4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow-right" cx="524" cy="182" r="5" fill="#EAF1E4"/>
+
+  <g class="float-a">
+    <rect x="590" y="107" width="98" height="54" rx="11" fill="#F7F4EA"/>
+    <circle cx="608" cy="129" r="9" fill="#A8B97D"/>
+    <text x="624" y="128" fill="#252E20" font-family="Arial,sans-serif" font-size="10" font-weight="700">SOLDAT</text>
+    <text x="624" y="143" fill="#6C7263" font-family="Arial,sans-serif" font-size="8">Spécialité</text>
+  </g>
+  <g class="float-b">
+    <rect x="590" y="200" width="98" height="54" rx="11" fill="#F7F4EA"/>
+    <circle cx="608" cy="222" r="9" fill="#72865A"/>
+    <text x="624" y="221" fill="#252E20" font-family="Arial,sans-serif" font-size="10" font-weight="700">OFFICIER</text>
+    <text x="624" y="236" fill="#6C7263" font-family="Arial,sans-serif" font-size="8">Commandement</text>
+  </g>
+
+  <text x="360" y="294" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.1">DEMANDER LA CAPACITÉ · PAS LA CLASSE</text>
+</svg>

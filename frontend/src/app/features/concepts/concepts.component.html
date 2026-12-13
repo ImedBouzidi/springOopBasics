@@ -1,0 +1,841 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Concepts expliqués simplement</h1>
+      <p class="page-subtitle">
+        Le même projet, raconté pour un entretien junior : chaque notion a une définition courte,
+        un exemple réel dans le code et, quand c’est possible, une démonstration vivante produite
+        par l’API Spring Boot.
+      </p>
+    </div>
+    <div class="page-actions">
+      <span class="badge badge--dark">Java 17</span>
+      <span class="badge badge--dark">Spring Boot 4</span>
+      <span class="badge badge--dark">Angular 19</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Chapitres pédagogiques">
+    @for (tab of tabs; track tab.id) {
+      <button type="button" class="tab" [class.tab--active]="activeTab() === tab.id"
+              (click)="selectTab(tab.id)">
+        {{ tab.label }}
+        <span class="tab__hint">{{ tab.hint }}</span>
+      </button>
+    }
+  </nav>
+
+  @if (loading()) {
+    <div class="card loading-row"><span class="spinner"></span> Chargement des démonstrations…</div>
+  }
+
+  <!-- ============================================================ POO -->
+  @if (activeTab() === 'oop') {
+    <section class="stack">
+      <article class="oop-walkthrough" aria-labelledby="oop-walkthrough-title">
+        <div class="oop-walkthrough__header">
+          <div>
+            <p class="oop-kicker"><span class="oop-kicker__dot"></span> Étude de cas · Affecter du personnel</p>
+            <h2 id="oop-walkthrough-title">De l’objet à la mission</h2>
+            <p>Suivez le parcours d’un militaire, du contrat commun jusqu’au comportement exécuté par Java.</p>
+          </div>
+          <span class="oop-case-badge">MISSION <strong>07</strong><span>·</span> SENTINELLE</span>
+        </div>
+
+        <nav class="oop-steps" aria-label="Étapes du parcours POO">
+          @for (step of oopSteps; track step.label; let index = $index) {
+            <button type="button" class="oop-step"
+                    [class.oop-step--active]="activeOopStep() === index"
+                    [attr.aria-current]="activeOopStep() === index ? 'step' : null"
+                    (click)="selectOopStep(index)">
+              <span class="oop-step__number">0{{ index + 1 }}</span>
+              <span>{{ step.label }}</span>
+            </button>
+          }
+        </nav>
+
+        <div class="oop-workbench">
+          <div class="oop-workbench__visual">
+            <div class="oop-scene-heading">
+              <span class="oop-scene-heading__label">MODÈLE MÉTIER</span>
+              <span class="oop-scene-heading__status">
+                <span></span>{{ activeOopStep() === 3 ? 'DISPATCH DYNAMIQUE' : 'STRUCTURE DES OBJETS' }}
+              </span>
+            </div>
+
+            <div class="oop-flow" aria-label="Mission, contrat, personnel et ses variantes">
+              <div class="oop-node oop-node--mission"
+                   [class.oop-node--active]="activeOopStep() === 0 || activeOopStep() === 3">
+                <span class="oop-node__type">APPELANT</span>
+                <strong>Mission</strong>
+                <code>assign(personnel)</code>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__core">
+                <div class="oop-node oop-node--base"
+                     [class.oop-node--active]="activeOopStep() >= 1">
+                  <span class="oop-node__type">CLASSE ABSTRAITE</span>
+                  <strong>Personnel</strong>
+                  <code>private · règles métier</code>
+                </div>
+                <span class="oop-flow__connector oop-flow__connector--implements" aria-hidden="true">↑ implémente</span>
+                <div class="oop-node oop-node--contract"
+                     [class.oop-node--active]="activeOopStep() === 0 || activeOopStep() === 3">
+                  <span class="oop-node__type">INTERFACE · RÔLE</span>
+                  <strong>MissionAssignable</strong>
+                </div>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__roles">
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeOopStep() >= 2">
+                  <span class="oop-node__type">SPÉCIALITÉ</span>
+                  <strong>Soldier</strong>
+                  <code>prime de spécialité</code>
+                </div>
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeOopStep() >= 2">
+                  <span class="oop-node__type">COMMANDEMENT</span>
+                  <strong>Officer</strong>
+                  <code>prime de commandement</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="oop-dispatch-note" [class.oop-dispatch-note--active]="activeOopStep() === 3">
+              <span class="oop-dispatch-note__icon" aria-hidden="true">↳</span>
+              <span>Java choisit <code>monthlyAllowance()</code> selon l’objet réel.</span>
+              <span class="oop-dispatch-note__live">LIVE</span>
+            </div>
+          </div>
+
+          @for (step of [selectedOopStep()]; track activeOopStep()) {
+            <div class="oop-workbench__lesson" aria-live="polite">
+              <div class="oop-lesson-heading">
+                <span class="oop-lesson-heading__step">ÉTAPE 0{{ activeOopStep() + 1 }}</span>
+                <span class="oop-lesson-heading__language">JAVA 17</span>
+              </div>
+              <h3>{{ step.title }}</h3>
+              <p class="oop-lesson-copy">{{ step.explanation }}</p>
+              <pre class="oop-code"><code>{{ step.code }}</code></pre>
+              <div class="oop-takeaway">
+                <span class="oop-takeaway__check" aria-hidden="true">✓</span>
+                <p>{{ step.result }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="oop-walkthrough__footer">
+          <p><strong>À retenir :</strong> le type de référence peut rester <code>Personnel</code>; l’objet concret garde la décision métier.</p>
+          <div class="oop-controls">
+            <button type="button" class="oop-control oop-control--quiet" (click)="moveOopStep(-1)">
+              <span aria-hidden="true">←</span> Précédent
+            </button>
+            <span class="oop-controls__count">0{{ activeOopStep() + 1 }} <span>/</span> 0{{ oopSteps.length }}</span>
+            <button type="button" class="oop-control oop-control--next" (click)="moveOopStep(1)">
+              Suivant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      @if (oop(); as demo) {
+        <article class="card card--accent">
+          <h2 class="section-title">{{ demo.title }}</h2>
+          <p class="section-intro">{{ demo.introduction }}</p>
+        </article>
+
+        <div class="concept-list">
+          @for (pillar of demo.pillars; track pillar.name; let index = $index) {
+            <article class="card pillar-card" role="button" tabindex="0"
+                     aria-haspopup="dialog"
+                     [attr.aria-label]="pillar.name + '. Ouvrir l’explication détaillée'"
+                     (click)="openPillar(index)"
+                     (keydown.enter)="openPillar(index)"
+                     (keydown.space)="$event.preventDefault(); openPillar(index)">
+              <h3>{{ pillar.name }}</h3>
+              <p>{{ pillar.simpleExplanation }}</p>
+              <pre class="code-block">{{ pillar.codeExample }}</pre>
+              <div class="live-example"><strong>Dans ce projet :</strong> {{ pillar.liveExample }}</div>
+              <span class="pillar-card__hint">Ouvrir l’explication <span aria-hidden="true">↗</span></span>
+            </article>
+          }
+        </div>
+
+        <dialog #pillarDialog class="oop-dialog" aria-modal="true"
+                aria-labelledby="oop-pillar-dialog-title"
+                (click)="onPillarDialogClick($event)"
+                (cancel)="selectedPillarIndex.set(null)">
+          @if (selectedPillar(); as pillar) {
+            @if (selectedPillarDetail(); as detail) {
+              <section class="modal oop-pillar-modal">
+                <header class="modal__head">
+                  <div>
+                    <span class="oop-pillar-modal__eyebrow">PILIER DE LA POO · 0{{ selectedPillarIndex()! + 1 }}</span>
+                    <h2 id="oop-pillar-dialog-title">{{ pillar.name }}</h2>
+                    <p>{{ detail.title }}</p>
+                  </div>
+                  <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                          (click)="closePillarDialog()">×</button>
+                </header>
+
+                <div class="modal__body oop-pillar-modal__body">
+                  <div class="oop-pillar-scene">
+                    <figure class="oop-pillar-visual">
+                      <img [src]="detail.image" [alt]="detail.imageAlt"
+                           width="720" height="360" decoding="async">
+                      <figcaption>{{ detail.imageCaption }}</figcaption>
+                    </figure>
+
+                    <div class="oop-pillar-explanation">
+                      <span class="oop-pillar-explanation__label">LE PRINCIPE</span>
+                      <p>{{ detail.explanation }}</p>
+                    </div>
+                  </div>
+
+                  <div class="oop-pillar-code">
+                    <div class="oop-pillar-code__header">
+                      <span>EXEMPLE JAVA</span>
+                      <span>JAVA 17</span>
+                    </div>
+                    <pre class="code-block"><code>{{ detail.code }}</code></pre>
+                  </div>
+
+                  <div class="oop-pillar-live">
+                    <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+                    <p><strong>Dans ce projet</strong>{{ pillar.liveExample }}</p>
+                  </div>
+                </div>
+
+                <footer class="modal__foot oop-pillar-modal__foot">
+                  <span class="oop-pillar-source"><span>CODE SOURCE</span>{{ detail.source }}</span>
+                  <button type="button" class="btn btn--primary" (click)="closePillarDialog()">Compris</button>
+                </footer>
+              </section>
+            }
+          }
+        </dialog>
+
+        <article class="card">
+          <div class="card__head">
+            <div>
+              <h3 class="card__title">Polymorphisme en direct</h3>
+              <p class="card__subtitle">
+                Même appel <span class="mono">monthlyAllowance()</span>, résultats différents selon la sous-classe réelle.
+              </p>
+            </div>
+            <span class="badge badge--green">{{ demo.polymorphicRoster.length }} lignes</span>
+          </div>
+          <ul class="live-list">
+            @for (line of demo.polymorphicRoster; track line) {
+              <li class="mono">{{ line }}</li>
+            }
+          </ul>
+        </article>
+      }
+
+      <div class="concept-list">
+        <article class="card concept-card">
+          <h3>Interface = contrat</h3>
+          <p>
+            Une interface ne contient pas d’état : elle dit « voici les méthodes que je promets ».
+            <span class="mono">MissionAssignable</span> promet <span class="mono">canBeDeployed()</span> et
+            <span class="mono">assignmentLabel()</span>. Le service de mission dépend de ce contrat, jamais de
+            <span class="mono">Soldier</span> ou <span class="mono">Officer</span>.
+          </p>
+          <p class="where">Où ? <span class="mono">oop/MissionAssignable.java</span></p>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Classe abstraite = socle partagé</h3>
+          <p>
+            <span class="mono">Personnel</span> est abstraite car un « militaire générique » n’existe pas.
+            Elle factorise matricule, nom, grade et unité, puis impose aux enfants d’implémenter
+            <span class="mono">category()</span> et <span class="mono">monthlyAllowance()</span>.
+          </p>
+          <p class="where">Où ? <span class="mono">domain/Personnel.java</span></p>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Interface ou classe abstraite ?</h3>
+          <p>
+            Une interface pour un <strong>rôle</strong> que plusieurs classes peuvent jouer sans lien de parenté
+            (ex. <span class="mono">PromotionPolicy</span>). Une classe abstraite pour <strong>partager du code</strong>
+            entre des classes qui sont vraiment de la même famille (ex. <span class="mono">Personnel</span>).
+          </p>
+          <p class="where">Les deux sont utilisés dans ce projet.</p>
+        </article>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ IoC -->
+  @if (activeTab() === 'ioc') {
+    <section class="stack">
+      <article class="card card--accent">
+        <h2 class="section-title">IoC : « ne construis pas tes dépendances, reçois-les »</h2>
+        <p class="section-intro">
+          Sans IoC, un service ferait <span class="mono">new PersonnelRepository()</span> : il serait
+          impossible à tester et couplé à une implémentation précise. Avec Spring, le conteneur crée
+          les objets (les <em>beans</em>) et les branche à notre place. Le service déclare seulement
+          « j’ai besoin de ceci » dans son constructeur.
+        </p>
+      </article>
+
+      <div class="concept-list">
+        @for (detail of iocDetails; track detail.name; let index = $index) {
+          <article class="card pillar-card" role="button" tabindex="0"
+                   aria-haspopup="dialog"
+                   [attr.aria-label]="detail.name + '. Ouvrir l’explication détaillée'"
+                   (click)="openIoc(index)"
+                   (keydown.enter)="openIoc(index)"
+                   (keydown.space)="$event.preventDefault(); openIoc(index)">
+            <h3>{{ detail.name }}</h3>
+            <p>{{ detail.summary }}</p>
+            <pre class="code-block">{{ detail.code }}</pre>
+            <div class="live-example"><strong>Dans ce projet :</strong> {{ detail.liveExample }}</div>
+            <span class="pillar-card__hint">Ouvrir l’explication <span aria-hidden="true">↗</span></span>
+          </article>
+        }
+      </div>
+
+      <dialog #iocDialog class="oop-dialog" aria-modal="true"
+              aria-labelledby="ioc-dialog-title"
+              (click)="onIocDialogClick($event)"
+              (cancel)="selectedIocIndex.set(null)">
+        @if (selectedIoc(); as detail) {
+          <section class="modal oop-pillar-modal">
+            <header class="modal__head">
+              <div>
+                <span class="oop-pillar-modal__eyebrow">CONCEPT SPRING · 0{{ selectedIocIndex()! + 1 }}</span>
+                <h2 id="ioc-dialog-title">{{ detail.name }}</h2>
+                <p>{{ detail.title }}</p>
+              </div>
+              <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                      (click)="closeIocDialog()">×</button>
+            </header>
+
+            <div class="modal__body oop-pillar-modal__body">
+              <div class="oop-pillar-scene">
+                <figure class="oop-pillar-visual">
+                  <img [src]="detail.image" [alt]="detail.imageAlt"
+                       width="720" height="360" decoding="async">
+                  <figcaption>{{ detail.imageCaption }}</figcaption>
+                </figure>
+
+                <div class="oop-pillar-explanation">
+                  <span class="oop-pillar-explanation__label">LE PRINCIPE</span>
+                  <p>{{ detail.explanation }}</p>
+                </div>
+              </div>
+
+              <div class="oop-pillar-code">
+                <div class="oop-pillar-code__header">
+                  <span>EXEMPLE JAVA</span>
+                  <span>SPRING BOOT</span>
+                </div>
+                <pre class="code-block"><code>{{ detail.code }}</code></pre>
+              </div>
+
+              <div class="oop-pillar-live">
+                <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+                <p><strong>Dans ce projet</strong>{{ detail.liveExample }}</p>
+              </div>
+            </div>
+
+            <footer class="modal__foot oop-pillar-modal__foot">
+              <span class="oop-pillar-source"><span>CODE SOURCE</span>{{ detail.source }}</span>
+              <button type="button" class="btn btn--primary" (click)="closeIocDialog()">Compris</button>
+            </footer>
+          </section>
+        }
+      </dialog>
+    </section>
+  }
+
+  <!-- ============================================================ JPA -->
+  @if (activeTab() === 'jpa') {
+    <section class="stack">
+      <article class="card card--accent">
+        <h2 class="section-title">JPA : charger juste ce qu’il faut</h2>
+        <p class="section-intro">
+          Une relation ne dit pas seulement « ces tables sont liées ». Elle dit aussi <strong>quand</strong>
+          les données sont chargées. Mal choisir provoque soit des requêtes inutiles, soit le célèbre
+          problème N+1, soit une <span class="mono">LazyInitializationException</span>.
+        </p>
+      </article>
+
+      <div class="concept-list">
+        <article class="card concept-card">
+          <h3>EAGER — charger tout de suite</h3>
+          <p>
+            <span class="mono">Unit.base</span> et <span class="mono">Mission.unit</span> sont EAGER :
+            on affiche presque toujours le nom de la base ou de l’unité. Une jointure dans la même requête
+            évite des allers-retours.
+          </p>
+          <pre class="code-block">&#64;ManyToOne(fetch = FetchType.EAGER, optional = false)
+&#64;JoinColumn(name = "base_id")
+private Base base;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>LAZY — charger à la demande</h3>
+          <p>
+            <span class="mono">Personnel.unit</span>, les compétences et les missions affectées sont LAZY :
+            charger 500 militaires ne doit pas déclencher 500 requêtes pour des collections rarement
+            affichées.
+          </p>
+          <pre class="code-block">&#64;ManyToMany(mappedBy = "assignedPersonnel", fetch = FetchType.LAZY)
+private Set&lt;Mission&gt; missions = new LinkedHashSet&lt;&gt;();</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Le problème N+1</h3>
+          <p>
+            On charge N missions (1 requête), puis pour chaque mission on appelle
+            <span class="mono">getUnit().getName()</span> (N requêtes). Total : N+1. Solution :
+            <span class="mono">&#64;EntityGraph</span> ou une projection SQL qui joint les colonnes utiles.
+          </p>
+          <pre class="code-block">&#64;EntityGraph(attributePaths = &#123;"unit", "assignedPersonnel"&#125;)
+&#64;Query("select m from Mission m where m.id = :id")
+Optional&lt;Mission&gt; findDetailedById(Long id);</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Projections &amp; DTO</h3>
+          <p>
+            Les listes ne chargent pas d’entités : une requête renvoie directement des compteurs.
+            On évite ainsi les collections LAZY et on expose uniquement les champs nécessaires au front.
+          </p>
+          <p class="where">Où ? <span class="mono">UnitRepository.findAllSummaries()</span>, <span class="mono">MissionRepository.findAllSummaries()</span>.</p>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Héritage JOINED</h3>
+          <p>
+            <span class="mono">Personnel</span> est abstraite et utilise
+            <span class="mono">InheritanceType.JOINED</span> : une table commune + une table
+            <span class="mono">soldiers</span> + une table <span class="mono">officers</span>.
+            Pas de colonnes NULL inutiles, et les contraintes restent propres.
+          </p>
+          <pre class="code-block">&#64;Inheritance(strategy = InheritanceType.JOINED)
+&#64;DiscriminatorColumn(name = "personnel_type")
+public abstract class Personnel &#123; ... &#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Verrouillage optimiste</h3>
+          <p>
+            Chaque entité porte un champ <span class="mono">&#64;Version</span>. Si deux utilisateurs modifient
+            la même ligne, le second reçoit un HTTP 409 au lieu d’écraser silencieusement le travail du premier.
+          </p>
+          <pre class="code-block">&#64;Version
+private long version;</pre>
+        </article>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ Exceptions -->
+  @if (activeTab() === 'exceptions') {
+    <section class="stack">
+      <article class="card card--accent">
+        <h2 class="section-title">Checked vs unchecked : la vraie différence</h2>
+        <p class="section-intro">
+          Une exception <strong>vérifiée</strong> étend <span class="mono">Exception</span> : le compilateur
+          oblige à la gérer ou à la déclarer. Une exception <strong>non vérifiée</strong> étend
+          <span class="mono">RuntimeException</span> : elle signale souvent un bug ou une règle métier violée.
+          Dans les deux cas, un handler global évite de répéter des try/catch dans les contrôleurs.
+        </p>
+      </article>
+
+      <div class="concept-list">
+        <article class="card concept-card">
+          <h3>Unchecked — erreur d’usage</h3>
+          <p>
+            <span class="mono">ResourceNotFoundException</span>, <span class="mono">DuplicateMatriculeException</span>
+            et <span class="mono">BusinessRuleException</span> étendent <span class="mono">RuntimeException</span>.
+            On ne pollue pas les signatures : le handler les traduit en 404, 409 ou 400.
+          </p>
+          <pre class="code-block">public class ResourceNotFoundException extends RuntimeException &#123;
+    public ResourceNotFoundException(String resource, Object id) &#123; ... &#125;
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Checked — échec attendu</h3>
+          <p>
+            <span class="mono">ReportGenerationException</span> étend <span class="mono">Exception</span>.
+            Générer un rapport peut échouer pour une raison prévue (unité vide) : l’appelant doit en tenir compte.
+          </p>
+          <pre class="code-block">public interface ReportService &#123;
+    String generateUnitReport(Long unitId) throws ReportGenerationException;
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Handler global</h3>
+          <p>
+            <span class="mono">&#64;RestControllerAdvice</span> centralise la traduction exception → HTTP.
+            Le front reçoit toujours le même JSON <span class="mono">ApiError</span>, avec les erreurs
+            de validation champ par champ.
+          </p>
+          <pre class="code-block">&#64;ExceptionHandler(ResourceNotFoundException.class)
+ResponseEntity&lt;ApiError&gt; handleNotFound(...) &#123;
+    return build(HttpStatus.NOT_FOUND, ex.getMessage(), request, Map.of());
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Bonnes pratiques</h3>
+          <p>
+            Ne jamais exposer une stack trace au client. Logguer côté serveur, renvoyer un message
+            compréhensible côté client, et garder un handler « filet de sécurité » pour les erreurs
+            imprévues (HTTP 500).
+          </p>
+          <p class="where">Où ? <span class="mono">web/GlobalExceptionHandler.java</span></p>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <h3 class="card__title">Démonstration : endpoint qui déclare une exception vérifiée</h3>
+            <p class="card__subtitle">
+              <span class="mono">GET /api/reports/units/1</span> — le contrôleur déclare
+              <span class="mono">throws ReportGenerationException</span>.
+            </p>
+          </div>
+          <button type="button" class="btn btn--primary btn--sm" [disabled]="reportLoading()" (click)="loadReport()">
+            {{ reportLoading() ? 'Génération…' : 'Tester le rapport' }}
+          </button>
+        </div>
+
+        @if (reportError()) {
+          <div class="alert alert--danger">{{ reportError() }}</div>
+        } @else if (reportText()) {
+          <pre class="code-block code-block--report">{{ reportText() }}</pre>
+        } @else {
+          <p class="small muted">
+            Cliquez pour appeler l’API et afficher le rapport texte généré par le service.
+          </p>
+        }
+      </article>
+    </section>
+  }
+
+  <!-- ============================================================ Sécurité -->
+  @if (activeTab() === 'securite') {
+    <section class="stack">
+      <article class="card card--accent">
+        <h2 class="section-title">JWT : authentifier sans session serveur</h2>
+        <p class="section-intro">
+          Avec une session classique, le serveur garde en mémoire « qui est connecté » et le
+          navigateur renvoie un cookie. Ici, l’API est <strong>stateless</strong> : le serveur signe
+          un jeton, le front le renvoie à chaque appel dans l’en-tête
+          <span class="mono">Authorization: Bearer …</span>. N’importe quelle instance peut vérifier
+          la signature sans base de sessions partagée.
+        </p>
+      </article>
+
+      <div class="concept-list">
+        <article class="card concept-card">
+          <h3>1. Login : vérifier le mot de passe</h3>
+          <p>
+            <span class="mono">POST /api/auth/login</span> reçoit un identifiant et un mot de passe.
+            Spring Security charge l’utilisateur, compare le mot de passe au hash BCrypt, puis le
+            service signe un JWT. En cas d’échec : HTTP 401, jamais de détail sur la cause exacte.
+          </p>
+          <pre class="code-block">&#64;PostMapping("/login")
+public AuthResponse login(&#64;Valid &#64;RequestBody LoginRequest request) &#123;
+    return service.login(request);
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>2. Anatomie d’un JWT</h3>
+          <p>
+            Trois parties séparées par des points : <span class="mono">header.payload.signature</span>.
+            Le payload est simplement encodé en Base64URL, donc <strong>lisible par tous</strong>.
+            La signature HMAC garantit qu’il n’a pas été modifié. On n’y met jamais de secret.
+          </p>
+          <pre class="code-block">&#123;
+  "sub": "admin",
+  "iss": "military-management",
+  "exp": 1765564800,
+  "jti": "6f1c…",
+  "roles": ["ROLE_ADMIN"]
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>3. La chaîne de filtres</h3>
+          <p>
+            Chaque requête passe par le filtre <span class="mono">BearerTokenAuthenticationFilter</span> :
+            il lit l’en-tête, vérifie la signature et l’expiration, puis place l’utilisateur dans le
+            contexte de sécurité. Seul <span class="mono">/api/auth/login</span> est public.
+          </p>
+          <pre class="code-block">http
+  .csrf(AbstractHttpConfigurer::disable)
+  .sessionManagement(s -&gt;
+      s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+  .authorizeHttpRequests(auth -&gt; auth
+      .requestMatchers("/api/auth/login").permitAll()
+      .requestMatchers("/api/**").authenticated());</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>4. Logout : révoquer le jeton</h3>
+          <p>
+            Un JWT signé reste valide jusqu’à son expiration, même si l’utilisateur clique sur
+            « Déconnexion ». Pour un logout immédiat, on mémorise son identifiant
+            <span class="mono">jti</span> dans une liste de révocation jusqu’à sa date d’expiration.
+            Le validateur refuse ensuite ce jeton.
+          </p>
+          <pre class="code-block">public void logout(String tokenId, Instant expiresAt) &#123;
+    blacklist.revoke(tokenId, expiresAt);
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>5. BCrypt, pas de mot de passe en clair</h3>
+          <p>
+            BCrypt est lent et salé : deux utilisateurs avec le même mot de passe n’ont pas le même
+            hash. La base ne contient que le hash. On ne peut donc pas « relire » un mot de passe,
+            seulement vérifier une saisie.
+          </p>
+          <pre class="code-block">&#64;Bean
+PasswordEncoder passwordEncoder() &#123;
+    return new BCryptPasswordEncoder();
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>6. Côté Angular : intercepteur + guards</h3>
+          <p>
+            L’intercepteur ajoute le jeton à chaque appel API. Sur un 401, il nettoie la session et
+            renvoie vers <span class="mono">/login</span>. Les guards empêchent l’accès aux écrans
+            sans session valide et mémorisent l’URL demandée.
+          </p>
+          <pre class="code-block">const authenticated = token
+  ? req.clone(&#123; setHeaders: &#123;
+      Authorization: `Bearer $&#123;token&#125;`
+    &#125;&#125;)
+  : req;</pre>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <h3 class="card__title">Démonstration : appel protégé avec le jeton courant</h3>
+            <p class="card__subtitle">
+              <span class="mono">GET /api/auth/me</span> — sans le JWT, l’API répondrait 401.
+            </p>
+          </div>
+          <button type="button" class="btn btn--primary btn--sm" [disabled]="profileLoading()"
+                  (click)="loadProfile()">
+            {{ profileLoading() ? 'Appel…' : 'Tester /api/auth/me' }}
+          </button>
+        </div>
+
+        @if (profileError()) {
+          <div class="alert alert--danger">{{ profileError() }}</div>
+        } @else {
+          @if (profile(); as current) {
+            <dl class="detail-list">
+              <div><dt>Utilisateur</dt><dd class="mono">{{ current.username }}</dd></div>
+              <div><dt>Nom affiché</dt><dd>{{ current.displayName }}</dd></div>
+              <div><dt>Rôle technique</dt><dd class="mono">{{ current.role }}</dd></div>
+              <div><dt>Rôle lisible</dt><dd>{{ current.roleLabel }}</dd></div>
+            </dl>
+          } @else {
+            <p class="small muted">
+              Cliquez pour appeler l’API : l’intercepteur ajoute automatiquement le jeton Bearer.
+            </p>
+          }
+        }
+      </article>
+    </section>
+  }
+
+  <!-- ============================================================ Structures -->
+  @if (activeTab() === 'structures') {
+    <section class="stack">
+      @if (structures(); as demo) {
+        <article class="card card--accent">
+          <h2 class="section-title">{{ demo.title }}</h2>
+          <p class="section-intro">{{ demo.introduction }}</p>
+          <div class="row mt-1">
+            <span class="badge badge--dark">{{ structureCount() }} structures</span>
+            <span class="badge badge--neutral">{{ demo.patrolOrder.length }} éléments de patrouille</span>
+            <span class="badge badge--neutral">{{ demo.priorityOrder.length }} missions priorisées</span>
+          </div>
+        </article>
+
+        <div class="concept-list">
+          @for (card of demo.structures; track card.name) {
+            <article class="card concept-card">
+              <div class="row">
+                <h3>{{ card.name }}</h3>
+                <span class="badge badge--neutral">{{ card.family }}</span>
+              </div>
+              <p><strong>Usage :</strong> {{ card.usage }}</p>
+              <p>{{ card.explanation }}</p>
+              <p class="where">Complexité : {{ card.complexity }} · démo : {{ card.demoSize }} élément(s)</p>
+            </article>
+          }
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <h3 class="card__title">LinkedList — ordre de patrouille</h3>
+            <p class="card__subtitle">Ajout en tête et en queue en O(1).</p>
+            <ol class="ordered-list">
+              @for (name of demo.patrolOrder; track name) {
+                <li>{{ name }}</li>
+              }
+            </ol>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">PriorityQueue — missions par priorité</h3>
+            <p class="card__subtitle">La plus critique sort en premier.</p>
+            <ol class="ordered-list">
+              @for (code of demo.priorityOrder; track code) {
+                <li class="mono">{{ code }}</li>
+              }
+            </ol>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">HashSet &amp; LinkedHashSet — compétences</h3>
+            <p class="card__subtitle">Unicité, puis ordre d’insertion.</p>
+            <div class="tag-list">
+              @for (skill of demo.uniqueSkills; track skill) {
+                <span class="tag">{{ skill }}</span>
+              }
+            </div>
+            <hr class="divider">
+            <p class="small muted">Ordre conservé :</p>
+            <div class="tag-list">
+              @for (skill of demo.orderedSkills; track skill) {
+                <span class="tag">{{ skill }}</span>
+              }
+            </div>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">HashMap &amp; TreeMap — index</h3>
+            <p class="card__subtitle">Recherche par clé O(1), puis parcours trié.</p>
+            <h4 class="mini-title">Par matricule</h4>
+            <ul class="key-value-list">
+              @for (entry of demo.personnelByMatricule | keyvalue; track entry.key) {
+                <li><span class="mono">{{ entry.key }}</span> → {{ entry.value }}</li>
+              }
+            </ul>
+            <h4 class="mini-title">Effectifs par grade (TreeMap)</h4>
+            <ul class="key-value-list">
+              @for (entry of demo.personnelByRank | keyvalue; track entry.key) {
+                <li><span>{{ entry.key }}</span> → <strong>{{ entry.value }}</strong></li>
+              }
+            </ul>
+          </article>
+        </div>
+
+        <article class="card card--accent">
+          <p class="section-intro"><strong>À retenir :</strong> {{ demo.conclusion }}</p>
+        </article>
+      }
+    </section>
+  }
+
+  <!-- ============================================================ Angular -->
+  @if (activeTab() === 'angular') {
+    <section class="stack">
+      <article class="card card--accent">
+        <h2 class="section-title">Angular 19 : les choix du projet</h2>
+        <p class="section-intro">
+          Pas de NgModules : chaque écran est un composant <em>standalone</em> chargé à la demande.
+          L’état local utilise des <em>signals</em>, les formulaires sont réactifs et les erreurs HTTP
+          sont centralisées par un intercepteur fonctionnel.
+        </p>
+      </article>
+
+      <div class="concept-list">
+        <article class="card concept-card">
+          <h3>Standalone &amp; lazy loading</h3>
+          <p>
+            <span class="mono">loadComponent</span> télécharge le code d’un écran seulement quand on
+            navigue vers lui. Le bundle initial reste petit.
+          </p>
+          <pre class="code-block">&#123;
+  path: 'personnel',
+  loadComponent: () =&gt;
+    import('./features/personnel/personnel.component')
+      .then(m =&gt; m.PersonnelComponent)
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Signals</h3>
+          <p>
+            Un signal est une valeur réactive : quand il change, Angular sait exactement quelles vues
+            doivent être recalculées. Avec <span class="mono">OnPush</span>, on évite les vérifications
+            inutiles de tout l’arbre.
+          </p>
+          <pre class="code-block">readonly missions = signal&lt;MissionSummary[]&gt;([]);
+readonly totals = computed(() =&gt; (&#123; ... &#125;));</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Control flow intégré</h3>
+          <p>
+            Angular 19 fournit <span class="mono">&#64;if</span>, <span class="mono">&#64;for</span> et
+            <span class="mono">&#64;empty</span> directement dans le template. Plus besoin de
+            <span class="mono">*ngIf</span> / <span class="mono">*ngFor</span> ni d’importer
+            <span class="mono">CommonModule</span> pour ça.
+          </p>
+          <pre class="code-block">&#64;for (mission of missions(); track mission.id) &#123;
+  &lt;tr&gt;...&lt;/tr&gt;
+&#125; &#64;empty &#123;
+  &lt;p&gt;Aucune mission&lt;/p&gt;
+&#125;</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Formulaires réactifs</h3>
+          <p>
+            Les règles de saisie sont dans le TypeScript
+            (<span class="mono">Validators.required</span>, <span class="mono">pattern</span>), pas dans le HTML.
+            On peut tester le formulaire sans le DOM et afficher les erreurs de l’API champ par champ.
+          </p>
+          <pre class="code-block">this.fb.group(&#123;
+  matricule: ['', [Validators.required, Validators.pattern(/^MIL-\\d&#123;4&#125;$/)]],
+  unitId: this.fb.control&lt;number | null&gt;(null, Validators.required)
+&#125;);</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>Intercepteur fonctionnel</h3>
+          <p>
+            Toutes les erreurs HTTP passent par <span class="mono">errorInterceptor</span>, qui affiche
+            un toast lisible. Les composants ne répètent pas la même logique de gestion d’erreur.
+          </p>
+          <pre class="code-block">provideHttpClient(withInterceptors([errorInterceptor]))</pre>
+        </article>
+
+        <article class="card concept-card">
+          <h3>DTO côté front</h3>
+          <p>
+            Les interfaces TypeScript (<span class="mono">PersonnelSummary</span>,
+            <span class="mono">MissionDetail</span>) reproduisent les DTO du backend. Le front ne dépend
+            jamais de la forme des entités JPA.
+          </p>
+          <p class="where">Où ? <span class="mono">core/models/</span></p>
+        </article>
+      </div>
+    </section>
+  }
+</div>

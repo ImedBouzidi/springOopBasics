@@ -1,0 +1,155 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Tableau de bord</h1>
+      <p class="page-subtitle">
+        Vue d’ensemble des effectifs, des unités et des opérations. Les données viennent de l’API
+        Spring Boot 4 et sont affichées via des composants Angular 19 standalone.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn" routerLink="/concepts">Comprendre le code</a>
+      <a class="btn btn--primary" routerLink="/personnel">Gérer le personnel</a>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="card loading-row"><span class="spinner"></span> Chargement du théâtre d’opérations…</div>
+  } @else if (error()) {
+    <div class="empty-state">
+      <strong>{{ error() }}</strong>
+      <span>Vérifiez que le backend écoute sur <span class="mono">http://localhost:8080</span>.</span>
+    </div>
+  } @else {
+    <section class="grid grid--4" aria-label="Indicateurs clés">
+      <article class="card stat-card">
+        <p class="stat-card__label">Effectif total</p>
+        <p class="stat-card__value">{{ stats().personnel }}</p>
+        <p class="stat-card__hint">{{ stats().active }} actifs · {{ readiness() }} % de disponibilité</p>
+      </article>
+      <article class="card stat-card">
+        <p class="stat-card__label">Unités</p>
+        <p class="stat-card__value">{{ stats().units }}</p>
+        <p class="stat-card__hint">réparties sur {{ stats().bases }} bases</p>
+      </article>
+      <article class="card stat-card">
+        <p class="stat-card__label">Missions</p>
+        <p class="stat-card__value">{{ stats().missions }}</p>
+        <p class="stat-card__hint">{{ stats().activeMissions }} en cours · {{ stats().plannedMissions }} planifiées</p>
+      </article>
+      <article class="card stat-card">
+        <p class="stat-card__label">Masse salariale</p>
+        <p class="stat-card__value">{{ stats().payroll | currency:'EUR':'symbol':'1.0-0' }}</p>
+        <p class="stat-card__hint">solde mensuelle cumulée</p>
+      </article>
+    </section>
+
+    <section class="grid grid--3">
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">État des forces</h2>
+            <p class="card__subtitle">Part de militaires actifs</p>
+          </div>
+          <span class="badge badge--green">{{ readiness() }} %</span>
+        </div>
+        <div class="meter" role="img" [attr.aria-label]="readiness() + ' pour cent actifs'">
+          <span [style.width.%]="readiness()"></span>
+        </div>
+        <p class="small muted mt-1">
+          {{ stats().active }} militaires sur {{ stats().personnel }} sont déployables.
+          La règle vit dans le domaine : <span class="mono">Personnel.canBeDeployed()</span>.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Composition</h2>
+            <p class="card__subtitle">Soldats et officiers</p>
+          </div>
+        </div>
+        <div class="composition">
+          <div class="composition__row">
+            <span>Soldats</span>
+            <strong>{{ stats().soldiers }}</strong>
+          </div>
+          <div class="meter meter--accent"><span [style.width.%]="soldierShare()"></span></div>
+          <div class="composition__row">
+            <span>Officiers</span>
+            <strong>{{ stats().officers }}</strong>
+          </div>
+          <div class="meter meter--dark"><span [style.width.%]="officerShare()"></span></div>
+        </div>
+        <p class="small muted mt-2">
+          Héritage : <span class="mono">Soldier</span> et <span class="mono">Officer</span> étendent
+          <span class="mono">Personnel</span>, chacun avec son propre calcul de solde.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Activité opérationnelle</h2>
+            <p class="card__subtitle">Répartition des missions</p>
+          </div>
+        </div>
+        <ul class="mission-stats">
+          <li><span class="badge badge--green">En cours</span><strong>{{ stats().activeMissions }}</strong></li>
+          <li><span class="badge badge--blue">Planifiées</span><strong>{{ stats().plannedMissions }}</strong></li>
+          <li><span class="badge badge--neutral">Terminées</span><strong>{{ stats().completedMissions }}</strong></li>
+        </ul>
+        <a class="btn btn--sm mt-2" routerLink="/missions">Voir toutes les missions</a>
+      </article>
+    </section>
+
+    <section class="grid grid--2">
+      <article class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Dernières missions</h2>
+            <p class="card__subtitle">Triées par priorité décroissante côté API</p>
+          </div>
+          <a class="btn btn--sm" routerLink="/missions">Tout voir</a>
+        </div>
+
+        @if (recentMissions().length === 0) {
+          <div class="empty-state"><strong>Aucune mission</strong><span>Créez la première opération.</span></div>
+        } @else {
+          <div class="stack">
+            @for (mission of recentMissions(); track mission.id) {
+              <div class="mission-row">
+                <div>
+                  <p class="mission-row__title">{{ mission.title }}</p>
+                  <p class="cell-muted">{{ mission.code }} · {{ mission.unitCode }} · {{ mission.assignedCount }} affecté(s)</p>
+                </div>
+                <div class="row">
+                  <span [class]="priorityClass(mission.priority)">{{ mission.priorityLabel }}</span>
+                  <span [class]="statusClass(mission.status)">{{ mission.statusLabel }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </article>
+
+      <article class="card card--accent">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Ce que ce projet démontre</h2>
+            <p class="card__subtitle">Un support concret pour l’entretien</p>
+          </div>
+        </div>
+        <ul class="learning-list">
+          <li><strong>POO</strong> — abstraction, encapsulation, héritage, polymorphisme.</li>
+          <li><strong>IoC</strong> — Spring injecte les services et les stratégies de promotion.</li>
+          <li><strong>JPA</strong> — relations EAGER/LAZY, N+1, projections, verrouillage optimiste.</li>
+          <li><strong>DTO & exceptions</strong> — contrats d’API, handler global, checked vs unchecked.</li>
+          <li><strong>Structures</strong> — ArrayList, LinkedList, HashSet, HashMap, TreeMap, PriorityQueue.</li>
+          <li><strong>Angular 19</strong> — standalone, signals, control flow, interceptor fonctionnel.</li>
+        </ul>
+        <a class="btn btn--primary btn--sm mt-2" routerLink="/concepts">Ouvrir le guide interactif</a>
+      </article>
+    </section>
+  }
+</div>
