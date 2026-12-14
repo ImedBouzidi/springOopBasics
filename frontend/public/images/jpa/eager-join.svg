@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>La table missions et la table units sont jointes en une seule requête grâce à unit_id</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .join { stroke-dasharray: 6 6; animation: dash 1.8s linear infinite; }
+      .flow { animation: flow 2.8s ease-in-out infinite; }
+      .glow { animation: glow 2.8s ease-in-out infinite; }
+      .result { animation: result 2.8s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -24; } }
+      @keyframes flow {
+        0% { transform: translateY(-7px); opacity: 0; }
+        22% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateY(24px); opacity: 0; }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: .26; }
+        50% { opacity: .72; }
+      }
+      @keyframes result {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-2px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .join, .flow, .glow, .result { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="54" y="62" width="232" height="118" rx="12" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="72" y="86" fill="#8C9183" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.3">TABLE missions</text>
+  <rect x="70" y="96" width="200" height="24" rx="4" fill="#EEF2E7"/>
+  <g fill="#415033" font-family="monospace" font-size="8.5" font-weight="700">
+    <text x="78" y="112">id</text><text x="118" y="112">code</text><text x="184" y="112">unit_id</text>
+  </g>
+  <g fill="#363B31" font-family="monospace" font-size="9">
+    <text x="78" y="137">7</text><text x="118" y="137">M07</text><text x="184" y="137" fill="#4F7A3F">12</text>
+    <text x="78" y="158">8</text><text x="118" y="158">M08</text><text x="184" y="158">4</text>
+  </g>
+
+  <rect x="434" y="62" width="232" height="118" rx="12" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="452" y="86" fill="#8C9183" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.3">TABLE units</text>
+  <rect x="450" y="96" width="200" height="24" rx="4" fill="#EEF2E7"/>
+  <g fill="#415033" font-family="monospace" font-size="8.5" font-weight="700">
+    <text x="458" y="112">id</text><text x="520" y="112">code</text><text x="590" y="112">name</text>
+  </g>
+  <g fill="#363B31" font-family="monospace" font-size="9">
+    <text x="458" y="137" fill="#4F7A3F">12</text><text x="520" y="137">QG-N</text><text x="590" y="137">QG NORD</text>
+    <text x="458" y="158">4</text><text x="520" y="158">1RE-C</text><text x="590" y="158">1RE CIE</text>
+  </g>
+
+  <path class="join" d="M286 137h148" stroke="#72865A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="360" cy="137" r="19" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="360" y="140" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">JOIN</text>
+  <text x="360" y="181" text-anchor="middle" fill="#72865A" font-family="monospace" font-size="8.5">u.id = m.unit_id</text>
+
+  <path d="M360 190v20" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m353 204 7 8 7-8" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="360" cy="190" r="4.5" fill="#4F7A3F"/>
+
+  <rect class="glow" x="158" y="218" width="404" height="72" rx="18" fill="none" stroke="#A8B97D" stroke-width="2"/>
+  <g class="result">
+    <rect x="166" y="226" width="388" height="56" rx="13" fill="#313C29"/>
+    <text x="184" y="247" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">RÉSULTAT · OBJET MISSION</text>
+    <text x="184" y="269" fill="#fff" font-family="monospace" font-size="10.5" font-weight="700">M07 «Sentinelle»</text>
+    <text x="334" y="269" fill="#E7E0CF" font-family="monospace" font-size="10">→ unit = QG NORD (EAGER)</text>
+    <rect x="482" y="242" width="58" height="24" rx="12" fill="#A8B97D"/>
+    <text x="511" y="258" text-anchor="middle" fill="#252E20" font-family="Arial,sans-serif" font-size="8" font-weight="700">1 REQUÊTE</text>
+  </g>
+
+  <text x="360" y="330" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">UNE JOINTURE RAMÈNE LA MISSION ET SON UNITÉ</text>
+</svg>

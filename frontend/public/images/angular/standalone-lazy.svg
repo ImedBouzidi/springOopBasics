@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Route lazy : loadComponent télécharge le chunk du composant standalone seulement à la navigation</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .packet { animation: packet 3s ease-in-out infinite; }
+      .chunk { animation: chunk 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .route { animation: route 3s ease-in-out infinite; }
+      @keyframes packet {
+        0% { transform: translateX(0); opacity: 0; }
+        15% { opacity: 1; }
+        75% { opacity: 1; }
+        100% { transform: translateX(76px); opacity: 0; }
+      }
+      @keyframes chunk {
+        0%, 100% { opacity: .55; }
+        45% { opacity: 1; }
+      }
+      @keyframes route {
+        0%, 100% { opacity: .55; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .packet, .chunk, .route { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">APP.ROUTES.TS</text>
+  <rect x="42" y="72" width="252" height="150" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="58" y="94" fill="#C9D6A4" font-family="monospace" font-size="8" font-weight="700">&#123;</text>
+  <text x="70" y="110" fill="#E7E0CF" font-family="monospace" font-size="7.6">path: 'concepts',</text>
+  <text x="70" y="126" fill="#E7E0CF" font-family="monospace" font-size="7.6">canActivate: [authGuard],</text>
+  <text x="70" y="142" fill="#C9D6A4" font-family="monospace" font-size="7.6">loadComponent: () =&gt;</text>
+  <text x="82" y="158" fill="#C9D6A4" font-family="monospace" font-size="7.6">import('./concepts.component')</text>
+  <text x="94" y="174" fill="#C9D6A4" font-family="monospace" font-size="7.6">.then(m =&gt; m.ConceptsComponent)</text>
+  <text x="58" y="196" fill="#C9D6A4" font-family="monospace" font-size="8" font-weight="700">&#125;</text>
+  <circle class="route" cx="282" cy="86" r="4" fill="#A8B97D"/>
+
+  <path d="M294 148h58" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m345 141 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="304" cy="148" r="4" fill="#4F7A3F"/>
+  <text x="323" y="134" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8" font-weight="700" letter-spacing=".8">NAVIGATION</text>
+
+  <rect x="354" y="72" width="150" height="150" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="370" y="92" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">BUNDLE INITIAL</text>
+  <rect x="370" y="104" width="118" height="24" rx="7" fill="#F2EEE2" stroke="#D8D0BE"/>
+  <text x="429" y="120" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7.5">main.js</text>
+  <rect x="370" y="136" width="118" height="24" rx="7" fill="#F2EEE2" stroke="#D8D0BE"/>
+  <text x="429" y="152" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7.5">styles.css</text>
+  <text x="370" y="182" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">écrans non importés</text>
+  <text x="370" y="196" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">= non téléchargés</text>
+
+  <path d="M504 148h30" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="m527 141 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="chunk" x="534" y="72" width="144" height="150" rx="11" fill="#E8EDDC" stroke="#A8B97D" stroke-width="2"/>
+  <text x="550" y="92" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">CHUNK LAZY</text>
+  <rect x="550" y="104" width="112" height="24" rx="7" fill="#fff" stroke="#A8B97D"/>
+  <text x="606" y="120" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="6.8">concepts.component.js</text>
+  <text x="550" y="144" fill="#363B31" font-family="Arial,sans-serif" font-size="7">téléchargé à la 1re visite</text>
+  <text x="550" y="158" fill="#363B31" font-family="Arial,sans-serif" font-size="7">puis mis en cache</text>
+  <rect x="550" y="172" width="112" height="30" rx="8" fill="#313C29"/>
+  <text x="606" y="191" text-anchor="middle" fill="#C9D6A4" font-family="monospace" font-size="7.2" font-weight="700">standalone</text>
+
+  <rect x="42" y="244" width="636" height="82" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="58" y="266" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">AUCUN NGMODULE</text>
+  <text x="58" y="288" fill="#252E20" font-family="monospace" font-size="8">&#64;Component(&#123; standalone: true, imports: [KeyValuePipe] &#125;)</text>
+  <text x="58" y="308" fill="#363B31" font-family="Arial,sans-serif" font-size="7.4">Le composant déclare lui-même ce dont il a besoin : template, styles et dépendances visibles.</text>
+</svg>

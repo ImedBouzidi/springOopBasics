@@ -1,0 +1,87 @@
+<dialog #dialog class="workflow-dialog" aria-modal="true" aria-labelledby="workflow-title"
+        (cancel)="close()" (click)="onBackdrop($event)">
+  <section class="workflow">
+    <header class="workflow__head">
+      <div class="workflow__head-copy">
+        <p class="workflow__eyebrow">
+          <span class="workflow__pulse" aria-hidden="true"></span>
+          TRAÇAGE D’EXÉCUTION · {{ trace()?.operation }}
+        </p>
+        <h2 id="workflow-title">
+          {{ trace()?.title }}<span class="workflow__subject"> — {{ trace()?.subject }}</span>
+        </h2>
+        <p class="workflow__sub">
+          {{ trace()?.subtitle ?? 'Chaque étape affiche le code réellement exécuté par le front et le backend pour cette opération.' }}
+        </p>
+      </div>
+      <button type="button" class="modal__close" aria-label="Fermer le parcours" (click)="close()">×</button>
+    </header>
+
+    <div class="workflow__body">
+      <nav class="workflow__steps" aria-label="Étapes du parcours">
+        <ol>
+          @for (stepItem of steps(); track stepItem.label; let i = $index) {
+            <li>
+              <button type="button" class="workflow-step"
+                      [class.workflow-step--active]="i === index()"
+                      [class.workflow-step--done]="i < index()"
+                      [attr.aria-current]="i === index() ? 'step' : null"
+                      (click)="goTo(i)">
+                <span class="workflow-step__dot">{{ i < index() ? '✓' : (i < 9 ? '0' + (i + 1) : i + 1) }}</span>
+                <span class="workflow-step__text">
+                  <strong>{{ stepItem.label }}</strong>
+                  <small>{{ stepItem.status }}</small>
+                </span>
+              </button>
+            </li>
+          }
+        </ol>
+      </nav>
+
+      @for (current of [step()]; track panelKey()) {
+        @if (current) {
+          <article class="workflow__panel" aria-live="polite">
+            <header class="workflow__panel-head">
+              <span class="workflow__counter">ÉTAPE 0{{ index() + 1 }} <span>/</span> 0{{ steps().length }}</span>
+              <span class="workflow__badge">{{ current.status }}</span>
+            </header>
+
+            <h3 class="workflow__title">{{ current.title }}</h3>
+            <p class="workflow__explanation">{{ current.explanation }}</p>
+
+            <div class="workflow__code">
+              <div class="workflow__code-head">
+                <span class="workflow__file">{{ current.source }}</span>
+                <span class="workflow__live"><i aria-hidden="true"></i> code exécuté</span>
+              </div>
+              <div class="workflow__pre">
+                @for (line of lines(); track lineKey($index)) {
+                  <span class="workflow__line" [style.animation-delay.ms]="$index * 55"><span class="workflow__ln">{{ $index + 1 }}</span>{{ line }}</span>
+                }
+              </div>
+              <span class="workflow__scan" aria-hidden="true"></span>
+            </div>
+          </article>
+        }
+      }
+    </div>
+
+    <footer class="workflow__foot">
+      <div class="workflow__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+           [attr.aria-valuenow]="progress().toFixed(0)" aria-label="Progression du parcours">
+        <span [style.width.%]="progress()"></span>
+      </div>
+      <div class="workflow__controls">
+        <button type="button" class="btn btn--sm" [disabled]="index() === 0" (click)="previous()">
+          ← Précédent
+        </button>
+        <button type="button" class="btn btn--sm" (click)="togglePlay()">
+          {{ finished() ? '↺ Rejouer' : (playing() ? 'Pause' : 'Reprendre') }}
+        </button>
+        <button type="button" class="btn btn--sm btn--primary" (click)="next()">
+          {{ isLast() ? 'Terminer' : 'Suivant →' }}
+        </button>
+      </div>
+    </footer>
+  </section>
+</dialog>

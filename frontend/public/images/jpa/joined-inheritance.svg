@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>La table personnel partage son identifiant avec les tables soldiers et officers</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .edge { stroke-dasharray: 6 6; animation: dash 1.8s linear infinite; }
+      .child { animation: child 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .c2 { animation-delay: 1.6s; }
+      .disc { animation: disc 3.2s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -24; } }
+      @keyframes child {
+        0%, 100% { opacity: .55; }
+        35%, 80% { opacity: 1; }
+      }
+      @keyframes disc {
+        0%, 100% { opacity: .72; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge, .child, .disc { animation: none; }
+        .child { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="166" y="58" width="388" height="132" rx="13" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="184" y="81" fill="#8C9183" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.3">TABLE MÈRE · COMMUNE</text>
+  <text x="184" y="104" fill="#252E20" font-family="monospace" font-size="15" font-weight="700">personnel</text>
+  <rect x="518" y="68" width="24" height="24" rx="6" fill="#E8EDDC"/>
+  <text x="530" y="84" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="800">P</text>
+
+  <rect x="182" y="118" width="356" height="24" rx="4" fill="#EEF2E7"/>
+  <g fill="#415033" font-family="monospace" font-size="8" font-weight="700">
+    <text x="190" y="134">id</text>
+    <text x="234" y="134">matricule</text>
+    <text x="324" y="134">rank</text>
+    <text x="402" y="134">personnel_type</text>
+  </g>
+  <g fill="#363B31" font-family="monospace" font-size="8.5">
+    <text x="190" y="160" fill="#4F7A3F">1</text><text x="234" y="160">MIL-2048</text><text x="324" y="160">CAPITAINE</text><text x="402" y="160" fill="#4F7A3F">SOLDAT</text>
+    <text x="190" y="179">2</text><text x="234" y="179">MIL-3110</text><text x="324" y="179">COMMANDANT</text><text x="402" y="179">OFFICIER</text>
+  </g>
+
+  <path class="edge" d="M286 190v22l-82 22" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="edge" d="M434 190v22l82 22" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m212 226 8 8-10 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m508 226-8 8 10 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="327" y="198" width="66" height="20" rx="10" fill="#F7F2E5" stroke="#C9C0AC"/>
+  <text x="360" y="212" text-anchor="middle" fill="#72865A" font-family="monospace" font-size="7.5" font-weight="700">id = PK</text>
+
+  <g class="child">
+    <rect x="42" y="238" width="292" height="82" rx="12" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+    <text x="60" y="261" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">TABLE FILLE · SOLDAT</text>
+    <text x="60" y="282" fill="#fff" font-family="monospace" font-size="13" font-weight="700">soldiers</text>
+    <text x="60" y="302" fill="#E7E0CF" font-family="monospace" font-size="8.5">personnel_id (PK/FK) · specialty</text>
+  </g>
+
+  <g class="child c2">
+    <rect x="386" y="238" width="292" height="82" rx="12" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+    <text x="404" y="261" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">TABLE FILLE · OFFICIER</text>
+    <text x="404" y="282" fill="#fff" font-family="monospace" font-size="13" font-weight="700">officers</text>
+    <text x="404" y="302" fill="#E7E0CF" font-family="monospace" font-size="8.5">personnel_id (PK/FK) · command_level</text>
+  </g>
+
+  <rect x="572" y="58" width="104" height="24" rx="12" fill="#313C29"/>
+  <text x="624" y="74" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing=".8">JOINED</text>
+  <rect class="disc" x="166" y="202" width="150" height="18" rx="9" fill="#E8EDDC"/>
+  <text x="241" y="215" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="7" font-weight="700">discriminant : personnel_type</text>
+
+  <text x="360" y="342" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">PAS DE COLONNES NULL INUTILES</text>
+</svg>

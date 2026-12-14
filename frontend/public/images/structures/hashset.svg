@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>HashSet : hashCode choisit un bucket, equals rejette les doublons, sans ordre garanti</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .drop1 { animation: drop1 4s ease-in-out infinite; }
+      .drop2 { animation: drop2 4s ease-in-out infinite; }
+      .slot { animation: slot 4s ease-in-out infinite; }
+      .pulse { animation: pulse 4s ease-in-out infinite; }
+      @keyframes drop1 {
+        0% { transform: translate(0, 0); opacity: 0; }
+        12% { opacity: 1; }
+        42% { transform: translate(78px, 66px); opacity: 1; }
+        52%, 100% { transform: translate(78px, 66px); opacity: 0; }
+      }
+      @keyframes drop2 {
+        0%, 48% { transform: translate(0, 0); opacity: 0; }
+        58% { opacity: 1; }
+        80% { transform: translate(78px, 66px); opacity: 1; }
+        92%, 100% { transform: translate(78px, 66px); opacity: 0; }
+      }
+      @keyframes slot {
+        0%, 40% { fill: #fff; }
+        46%, 90% { fill: #EEF2E7; }
+        100% { fill: #fff; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: .3; }
+        50% { opacity: .7; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .drop1, .drop2, .slot, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">HASHSET · UNICITÉ PAR HACHAGE</text>
+  <text x="678" y="64" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="8">add("Tir de précision") ×2</text>
+
+  <rect x="44" y="84" width="196" height="34" rx="9" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="58" y="105" fill="#C9D6A4" font-family="monospace" font-size="8.5" font-weight="700">"Tir de précision"</text>
+  <rect x="44" y="130" width="196" height="34" rx="9" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="58" y="151" fill="#C9D6A4" font-family="monospace" font-size="8.5" font-weight="700">"Tir de précision"</text>
+
+  <path d="M252 101h30" stroke="#4F7A3F" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M270 95l9 6-9 6" stroke="#4F7A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="302" y="104" fill="#4F7A3F" font-family="monospace" font-size="8" font-weight="700">hashCode()</text>
+  <text x="302" y="118" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">→ même bucket</text>
+
+  <path d="M436 108h28" stroke="#4F7A3F" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M454 102l9 6-9 6" stroke="#4F7A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="monospace" font-size="8" fill="#8C9183">
+    <text x="516" y="130" text-anchor="middle">bucket 0</text>
+    <text x="516" y="158" text-anchor="middle">bucket 1</text>
+    <text x="516" y="186" text-anchor="middle">bucket 2</text>
+    <text x="516" y="214" text-anchor="middle">bucket 3</text>
+  </g>
+  <g>
+    <rect x="572" y="120" width="106" height="20" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="572" y="148" width="106" height="20" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect class="slot" x="572" y="176" width="106" height="20" rx="6" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <rect x="572" y="204" width="106" height="20" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="625" y="192" text-anchor="middle" fill="#4F7A3F" font-family="monospace" font-size="7.5" font-weight="700">Tir de précision</text>
+  </g>
+
+  <circle class="drop1" cx="72" cy="101" r="5" fill="#4F7A3F"/>
+  <circle class="drop2" cx="72" cy="147" r="5" fill="#4F7A3F"/>
+
+  <g>
+    <rect x="250" y="150" width="118" height="30" rx="8" fill="#F7E7E4" stroke="#D68F85" stroke-width="2"/>
+    <text x="309" y="169" text-anchor="middle" fill="#A63D32" font-family="Arial,sans-serif" font-size="8" font-weight="700">equals → doublon</text>
+    <text x="309" y="196" text-anchor="middle" fill="#A63D32" font-family="monospace" font-size="8" font-weight="700">rejeté · taille = 1</text>
+  </g>
+
+  <text x="360" y="250" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="8">Le second ajout trouve la même case : hashCode identique, puis equals confirme l'existence.</text>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="44" y="266" width="190" height="34" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="58" y="287" fill="#4F7A3F" font-weight="700">add / contains · O(1) moy.</text>
+    <rect x="246" y="266" width="198" height="34" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="260" y="287" fill="#7A541C" font-weight="700">parcours d'un bucket · O(n)</text>
+    <rect x="456" y="266" width="226" height="34" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="470" y="287" fill="#363B31" font-weight="700">pas d'index, pas d'ordre garanti</text>
+  </g>
+
+  <text x="360" y="342" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">HASHCODE TRIE, EQUALS VÉRIFIE, LE DOUBLON DISPARAÎT</text>
+</svg>

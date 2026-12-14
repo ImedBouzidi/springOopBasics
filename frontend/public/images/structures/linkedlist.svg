@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>LinkedList : ajout aux extrémités en O(1), accès à un index en O(n) par parcours</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .travel { animation: travel 3.6s ease-in-out infinite; }
+      .target { animation: target 3.6s ease-in-out infinite; }
+      .end { animation: end 3.6s ease-in-out infinite; }
+      @keyframes travel {
+        0% { transform: translateX(0); opacity: 0; }
+        10% { opacity: 1; }
+        70% { transform: translateX(378px); opacity: 1; }
+        82%, 100% { transform: translateX(378px); opacity: 0; }
+      }
+      @keyframes target {
+        0%, 55% { stroke: #D8D0BE; }
+        70%, 100% { stroke: #4F7A3F; }
+      }
+      @keyframes end {
+        0%, 100% { opacity: .45; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .travel, .target, .end { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">LINKEDLIST · NŒUDS CHAÎNÉS</text>
+  <text x="606" y="64" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="8">get(3)</text>
+
+  <g font-family="Arial,sans-serif" font-size="6.8" font-weight="700" letter-spacing="1">
+    <text x="106" y="94" text-anchor="middle" fill="#4F7A3F">HEAD</text>
+    <text x="602" y="94" text-anchor="middle" fill="#8C9183">TAIL</text>
+  </g>
+  <path d="M106 100v18" stroke="#4F7A3F" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <path d="M602 100v18" stroke="#8C9183" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+  <g>
+    <rect x="48" y="124" width="116" height="62" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <path d="M132 124v62" stroke="#E4DECF" stroke-width="2"/>
+    <rect x="180" y="124" width="116" height="62" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <path d="M264 124v62" stroke="#E4DECF" stroke-width="2"/>
+    <rect x="312" y="124" width="116" height="62" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <path d="M396 124v62" stroke="#E4DECF" stroke-width="2"/>
+    <rect class="target" x="444" y="124" width="116" height="62" rx="10" fill="#EEF2E7" stroke="#D8D0BE" stroke-width="2.5"/>
+    <path d="M528 124v62" stroke="#E4DECF" stroke-width="2"/>
+    <rect x="576" y="124" width="96" height="62" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <path d="M640 124v62" stroke="#E4DECF" stroke-width="2"/>
+  </g>
+  <g font-family="monospace" font-size="10" font-weight="700" fill="#252E20" text-anchor="middle">
+    <text x="90" y="160">P1</text><text x="222" y="160">P2</text>
+    <text x="354" y="160">P3</text><text x="486" y="160">P4</text>
+    <text x="612" y="160">P5</text>
+  </g>
+
+  <g stroke="#72865A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 142h12"/><path d="m169 137 6 5-6 5"/>
+    <path d="M296 142h12"/><path d="m301 137 6 5-6 5"/>
+    <path d="M428 142h12"/><path d="m433 137 6 5-6 5"/>
+    <path d="M560 142h12"/><path d="m565 137 6 5-6 5"/>
+  </g>
+  <g stroke="#B9B09B" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4">
+    <path d="M180 176h-14"/><path d="m171 171-6 5 6 5"/>
+    <path d="M312 176h-14"/><path d="m303 171-6 5 6 5"/>
+    <path d="M444 176h-14"/><path d="m435 171-6 5 6 5"/>
+    <path d="M576 176h-14"/><path d="m567 171-6 5 6 5"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="6.5" fill="#8C9183" text-anchor="middle">
+    <text x="336" y="204">next →</text>
+    <text x="336" y="216">← prev</text>
+  </g>
+
+  <circle class="travel" cx="120" cy="155" r="5" fill="#4F7A3F"/>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="48" y="238" width="220" height="34" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="62" y="259" fill="#4F7A3F" font-weight="700">addFirst / addLast · O(1)</text>
+    <rect x="290" y="238" width="212" height="34" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="304" y="259" fill="#7A541C" font-weight="700">get(i) / contains · O(n)</text>
+    <rect x="524" y="238" width="148" height="34" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="538" y="259" fill="#363B31" font-weight="700">remove(milieu) · O(n)</text>
+  </g>
+
+  <g font-family="Arial,sans-serif" font-size="7.5" font-weight="700">
+    <circle class="end" cx="58" cy="292" r="4" fill="#4F7A3F"/>
+    <text x="70" y="295" fill="#4F7A3F">Tête et queue : accès immédiat.</text>
+    <circle cx="330" cy="292" r="4" fill="#A9772A"/>
+    <text x="342" y="295" fill="#7A541C">Milieu : il faut suivre les liens un par un.</text>
+  </g>
+
+  <text x="360" y="342" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">EXTRÉMITÉS RAPIDES, PARCOURS SÉQUENTIEL</text>
+</svg>

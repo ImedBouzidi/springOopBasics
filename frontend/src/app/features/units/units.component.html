@@ -66,6 +66,8 @@
               <td>{{ unit.missionCount }}</td>
               <td>
                 <div class="actions">
+                  <button type="button" class="btn btn--sm" (click)="readUnit(unit)" title="Voir le détail">Détail</button>
+                  <button type="button" class="btn btn--sm" (click)="openEdit(unit)" title="Modifier">Éditer</button>
                   <a class="btn btn--sm" [routerLink]="['/personnel']" [queryParams]="{ unitId: unit.id }">
                     Voir l’effectif
                   </a>
@@ -85,8 +87,14 @@
     <section class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
       <header class="modal__head">
         <div>
-          <h2>Nouvelle unité</h2>
-          <p>Le code est unique et ne pourra plus être modifié.</p>
+          <h2>{{ editingId() ? 'Modifier l’unité' : 'Nouvelle unité' }}</h2>
+          <p>
+            @if (editingId()) {
+              Le code est immuable ; seuls le nom, le type et la base changent.
+            } @else {
+              Le code est unique et ne pourra plus être modifié.
+            }
+          </p>
         </div>
         <button type="button" class="modal__close" (click)="closeForm()" aria-label="Fermer">×</button>
       </header>
@@ -133,7 +141,7 @@
         <footer class="modal__foot">
           <button type="button" class="btn" (click)="closeForm()">Annuler</button>
           <button type="submit" class="btn btn--primary" [disabled]="saving()">
-            {{ saving() ? 'Création…' : 'Créer l’unité' }}
+            {{ saving() ? 'Enregistrement…' : (editingId() ? 'Enregistrer' : 'Créer l’unité') }}
           </button>
         </footer>
       </form>

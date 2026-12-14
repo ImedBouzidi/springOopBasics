@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>LinkedHashSet : même unicité que HashSet, plus une liste chaînée qui conserve l'ordre d'insertion</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .flow { animation: flow 3.6s ease-in-out infinite; }
+      .node { animation: node 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .n2 { animation-delay: .35s; }
+      .n3 { animation-delay: .7s; }
+      .n4 { animation-delay: 1.05s; }
+      @keyframes flow { to { stroke-dashoffset: -24; } }
+      @keyframes node {
+        0%, 100% { transform: scale(1); }
+        45% { transform: scale(1.06); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .node { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">LINKEDHASHSET · UNICITÉ + ORDRE D'INSERTION</text>
+  <text x="678" y="64" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="8">Set&lt;String&gt; orderedSkills</text>
+
+  <text x="42" y="96" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">TABLE DE HACHAGE — MÊME CONTRÔLE DES DOUBLONS</text>
+
+  <g font-family="monospace" font-size="7.5" fill="#8C9183">
+    <text x="66" y="130">b0</text><text x="66" y="158">b1</text><text x="66" y="186">b2</text><text x="66" y="214">b3</text>
+  </g>
+  <g>
+    <rect x="88" y="118" width="120" height="22" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="88" y="146" width="120" height="22" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="88" y="174" width="120" height="22" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="88" y="202" width="120" height="22" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="148" y="133" text-anchor="middle" fill="#363B31" font-size="7.5" font-weight="700" font-family="monospace">Tir</text>
+    <text x="148" y="161" text-anchor="middle" fill="#363B31" font-size="7.5" font-weight="700" font-family="monospace">Secourisme</text>
+    <text x="148" y="189" text-anchor="middle" fill="#363B31" font-size="7.5" font-weight="700" font-family="monospace">Topographie</text>
+    <text x="148" y="217" text-anchor="middle" fill="#363B31" font-size="7.5" font-weight="700" font-family="monospace">Radio</text>
+  </g>
+
+  <text x="360" y="96" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">LISTE CHAÎNÉE — L'ORDRE DE SAISIE</text>
+
+  <path class="flow" d="M250 230h396" stroke="#A8B97D" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+
+  <g>
+    <rect class="node" x="268" y="140" width="96" height="60" rx="9" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+    <text x="316" y="165" text-anchor="middle" fill="#C9D6A4" font-family="monospace" font-size="7.5" font-weight="700">Tir</text>
+    <text x="316" y="181" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5">1er saisi</text>
+
+    <rect class="node n2" x="384" y="140" width="96" height="60" rx="9" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="432" y="165" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">Secourisme</text>
+    <text x="432" y="181" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5">2e</text>
+
+    <rect class="node n3" x="500" y="140" width="96" height="60" rx="9" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="548" y="165" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7" font-weight="700">Topographie</text>
+    <text x="548" y="181" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5">3e</text>
+
+    <rect class="node n4" x="616" y="140" width="62" height="60" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="647" y="165" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7" font-weight="700">Radio</text>
+    <text x="647" y="181" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5">4e</text>
+  </g>
+
+  <g stroke="#4F7A3F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M364 170h14"/><path d="m372 165 6 5-6 5"/>
+    <path d="M480 170h14"/><path d="m488 165 6 5-6 5"/>
+    <path d="M596 170h14"/><path d="m604 165 6 5-6 5"/>
+  </g>
+
+  <g stroke="#B9B09B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4">
+    <path d="M148 140c26-34 80 34 120 30"/>
+    <path d="M148 168c60 28 100 34 168 26"/>
+    <path d="M148 196c90 40 160 32 236 18"/>
+  </g>
+  <text x="206" y="256" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8">la table pointe vers les entrées, la liste fixe l'ordre</text>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="42" y="272" width="196" height="34" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="56" y="293" fill="#4F7A3F" font-weight="700">add / contains · O(1) moy.</text>
+    <rect x="252" y="272" width="204" height="34" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="266" y="293" fill="#7A541C" font-weight="700">ordre stable à l'itération</text>
+    <rect x="470" y="272" width="208" height="34" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="484" y="293" fill="#363B31" font-weight="700">un peu plus de mémoire</text>
+  </g>
+
+  <text x="360" y="342" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">MÊME VITESSE QUE HASHSET, MAIS L'ORDRE EST CONSERVÉ</text>
+</svg>

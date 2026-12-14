@@ -244,6 +244,39 @@ concurrentes produisent un HTTP 409 au lieu d’un écrasement silencieux.
 
 ### Structures de données
 
+Le projet s’appuie sur le **Java Collections Framework**, dont voici la hiérarchie complète :
+
+![Hiérarchie du Java Collections Framework](./javaCollections.jpeg)
+
+**Légende du schéma** : rouge = **interface**, violet = **classe**, trait plein = *implements*,
+trait pointillé = *extends*. Autrement dit, les nœuds rouges sont les contrats et les nœuds violets
+sont les implémentations concrètes que l’on instancie avec `new`.
+
+Le framework se lit comme **deux arbres séparés**, et c’est le point le plus important à expliquer :
+
+- **Arbre `Collection`** — des éléments individuels. `Iterable` (contrat « parcourable avec
+  `for-each` ») → `Collection` (ajout, suppression, taille) → trois familles :
+  - `List` : ordonnée, doublons autorisés, accès par index ;
+  - `Queue` : pensé pour l’ordre de traitement, avec `Deque` pour les deux extrémités ;
+  - `Set` : unicité, pas d’index, avec `SortedSet` pour l’ordre trié.
+- **Arbre `Map`** — des paires clé → valeur. Il **n’hérite pas** de `Collection` (ce n’est pas une
+  suite d’éléments, mais une association), d’où sa racine distincte ; `SortedMap` ajoute l’ordre
+  sur les clés.
+
+Les implémentations concrètes se rattachent chacune à une de ces familles :
+
+| Branche | Implémentations | Dans le projet (et pourquoi) |
+|---|---|---|
+| `List` | `ArrayList`, `LinkedList`, (`Vector`, `Stack`) | `ArrayList` : liste par défaut, accès par index. `LinkedList` : patrouille, ajout/retrait en tête et queue. |
+| `Queue` | `PriorityQueue`, `Deque` → `ArrayDeque` | `PriorityQueue` : mission critique extraite d’abord. `ArrayDeque` : file FIFO des missions. |
+| `Set` | `HashSet`, `LinkedHashSet`, `SortedSet` → `TreeSet` | `HashSet` : unicité des compétences. `LinkedHashSet` : unicité + ordre d’insertion. |
+| `Map` | `HashMap`, `LinkedHashMap`, (`Hashtable`) | `HashMap` : index par matricule, recherche O(1). `LinkedHashMap` : réponse ordonnée stable. |
+| `SortedMap` | `TreeMap` | Effectifs triés par grade. |
+
+`Vector`, `Stack` et `Hashtable` figurent sur le schéma mais sont **historiques** : synchronisés et
+plus lents, on leur préfère `ArrayList`, `ArrayDeque` et `HashMap`. Le projet ne les utilise pas, et
+`TreeSet` n’apparaît pas non plus (on garde `HashSet`/`LinkedHashSet` pour les compétences).
+
 L’endpoint `GET /api/demo/structures` construit réellement chaque structure, puis l’explique :
 
 - `ArrayList` : la liste par défaut, accès par index ;
@@ -255,19 +288,37 @@ L’endpoint `GET /api/demo/structures` construit réellement chaque structure, 
 - `ArrayDeque` : file FIFO des missions ;
 - `PriorityQueue` : la mission la plus prioritaire sort en premier.
 
+Règle de choix résumée : `ArrayList` par défaut, `HashSet` pour l’unicité, `HashMap` pour une
+recherche par clé, `TreeMap` pour un ordre trié, `ArrayDeque` pour une file, `PriorityQueue` pour un
+ordre de priorité.
+
 L’endpoint `GET /api/demo/oop` produit les explications des 4 piliers avec des exemples calculés
 sur les données réelles.
 
 ### Angular 19
 
-- composants **standalone**, aucun NgModule ;
-- routes **lazy** (`loadComponent`) protégées par des **guards** fonctionnels ;
-- état local avec **signals** et `computed`, `ChangeDetectionStrategy.OnPush` ;
-- **control flow** intégré (`@if`, `@for`, `@empty`) ;
-- formulaires **réactifs** typés, validation côté client **et** affichage des erreurs de l’API ;
-- **intercepteurs HTTP fonctionnels** : jeton Bearer + redirection sur 401, toasts d’erreur ;
+L’onglet **Angular 19** de `/concepts` suit le même format que les autres chapitres : un parcours en
+4 étapes (route lazy → composant standalone → signals → intercepteurs), puis 6 cartes cliquables
+dont l’explication détaillée et le schéma s’ouvrent dans une popup.
+
+| Concept | Ce que le projet démontre |
+|---|---|
+| **Standalone & lazy loading** | Aucun NgModule ; chaque écran est un composant standalone chargé par `loadComponent`, derrière `authGuard`. |
+| **Signals & computed** | `signal()` pour l’état, `computed()` pour les valeurs dérivées, `OnPush` pour ne vérifier que les vues concernées. |
+| **Control flow intégré** | `@if` / `@for` / `@empty` dans les templates, avec `track` et `@empty` pour les listes. |
+| **Formulaires réactifs** | `FormBuilder` + `Validators` typés, erreurs de l’API affichées champ par champ via `fieldErrors`. |
+| **Intercepteurs HTTP fonctionnels** | `authInterceptor` ajoute `Authorization: Bearer`, `errorInterceptor` centralise les toasts ; un 401 nettoie la session. |
+| **Modèles TypeScript & DTO** | Les interfaces de `core/models/` reprennent les DTO du backend, jamais les entités JPA. |
+
+Autres points transverses :
+
+- routes **lazy** (`loadComponent`) protégées par des **guards** fonctionnels (`authGuard`, `guestGuard`) ;
 - session **JWT** (login, logout, profil) et affichage de l’utilisateur connecté ;
-- modèles TypeScript alignés sur les DTO du backend ;
+- **parcours animé « code exécuté »** sur les trois écrans métier : après chaque opération réussie — créer, lire, modifier, supprimer, mais aussi activer/désactiver et promouvoir un militaire, affecter/retirer du personnel et démarrer, terminer ou annuler une mission — une fenêtre rejoue le code réellement exécuté, du formulaire Angular jusqu’à la requête JPA, avec l’explication de chaque étape, la navigation pas à pas, pause/reprise et barre de progression ;
+  - `WorkflowService` (`shared/workflow/workflow.service.ts`) porte la trace courante ; chaque écran appelle simplement `workflow.show(trace)` dans sa réponse de succès (jamais en cas d’erreur) ;
+  - l’hôte `app-execution-workflow`, monté une seule fois dans le shell (`app.component.html`), ouvre la boîte de dialogue et gère l’auto-avance ;
+  - les traces sont construites dans `shared/workflow/steps/` (`personnel.steps.ts`, `unit.steps.ts`, `mission.steps.ts`) avec les valeurs renvoyées par l’API : le parcours montre ce qui vient de se passer, pas un exemple générique ;
+- **modèles TypeScript** alignés sur les DTO du backend ;
 - design system SCSS sobre (olive/sable) réutilisé par tous les écrans.
 
 Écrans disponibles :
@@ -277,8 +328,8 @@ sur les données réelles.
 | `/login` | connexion (JWT), comptes de démonstration |
 | `/dashboard` | indicateurs, composition, dernières missions |
 | `/personnel` | CRUD, recherche, tri, pagination, promotion, activation |
-| `/units` | unités, bases, effectifs, création/suppression |
-| `/missions` | cycle de vie complet, affectation de personnel |
+| `/units` | unités, bases, effectifs, création / consultation / édition / suppression |
+| `/missions` | CRUD, cycle de vie complet, affectation de personnel |
 | `/concepts` | guide interactif : POO, IoC, JPA, exceptions, sécurité, structures, Angular |
 
 ---

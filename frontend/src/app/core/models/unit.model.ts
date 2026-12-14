@@ -41,3 +41,9 @@ export interface UnitRequest {
   type: UnitType;
   baseId: number;
 }
+
+export interface UnitUpdateRequest {
+  name: string;
+  type: UnitType;
+  baseId: number;
+}

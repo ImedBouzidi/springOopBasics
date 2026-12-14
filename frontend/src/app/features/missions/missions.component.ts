@@ -9,7 +9,8 @@ import {
   MissionPriority,
   MissionRequest,
   MissionStatus,
-  MissionSummary
+  MissionSummary,
+  MissionUpdateRequest
 } from '../../core/models/mission.model';
 import { PersonnelSummary } from '../../core/models/personnel.model';
 import { Unit } from '../../core/models/unit.model';
@@ -17,6 +18,18 @@ import { MissionService } from '../../core/services/mission.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { PersonnelService } from '../../core/services/personnel.service';
 import { UnitService } from '../../core/services/unit.service';
+import { WorkflowService } from '../../shared/workflow/workflow.service';
+import {
+  missionAssignTrace,
+  missionCancelTrace,
+  missionCompleteTrace,
+  missionCreateTrace,
+  missionDeleteTrace,
+  missionReadTrace,
+  missionStartTrace,
+  missionUnassignTrace,
+  missionUpdateTrace
+} from '../../shared/workflow/steps/mission.steps';
 
 @Component({
   selector: 'app-missions',
@@ -31,6 +44,7 @@ export class MissionsComponent implements OnInit {
   private readonly unitApi = inject(UnitService);
   private readonly personnelApi = inject(PersonnelService);
   private readonly notifications = inject(NotificationService);
+  private readonly workflow = inject(WorkflowService);
   private readonly fb = inject(FormBuilder);
 
   readonly priorities = MISSION_PRIORITIES;
@@ -44,6 +58,7 @@ export class MissionsComponent implements OnInit {
 
   readonly formOpen = signal(false);
   readonly saving = signal(false);
+  readonly editingId = signal<number | null>(null);
   readonly fieldErrors = signal<Record<string, string>>({});
 
   readonly selected = signal<MissionDetail | null>(null);
@@ -122,6 +137,7 @@ export class MissionsComponent implements OnInit {
   }
 
   openCreate(): void {
+    this.editingId.set(null);
     this.fieldErrors.set({});
     this.form.reset({
       code: '',
@@ -132,11 +148,33 @@ export class MissionsComponent implements OnInit {
       endDate: '',
       unitId: this.unitFilter.value ?? this.units()[0]?.id ?? null
     });
+    this.form.controls.code.enable();
     this.formOpen.set(true);
+  }
+
+  openEdit(mission: MissionSummary | MissionDetail): void {
+    this.api.get(mission.id).subscribe(detail => {
+      this.closeDetail();
+      this.editingId.set(detail.id);
+      this.fieldErrors.set({});
+      this.form.reset({
+        code: detail.code,
+        title: detail.title,
+        description: detail.description ?? '',
+        priority: detail.priority,
+        startDate: detail.startDate ?? '',
+        endDate: detail.endDate ?? '',
+        unitId: detail.unitId
+      });
+      this.form.controls.code.disable();
+      this.formOpen.set(true);
+    });
   }
 
   closeForm(): void {
     this.formOpen.set(false);
+    this.editingId.set(null);
+    this.form.controls.code.enable();
   }
 
   submit(): void {
@@ -148,8 +186,35 @@ export class MissionsComponent implements OnInit {
     if (raw.unitId == null) {
       return;
     }
-    const request: MissionRequest = {
-      code: raw.code ?? '',
+
+    this.saving.set(true);
+    this.fieldErrors.set({});
+    const id = this.editingId();
+
+    if (id == null) {
+      const request: MissionRequest = {
+        code: raw.code ?? '',
+        title: raw.title ?? '',
+        description: raw.description ?? '',
+        priority: raw.priority ?? 'NORMALE',
+        startDate: raw.startDate ? raw.startDate : null,
+        endDate: raw.endDate ? raw.endDate : null,
+        unitId: raw.unitId
+      };
+      this.api.create(request).subscribe({
+        next: mission => {
+          this.saving.set(false);
+          this.formOpen.set(false);
+          this.notifications.success(`Mission créée : ${mission.code} — ${mission.title}`);
+          this.load();
+          this.workflow.show(missionCreateTrace(mission));
+        },
+        error: error => this.afterSaveError(error)
+      });
+      return;
+    }
+
+    const request: MissionUpdateRequest = {
       title: raw.title ?? '',
       description: raw.description ?? '',
       priority: raw.priority ?? 'NORMALE',
@@ -157,23 +222,26 @@ export class MissionsComponent implements OnInit {
       endDate: raw.endDate ? raw.endDate : null,
       unitId: raw.unitId
     };
-    this.saving.set(true);
-    this.fieldErrors.set({});
-    this.api.create(request).subscribe({
+    this.api.update(id, request).subscribe({
       next: mission => {
         this.saving.set(false);
         this.formOpen.set(false);
-        this.notifications.success(`Mission créée : ${mission.code} — ${mission.title}`);
+        this.editingId.set(null);
+        this.form.controls.code.enable();
+        this.notifications.success(`Mission mise à jour : ${mission.code} — ${mission.title}`);
         this.load();
+        this.workflow.show(missionUpdateTrace(mission));
       },
-      error: error => {
-        this.saving.set(false);
-        const apiError = extractApiError(error);
-        if (apiError?.fieldErrors) {
-          this.fieldErrors.set(apiError.fieldErrors);
-        }
-      }
+      error: error => this.afterSaveError(error)
     });
+  }
+
+  private afterSaveError(error: unknown): void {
+    this.saving.set(false);
+    const apiError = extractApiError(error);
+    if (apiError?.fieldErrors) {
+      this.fieldErrors.set(apiError.fieldErrors);
+    }
   }
 
   view(mission: MissionSummary): void {
@@ -182,6 +250,7 @@ export class MissionsComponent implements OnInit {
       next: detail => {
         this.selected.set(detail);
         this.detailLoading.set(false);
+        this.workflow.show(missionReadTrace(detail));
       },
       error: () => this.detailLoading.set(false)
     });
@@ -203,6 +272,7 @@ export class MissionsComponent implements OnInit {
         this.busy.set(false);
         this.notifications.success(`Mission démarrée : ${detail.code}`);
         this.refreshDetail(detail);
+        this.workflow.show(missionStartTrace(detail));
       },
       error: () => this.busy.set(false)
     });
@@ -215,6 +285,7 @@ export class MissionsComponent implements OnInit {
         this.busy.set(false);
         this.notifications.success(`Mission terminée : ${detail.code}`);
         this.refreshDetail(detail);
+        this.workflow.show(missionCompleteTrace(detail));
       },
       error: () => this.busy.set(false)
     });
@@ -248,6 +319,7 @@ export class MissionsComponent implements OnInit {
         this.cancelTarget.set(null);
         this.notifications.success(`Mission annulée : ${detail.code}`);
         this.refreshDetail(detail);
+        this.workflow.show(missionCancelTrace(detail));
       },
       error: () => this.busy.set(false)
     });
@@ -294,6 +366,7 @@ export class MissionsComponent implements OnInit {
         this.assignTarget.set(null);
         this.notifications.success(`${ids.length} militaire(s) affecté(s) à ${detail.code}`);
         this.refreshDetail(detail);
+        this.workflow.show(missionAssignTrace(detail));
       },
       error: () => this.assigning.set(false)
     });
@@ -306,6 +379,7 @@ export class MissionsComponent implements OnInit {
         this.busy.set(false);
         this.notifications.info(`${person.fullName} retiré de ${detail.code}`);
         this.refreshDetail(detail);
+        this.workflow.show(missionUnassignTrace(detail, person));
       },
       error: () => this.busy.set(false)
     });
@@ -327,6 +401,7 @@ export class MissionsComponent implements OnInit {
         this.deleteTarget.set(null);
         this.notifications.success(`Mission supprimée : ${target.code}`);
         this.load();
+        this.workflow.show(missionDeleteTrace(target));
       },
       error: () => this.deleting.set(false)
     });

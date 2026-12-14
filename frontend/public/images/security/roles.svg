@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Les rôles du JWT deviennent des autorités Spring, puis une règle d'autorisation répond 200 ou 403</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .edge { stroke-dasharray: 5 6; animation: dash 1.8s linear infinite; }
+      .pulse { animation: pulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes dash { to { stroke-dashoffset: -22; } }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: .95; }
+        50% { transform: scale(1.03); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="42" y="62" width="196" height="92" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="60" y="82" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">JETON</text>
+  <text x="60" y="106" fill="#fff" font-family="monospace" font-size="8">roles:</text>
+  <text x="60" y="124" fill="#C9D6A4" font-family="monospace" font-size="8.5" font-weight="700">["ROLE_ADMIN"]</text>
+  <text x="60" y="143" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">une simple chaîne dans le payload</text>
+
+  <path class="edge" d="M238 108h24" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m255 102 9 6-9 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="270" y="62" width="200" height="92" rx="11" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="288" y="82" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">CONVERTER</text>
+  <text x="288" y="104" fill="#252E20" font-family="monospace" font-size="7.3" font-weight="700">JwtAuthenticationConverter</text>
+  <text x="288" y="122" fill="#4F7A3F" font-family="monospace" font-size="7.3">roles &#8594; authorities</text>
+  <text x="288" y="141" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">chaque rôle devient une GrantedAuthority</text>
+
+  <path class="edge" d="M470 108h24" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m487 102 9 6-9 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="502" y="62" width="176" height="92" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="520" y="82" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">AUTORITÉ</text>
+  <text x="520" y="106" fill="#252E20" font-family="monospace" font-size="9.5" font-weight="700">ROLE_ADMIN</text>
+  <text x="520" y="124" fill="#8C9183" font-family="monospace" font-size="6.8">SimpleGrantedAuthority</text>
+  <text x="520" y="143" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">lue par Spring Security</text>
+
+  <path class="edge" d="M590 154v24" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m584 171 6 7 6-7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="436" y="184" width="242" height="56" rx="11" fill="#fff" stroke="#A9772A" stroke-width="2"/>
+  <text x="557" y="205" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="8" font-weight="700">@PreAuthorize("hasRole('ADMIN')")</text>
+  <text x="557" y="224" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">socle prêt : @EnableMethodSecurity</text>
+
+  <path d="M545 240 398 278" stroke="#72865A" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M409 281 398 278 406 270" stroke="#72865A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M570 240 585 278" stroke="#72865A" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M577 270 585 278 586 267" stroke="#72865A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g class="pulse">
+    <rect x="292" y="278" width="180" height="46" rx="10" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="382" y="299" text-anchor="middle" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">200 · AUTORISÉ</text>
+    <text x="382" y="315" text-anchor="middle" fill="#72865A" font-family="monospace" font-size="7">règle satisfaite</text>
+  </g>
+
+  <rect x="488" y="278" width="190" height="46" rx="10" fill="#F7E7E4" stroke="#D68F85" stroke-width="2"/>
+  <text x="583" y="299" text-anchor="middle" fill="#A63D32" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">403 · REFUSÉ</text>
+  <text x="583" y="315" text-anchor="middle" fill="#7E2F27" font-family="monospace" font-size="7">RestAccessDeniedHandler</text>
+
+  <rect x="42" y="190" width="238" height="94" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="58" y="209" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">NE PAS CONFONDRE</text>
+  <circle cx="64" cy="228" r="4.5" fill="#A63D32"/>
+  <text x="76" y="231" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7.6" font-weight="700">401 · aucun jeton valide</text>
+  <circle cx="64" cy="252" r="4.5" fill="#A9772A"/>
+  <text x="76" y="255" fill="#7A541C" font-family="Arial,sans-serif" font-size="7.6" font-weight="700">403 · jeton valide, rôle insuffisant</text>
+  <text x="58" y="274" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">Le rôle vient du jeton, pas d'une session.</text>
+
+  <text x="360" y="346" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">AUTHENTIFIÉ NE VEUT PAS DIRE AUTORISÉ</text>
+</svg>

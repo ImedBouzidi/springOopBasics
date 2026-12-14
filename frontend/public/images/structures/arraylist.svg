@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>ArrayList : accès direct par index en O(1), recherche linéaire en O(n)</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .packet { animation: packet 3s ease-in-out infinite; }
+      .scan { animation: scan 4s linear infinite; }
+      .target { animation: target 3s ease-in-out infinite; }
+      @keyframes packet {
+        0% { transform: translateY(0); opacity: 0; }
+        15% { opacity: 1; }
+        55% { transform: translateY(48px); opacity: 1; }
+        75%, 100% { transform: translateY(48px); opacity: 0; }
+      }
+      @keyframes scan {
+        0% { transform: translateX(0); opacity: 0; }
+        8% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateX(504px); opacity: 0; }
+      }
+      @keyframes target {
+        0%, 100% { opacity: .35; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .packet, .scan, .target { animation: none; }
+        .scan { opacity: .25; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">ARRAYLIST · TABLEAU CONTIGU</text>
+  <rect x="262" y="72" width="112" height="26" rx="13" fill="#313C29"/>
+  <text x="318" y="89" text-anchor="middle" fill="#C9D6A4" font-family="monospace" font-size="9" font-weight="700">get(3)</text>
+  <path d="M318 98v22" stroke="#4F7A3F" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="m312 113 6 7 6-7" stroke="#4F7A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="318" cy="104" r="4" fill="#4F7A3F"/>
+
+  <g font-family="monospace" font-size="8" fill="#8C9183" text-anchor="middle">
+    <text x="103" y="126">0</text><text x="175" y="126">1</text><text x="247" y="126">2</text>
+    <text x="319" y="126">3</text><text x="391" y="126">4</text><text x="463" y="126">5</text>
+    <text x="535" y="126">6</text><text x="607" y="126">7</text>
+  </g>
+
+  <g>
+    <rect x="70" y="132" width="66" height="64" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="142" y="132" width="66" height="64" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="214" y="132" width="66" height="64" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect class="target" x="286" y="132" width="66" height="64" rx="8" fill="#A8B97D" stroke="#4F7A3F" stroke-width="3"/>
+    <rect x="358" y="132" width="66" height="64" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="430" y="132" width="66" height="64" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="502" y="132" width="66" height="64" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="574" y="132" width="66" height="64" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  </g>
+  <g font-family="monospace" font-size="9" font-weight="700" fill="#363B31" text-anchor="middle">
+    <text x="103" y="169">P1</text><text x="175" y="169">P2</text><text x="247" y="169">P3</text>
+    <text x="319" y="169">P4</text><text x="391" y="169">P5</text><text x="463" y="169">P6</text>
+    <text x="535" y="169">P7</text><text x="607" y="169">P8</text>
+  </g>
+  <rect class="scan" x="70" y="130" width="66" height="68" rx="8" fill="#A63D32" fill-opacity=".16"/>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="70" y="236" width="196" height="34" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="84" y="257" fill="#4F7A3F" font-weight="700">get(i) · O(1)</text>
+    <text x="252" y="257" text-anchor="end" fill="#72865A">calcul de la case</text>
+    <rect x="282" y="236" width="212" height="34" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="296" y="257" fill="#7A541C" font-weight="700">contains(v) · O(n)</text>
+    <text x="480" y="257" text-anchor="end" fill="#A9772A">parcours complet</text>
+    <rect x="510" y="236" width="130" height="34" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="524" y="257" fill="#363B31" font-weight="700">add(fin) · O(1)*</text>
+  </g>
+
+  <text x="360" y="300" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="8">* amorti : l'agrandissement recopie le tableau en O(n), insertion au milieu O(n).</text>
+  <text x="360" y="342" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">ACCÈS DIRECT, PARCOURS LINÉAIRE</text>
+</svg>

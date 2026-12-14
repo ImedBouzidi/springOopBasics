@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Une collection Personnel.missions reste fermée jusqu’à son premier accès dans la transaction</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <linearGradient id="lock" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#A8B97D"/>
+      <stop offset="1" stop-color="#72865A"/>
+    </linearGradient>
+    <style>
+      .flow { animation: flow 3s ease-in-out infinite; }
+      .lockbody { animation: lock 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .row { animation: row 3s ease-in-out infinite; }
+      .r2 { animation-delay: .25s; }
+      .r3 { animation-delay: .5s; }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        22% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(42px); opacity: 0; }
+      }
+      @keyframes lock {
+        0%, 100% { transform: translateY(0); opacity: .85; }
+        50% { transform: translateY(-3px); opacity: 1; }
+      }
+      @keyframes row {
+        0%, 12% { opacity: .28; }
+        35%, 85% { opacity: 1; }
+        100% { opacity: .28; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .lockbody, .row { animation: none; }
+        .row { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="42" y="62" width="232" height="192" rx="14" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="60" y="88" fill="#8C9183" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.3">ENTITÉ</text>
+  <text x="60" y="113" fill="#252E20" font-family="monospace" font-size="16" font-weight="700">Personnel</text>
+  <path d="M60 126h196" stroke="#E4DECF" stroke-width="2"/>
+  <g font-family="monospace" font-size="9.5">
+    <text x="60" y="150" fill="#363B31">matricule : "MIL-2048"</text>
+    <text x="60" y="174" fill="#363B31">rank : CAPITAINE</text>
+    <text x="60" y="198" fill="#363B31">unit : Unit (LAZY)</text>
+    <rect x="54" y="210" width="208" height="28" rx="6" fill="#EEF2E7" stroke="#A8B97D"/>
+    <text x="62" y="228" fill="#415033" font-weight="700">missions : Set&lt;…&gt;</text>
+  </g>
+  <rect x="190" y="214" width="60" height="20" rx="10" fill="#313C29"/>
+  <text x="220" y="228" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing=".7">PROXY</text>
+
+  <path d="M282 208h96" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m371 200 9 8-9 8" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="286" cy="208" r="4.5" fill="#4F7A3F"/>
+  <text x="306" y="196" fill="#415033" font-family="monospace" font-size="8" font-weight="700">getMissions()</text>
+  <text x="306" y="228" fill="#8C9183" font-family="Arial,sans-serif" font-size="8">premier accès</text>
+
+  <rect x="396" y="62" width="282" height="192" rx="14" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="414" y="88" fill="#8C9183" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.3">COLLECTION · LAZY</text>
+  <text x="414" y="113" fill="#252E20" font-family="monospace" font-size="16" font-weight="700">missions</text>
+  <rect x="604" y="84" width="58" height="20" rx="10" fill="#E8EDDC"/>
+  <text x="633" y="98" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="7" font-weight="700">1 REQUÊTE</text>
+
+  <g class="lockbody">
+    <rect x="468" y="128" width="102" height="78" rx="12" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+    <path d="M504 150v-9a17 17 0 0 1 34 0v9" stroke="url(#lock)" stroke-width="6" stroke-linecap="round"/>
+    <rect x="496" y="150" width="50" height="38" rx="8" fill="url(#lock)"/>
+    <circle cx="521" cy="165" r="5" fill="#313C29"/>
+    <path d="M521 170v9" stroke="#313C29" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="monospace" font-size="8.5" fill="#415033">
+    <rect class="row" x="412" y="128" width="48" height="22" rx="5" fill="#EEF2E7"/>
+    <text class="row" x="419" y="143">M07</text>
+    <rect class="row r2" x="412" y="156" width="48" height="22" rx="5" fill="#EEF2E7"/>
+    <text class="row r2" x="419" y="171">M08</text>
+    <rect class="row r3" x="412" y="184" width="48" height="22" rx="5" fill="#EEF2E7"/>
+    <text class="row r3" x="419" y="199">M09</text>
+  </g>
+  <text x="630" y="170" text-anchor="middle" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="8" font-weight="700">CHARGÉE</text>
+  <text x="630" y="184" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="7.5">dans la session</text>
+  <text x="414" y="236" fill="#8C9183" font-family="Arial,sans-serif" font-size="8">Les lignes n’existent en mémoire qu’après l’accès.</text>
+
+  <rect x="42" y="270" width="636" height="38" rx="10" fill="#F7E7E4" stroke="#E3BFB8"/>
+  <circle cx="64" cy="289" r="9" fill="#A63D32"/>
+  <path d="M64 283v8M64 294v1.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="82" y="286" fill="#7E2F27" font-family="Arial,sans-serif" font-size="9" font-weight="700">Hors transaction, le proxy ne peut plus se charger.</text>
+  <text x="82" y="300" fill="#A63D32" font-family="monospace" font-size="8.5">→ LazyInitializationException</text>
+  <text x="640" y="293" text-anchor="end" fill="#8C9183" font-family="Arial,sans-serif" font-size="8">lire dans la transaction ou projeter en DTO</text>
+
+  <text x="360" y="338" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">LAZY NE COÛTE RIEN TANT QU’ON NE TOUCHE À RIEN</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Une requête de liste se ramifie en N requêtes supplémentaires, illustrant le problème N+1</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .fan { stroke-dasharray: 5 7; animation: dash 1.6s linear infinite; }
+      .pulse { animation: pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .q { animation: q 2.8s ease-in-out infinite; }
+      .q2 { animation-delay: .18s; }
+      .q3 { animation-delay: .36s; }
+      .q4 { animation-delay: .54s; }
+      .q5 { animation-delay: .72s; }
+      .warn { animation: warn 3.2s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -24; } }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+      }
+      @keyframes q {
+        0%, 8% { transform: translateY(-5px); opacity: .25; }
+        30%, 85% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(0); opacity: .45; }
+      }
+      @keyframes warn {
+        0%, 100% { opacity: .82; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fan, .pulse, .q, .warn { animation: none; }
+        .q { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="360" y="70" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4">LISTE DES MISSIONS</text>
+  <rect x="244" y="80" width="232" height="48" rx="12" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <circle cx="268" cy="104" r="12" fill="#A8B97D"/>
+  <text x="268" y="108" text-anchor="middle" fill="#252E20" font-family="Arial,sans-serif" font-size="11" font-weight="800">1</text>
+  <text x="288" y="100" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">REQUÊTE DE LISTE</text>
+  <text x="288" y="116" fill="#fff" font-family="monospace" font-size="9.5" font-weight="700">SELECT * FROM missions</text>
+
+  <path class="fan" d="M360 128v16M338 144 106 166M348 144 232 166M360 144v22M372 144 488 166M382 144 614 166" stroke="#A63D32" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <path d="m98 160 8 7 8-7M224 160l8 7 8-7M348 160l8 7 8-7M480 160l8 7 8-7M606 160l8 7 8-7" stroke="#A63D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="monospace">
+    <g class="q">
+      <rect x="42" y="174" width="120" height="58" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+      <rect x="52" y="185" width="10" height="10" rx="2" fill="#F7E7E4"/>
+      <text x="70" y="194" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700">+1</text>
+      <text x="52" y="212" fill="#A63D32" font-size="8.5" font-weight="700">SELECT ...</text>
+      <text x="52" y="225" fill="#8C9183" font-size="7.5">mission_id = 1</text>
+    </g>
+    <g class="q q2">
+      <rect x="166" y="174" width="120" height="58" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+      <rect x="176" y="185" width="10" height="10" rx="2" fill="#F7E7E4"/>
+      <text x="194" y="194" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700">+1</text>
+      <text x="176" y="212" fill="#A63D32" font-size="8.5" font-weight="700">SELECT ...</text>
+      <text x="176" y="225" fill="#8C9183" font-size="7.5">mission_id = 2</text>
+    </g>
+    <g class="q q3">
+      <rect x="290" y="174" width="120" height="58" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+      <rect x="300" y="185" width="10" height="10" rx="2" fill="#F7E7E4"/>
+      <text x="318" y="194" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700">+1</text>
+      <text x="300" y="212" fill="#A63D32" font-size="8.5" font-weight="700">SELECT ...</text>
+      <text x="300" y="225" fill="#8C9183" font-size="7.5">mission_id = 3</text>
+    </g>
+    <g class="q q4">
+      <rect x="414" y="174" width="120" height="58" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+      <rect x="424" y="185" width="10" height="10" rx="2" fill="#F7E7E4"/>
+      <text x="442" y="194" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700">+1</text>
+      <text x="424" y="212" fill="#A63D32" font-size="8.5" font-weight="700">SELECT ...</text>
+      <text x="424" y="225" fill="#8C9183" font-size="7.5">mission_id = 4</text>
+    </g>
+    <g class="q q5">
+      <rect x="538" y="174" width="120" height="58" rx="9" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+      <text x="548" y="196" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">… ENCORE N</text>
+      <text x="548" y="214" fill="#fff" font-size="8.5" font-weight="700">SELECT ...</text>
+      <text x="548" y="226" fill="#C9D6A4" font-size="7.5">mission_id = N</text>
+    </g>
+  </g>
+
+  <rect class="warn" x="42" y="254" width="616" height="46" rx="11" fill="#F7E7E4" stroke="#E3BFB8"/>
+  <text x="64" y="275" fill="#7E2F27" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".6">1 REQUÊTE DE LISTE + N REQUÊTES DE RELATIONS</text>
+  <text x="64" y="291" fill="#A63D32" font-family="monospace" font-size="9">100 missions → 101 allers-retours SQL</text>
+  <g>
+    <circle class="pulse" cx="590" cy="277" r="30" fill="#A63D32" fill-opacity=".12"/>
+    <circle cx="590" cy="277" r="24" fill="#A63D32"/>
+    <text x="590" y="282" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="800">N+1</text>
+  </g>
+
+  <text x="360" y="332" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">MESURER LES REQUÊTES, PAS SEULEMENT LES LIGNES</text>
+</svg>

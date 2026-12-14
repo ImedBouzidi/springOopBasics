@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>La stack trace reste dans les logs serveur tandis que le client reçoit un message générique et sûr</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#A8B97D"/>
+      <stop offset="1" stop-color="#72865A"/>
+    </linearGradient>
+    <style>
+      .draw { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 4s ease-in-out infinite; }
+      .shield { animation: shield 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .pulse { animation: pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes draw {
+        0%, 10% { stroke-dashoffset: 60; opacity: 0; }
+        35%, 82% { stroke-dashoffset: 0; opacity: 1; }
+        94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @keyframes shield {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .draw, .shield, .pulse { animation: none; }
+        .draw { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="42" y="58" width="304" height="218" rx="13" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="60" y="82" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">LOGS SERVEUR</text>
+  <circle cx="320" cy="78" r="4" fill="#A63D32"/>
+  <text x="60" y="104" fill="#E7E0CF" font-family="monospace" font-size="7.5">ERROR GlobalExceptionHandler</text>
+  <text x="60" y="120" fill="#E7E0CF" font-family="monospace" font-size="7.5">Erreur inattendue sur GET</text>
+  <text x="60" y="135" fill="#E7E0CF" font-family="monospace" font-size="7.5">/api/missions/12</text>
+  <path d="M60 146h268" stroke="#D9E1C5" stroke-opacity=".18" stroke-width="2"/>
+  <text x="60" y="165" fill="#D68F85" font-family="monospace" font-size="7.5">java.lang.IllegalStateException:</text>
+  <text x="60" y="180" fill="#D68F85" font-family="monospace" font-size="7.5">Impossible de charger la mission</text>
+  <text x="60" y="199" fill="#B8C89A" font-family="monospace" font-size="7">at com.military.management</text>
+  <text x="60" y="213" fill="#B8C89A" font-family="monospace" font-size="7">.service.MissionServiceImpl</text>
+  <text x="60" y="227" fill="#B8C89A" font-family="monospace" font-size="7">at org.springframework…</text>
+  <text x="60" y="245" fill="#8C9183" font-family="monospace" font-size="7">… 24 frames</text>
+  <rect x="60" y="252" width="126" height="18" rx="9" fill="#A63D32" fill-opacity=".2" stroke="#A63D32"/>
+  <text x="123" y="264" text-anchor="middle" fill="#D68F85" font-family="Arial,sans-serif" font-size="7" font-weight="700">STACK TRACE COMPLÈTE</text>
+
+  <path d="M354 230h34" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m381 224 8 6-8 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="360" cy="168" r="0" fill="none"/>
+
+  <rect x="398" y="58" width="280" height="218" rx="13" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="416" y="82" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">RÉPONSE HTTP</text>
+  <g>
+    <circle class="pulse" cx="640" cy="96" r="20" fill="#A9772A" fill-opacity=".18"/>
+    <circle cx="640" cy="96" r="16" fill="#A9772A"/>
+    <text x="640" y="101" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="800">500</text>
+  </g>
+  <g font-family="monospace" font-size="8.5" fill="#363B31">
+    <text x="416" y="126">{</text>
+    <text x="426" y="142" fill="#4F7A3F">"status"</text>
+    <text x="486" y="142">: 500,</text>
+    <text x="426" y="159" fill="#4F7A3F">"message"</text>
+    <text x="496" y="159">: "Une erreur</text>
+    <text x="496" y="174">inattendue est</text>
+    <text x="496" y="189">survenue."</text>
+    <text x="416" y="208">}</text>
+  </g>
+  <rect x="416" y="220" width="146" height="20" rx="10" fill="#E8EDDC"/>
+  <text x="489" y="234" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="7" font-weight="700">AUCUN DÉTAIL TECHNIQUE</text>
+
+  <g class="shield">
+    <circle cx="360" cy="168" r="34" fill="#A8B97D" fill-opacity=".16"/>
+    <path d="M360 138 386 148v16c0 17-12 29-26 37-14-8-26-20-26-37v-16l26-10Z" fill="url(#shield)"/>
+    <path class="draw" d="m348 166 8 8 16-18" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <rect x="42" y="288" width="636" height="36" rx="10" fill="#EEF2E7" stroke="#A8B97D"/>
+  <text x="60" y="311" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700">Détails techniques côté serveur, message sûr côté client.</text>
+  <text x="658" y="311" text-anchor="end" fill="#72865A" font-family="monospace" font-size="8">log.error(…) → ApiError</text>
+
+  <text x="360" y="346" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">JAMAIS DE STACK TRACE DANS LA RÉPONSE</text>
+</svg>

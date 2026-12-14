@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Un graphe d’entités sélectionne les relations utiles et les charge en une seule requête</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .edge { stroke-dasharray: 6 6; animation: dash 1.8s linear infinite; }
+      .node { animation: node 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .n2 { animation-delay: .3s; }
+      .n3 { animation-delay: .6s; }
+      .n4 { animation-delay: .9s; }
+      .halo { animation: halo 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes dash { to { stroke-dashoffset: -24; } }
+      @keyframes node {
+        0%, 100% { opacity: .72; }
+        35%, 80% { opacity: 1; }
+      }
+      @keyframes halo {
+        0%, 100% { transform: scale(.94); opacity: .18; }
+        50% { transform: scale(1.08); opacity: .05; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge, .node, .halo { animation: none; }
+        .node { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="30" y="58" width="660" height="234" rx="18" fill="#fff" fill-opacity=".35" stroke="#A8B97D" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="48" y="82" fill="#415033" font-family="monospace" font-size="8.5" font-weight="700">&#64;EntityGraph(attributePaths = &#123; … &#125;)</text>
+  <rect x="560" y="254" width="104" height="24" rx="12" fill="#313C29"/>
+  <text x="612" y="270" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing=".7">1 REQUÊTE</text>
+
+  <g class="edge" stroke="#72865A" stroke-width="2.5" stroke-linecap="round">
+    <path d="M198 170h76"/>
+    <path d="M198 186c34 0 34 32 72 38"/>
+    <path d="M408 124h44"/>
+    <path d="M408 226h44"/>
+  </g>
+  <g fill="#72865A">
+    <path d="m268 164 9 6-9 6"/>
+    <path d="m264 218 9 6-9 6" transform="rotate(18 268 224)"/>
+    <path d="m446 118 9 6-9 6"/>
+    <path d="m446 220 9 6-9 6"/>
+  </g>
+
+  <g class="node">
+    <rect x="44" y="138" width="154" height="76" rx="13" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+    <text x="62" y="160" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">RACINE · DÉTAIL</text>
+    <text x="62" y="181" fill="#fff" font-family="monospace" font-size="14" font-weight="700">Mission</text>
+    <text x="62" y="199" fill="#B8C89A" font-family="monospace" font-size="8">find(fetch graph)</text>
+  </g>
+
+  <g class="node n2">
+    <rect x="288" y="74" width="120" height="62" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="302" y="93" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing="1">RELATION</text>
+    <text x="302" y="112" fill="#252E20" font-family="monospace" font-size="11" font-weight="700">Unit</text>
+    <text x="302" y="126" fill="#4F7A3F" font-family="monospace" font-size="7.5">EAGER</text>
+  </g>
+
+  <g class="node n2">
+    <rect x="288" y="190" width="120" height="62" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="302" y="209" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing="1">COLLECTION</text>
+    <text x="302" y="228" fill="#252E20" font-family="monospace" font-size="11" font-weight="700">Personnel</text>
+    <text x="302" y="242" fill="#A9772A" font-family="monospace" font-size="7.5">LAZY</text>
+  </g>
+
+  <g class="node n3">
+    <rect x="458" y="74" width="196" height="62" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="472" y="93" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing="1">CHEMIN JOINT</text>
+    <text x="472" y="112" fill="#252E20" font-family="monospace" font-size="11" font-weight="700">Unit.base</text>
+    <text x="472" y="126" fill="#72865A" font-family="monospace" font-size="7.5">nom de la base</text>
+  </g>
+
+  <g class="node n4">
+    <rect x="458" y="190" width="196" height="62" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="472" y="209" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing="1">CHEMIN JOINT</text>
+    <text x="472" y="228" fill="#252E20" font-family="monospace" font-size="11" font-weight="700">Personnel.unit</text>
+    <text x="472" y="242" fill="#72865A" font-family="monospace" font-size="7.5">unité de chaque affecté</text>
+  </g>
+
+  <circle class="halo" cx="418" cy="160" r="42" fill="#A8B97D" fill-opacity=".25"/>
+  <text x="360" y="326" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">LE GRAPHE DÉCLARE CE QUE LA REQUÊTE DOIT RAMENER</text>
+</svg>

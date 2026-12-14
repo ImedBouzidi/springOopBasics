@@ -104,6 +104,7 @@
   color: var(--danger);
 }
 
+/* --------------------------------------------------------------- Zoom image */
 .oop-walkthrough {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -645,7 +646,9 @@
   .oop-step,
   .oop-node,
   .oop-dispatch-note,
-  .oop-control {
+  .oop-control,
+  .oop-pillar-visual__zoom-hint,
+  .image-zoom-dialog__close {
     transition: none;
   }
 

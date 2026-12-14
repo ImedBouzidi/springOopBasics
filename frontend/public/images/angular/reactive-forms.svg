@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>FormBuilder et Validators produisent l'état du formulaire, l'API renvoie les erreurs par champ affichées sous les inputs</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .send { animation: send 3.2s ease-in-out infinite; }
+      .back { animation: back 3.2s ease-in-out infinite; animation-delay: 1.1s; }
+      .field { animation: field 3.2s ease-in-out infinite; }
+      .f2 { animation-delay: .18s; }
+      @keyframes send {
+        0% { transform: translateX(0); opacity: 0; }
+        15% { opacity: 1; }
+        70% { opacity: 1; }
+        100% { transform: translateX(64px); opacity: 0; }
+      }
+      @keyframes back {
+        0% { transform: translateX(0); opacity: 0; }
+        15% { opacity: 1; }
+        70% { opacity: 1; }
+        100% { transform: translateX(-64px); opacity: 0; }
+      }
+      @keyframes field {
+        0%, 100% { stroke: #D8D0BE; }
+        45%, 70% { stroke: #D68F85; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .send, .back, .field { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">FORMULAIRE RÉACTIF TYPÉ</text>
+  <rect x="42" y="74" width="278" height="212" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="58" y="96" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">PERSONNEL.COMPONENT.TS</text>
+  <text x="58" y="118" fill="#252E20" font-family="monospace" font-size="7.1">private readonly fb = inject(FormBuilder);</text>
+  <text x="58" y="136" fill="#252E20" font-family="monospace" font-size="7.1">readonly form = this.fb.group(&#123;</text>
+  <text x="70" y="152" fill="#363B31" font-family="monospace" font-size="7.1">matricule: ['', [Validators.required,</text>
+  <text x="82" y="166" fill="#363B31" font-family="monospace" font-size="7.1">        Validators.pattern(/^MIL-\d&#123;4&#125;$/)]],</text>
+  <text x="70" y="180" fill="#363B31" font-family="monospace" font-size="7.1">unitId: this.fb.control&lt;number | null&gt;(null),</text>
+  <text x="70" y="194" fill="#363B31" font-family="monospace" font-size="7.1">baseSalary: this.fb.control&lt;number | null&gt;(1800)</text>
+  <text x="58" y="210" fill="#252E20" font-family="monospace" font-size="7.1">&#125;);</text>
+  <text x="58" y="232" fill="#4F7A3F" font-family="monospace" font-size="7.1">readonly fieldErrors = signal&lt;Record&lt;string, string&gt;&gt;(&#123;&#125;);</text>
+  <text x="58" y="250" fill="#363B31" font-family="Arial,sans-serif" font-size="7.2">Règles de saisie dans le TypeScript, testables sans DOM.</text>
+  <text x="58" y="264" fill="#363B31" font-family="Arial,sans-serif" font-size="7.2">Validators.required · pattern · min · maxLength</text>
+  <text x="58" y="278" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">L’état du formulaire est la source de vérité.</text>
+
+  <path d="M320 132h58" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m371 125 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="send" cx="330" cy="132" r="4" fill="#4F7A3F"/>
+
+  <rect x="380" y="74" width="298" height="90" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="396" y="96" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">POST · API SPRING</text>
+  <text x="396" y="118" fill="#fff" font-family="monospace" font-size="9" font-weight="700">/api/personnel</text>
+  <text x="396" y="138" fill="#E7E0CF" font-family="Arial,sans-serif" font-size="7.2">Le backend revalide : jamais confiance au client.</text>
+  <text x="396" y="152" fill="#E7E0CF" font-family="Arial,sans-serif" font-size="7.2">@Valid sur le DTO d’entrée du contrôleur</text>
+
+  <path d="M468 250h-82" stroke="#A63D32" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m393 243 -9 7 9 7" stroke="#A63D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="back" cx="450" cy="250" r="4" fill="#A63D32"/>
+  <text x="430" y="236" text-anchor="middle" fill="#A63D32" font-family="Arial,sans-serif" font-size="6.8" font-weight="700" letter-spacing=".7">400 · fieldErrors</text>
+
+  <rect x="464" y="180" width="214" height="106" rx="11" fill="#F7E7E4" stroke="#D68F85" stroke-width="2"/>
+  <text x="480" y="202" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">APIERROR · VALIDATION</text>
+  <text x="480" y="222" fill="#7E2F27" font-family="monospace" font-size="7">"status": 400,</text>
+  <text x="480" y="238" fill="#7E2F27" font-family="monospace" font-size="7">"fieldErrors": &#123;</text>
+  <text x="492" y="254" fill="#7E2F27" font-family="monospace" font-size="7">"matricule": "format MIL-0000",</text>
+  <text x="492" y="270" fill="#7E2F27" font-family="monospace" font-size="7">"baseSalary": "doit être positif"</text>
+  <text x="480" y="284" fill="#7E2F27" font-family="monospace" font-size="7">&#125;</text>
+
+  <text x="42" y="314" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1">LE COMPOSANT CIBLE CHAQUE CHAMP</text>
+  <rect class="field" x="42" y="324" width="200" height="24" rx="7" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="54" y="340" fill="#A63D32" font-family="monospace" font-size="7">matricule · champ en rouge</text>
+  <rect class="field f2" x="252" y="324" width="196" height="24" rx="7" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="264" y="340" fill="#A63D32" font-family="monospace" font-size="7">baseSalary · message dédié</text>
+  <text x="464" y="340" fill="#363B31" font-family="Arial,sans-serif" font-size="7.2">fieldErrors[fieldName]</text>
+</svg>

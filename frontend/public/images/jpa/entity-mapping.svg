@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>La classe Java Mission et la table SQL missions sont reliées par Hibernate champ par champ</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <linearGradient id="bridge" x1="320" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8B97D" stop-opacity=".2"/>
+      <stop offset=".5" stop-color="#72865A"/>
+      <stop offset="1" stop-color="#A8B97D" stop-opacity=".2"/>
+    </linearGradient>
+    <style>
+      .flow { animation: flow 3.2s ease-in-out infinite; }
+      .flow--back { animation-delay: 1.6s; }
+      .row { animation: row 3.2s ease-in-out infinite; }
+      .row--2 { animation-delay: .32s; }
+      .row--3 { animation-delay: .64s; }
+      .row--4 { animation-delay: .96s; }
+      .halo { animation: halo 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(46px); opacity: 0; }
+      }
+      @keyframes row {
+        0%, 100% { opacity: .45; }
+        25%, 70% { opacity: 1; }
+      }
+      @keyframes halo {
+        0%, 100% { transform: scale(.92); opacity: .22; }
+        50% { transform: scale(1.12); opacity: .07; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .row, .halo { animation: none; }
+        .row { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="42" y="62" width="274" height="238" rx="14" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="62" y="88" fill="#8C9183" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">CLASSE JAVA</text>
+  <text x="62" y="113" fill="#252E20" font-family="monospace" font-size="17" font-weight="700">Mission</text>
+  <rect x="62" y="125" width="46" height="19" rx="9.5" fill="#E8EDDC"/>
+  <text x="72" y="138" fill="#415033" font-family="monospace" font-size="8.5" font-weight="700">&#64;Entity</text>
+  <path d="M62 156h234" stroke="#E4DECF" stroke-width="2"/>
+  <g font-family="monospace" font-size="10.5" fill="#363B31">
+    <text class="row" x="62" y="180" fill="#4F7A3F">&#64;Table(name = "missions")</text>
+    <text class="row row--2" x="62" y="204">&#64;Id  Long id</text>
+    <text class="row row--3" x="62" y="228">&#64;Enumerated status</text>
+    <text class="row row--4" x="62" y="252">&#64;Version  long version</text>
+  </g>
+  <text x="62" y="279" fill="#8C9183" font-family="Arial,sans-serif" font-size="9">champs privés · accès par méthodes métier</text>
+
+  <rect x="404" y="62" width="274" height="238" rx="14" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="424" y="88" fill="#8C9183" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">TABLE SQL</text>
+  <text x="424" y="113" fill="#252E20" font-family="monospace" font-size="17" font-weight="700">missions</text>
+  <rect x="420" y="126" width="242" height="26" rx="6" fill="#313C29"/>
+  <g fill="#F2EEE2" font-family="monospace" font-size="8.5" font-weight="700">
+    <text x="429" y="143">id</text>
+    <text x="468" y="143">code</text>
+    <text x="538" y="143">status</text>
+    <text x="618" y="143">version</text>
+  </g>
+  <g font-family="monospace" font-size="9.5" fill="#363B31">
+    <rect x="420" y="158" width="242" height="28" rx="4" fill="#F6F4ED"/>
+    <text x="429" y="176">1</text><text x="468" y="176">M07</text><text x="538" y="176">PLANIFIEE</text><text x="626" y="176">3</text>
+    <rect x="420" y="192" width="242" height="28" rx="4" fill="#EEF2E7"/>
+    <text x="429" y="210">2</text><text x="468" y="210">M08</text><text x="538" y="210">EN_COURS</text><text x="626" y="210">7</text>
+    <rect x="420" y="226" width="242" height="28" rx="4" fill="#F6F4ED"/>
+    <text x="429" y="244">3</text><text x="468" y="244">M09</text><text x="538" y="244">TERMINEE</text><text x="626" y="244">2</text>
+  </g>
+  <text x="424" y="279" fill="#8C9183" font-family="Arial,sans-serif" font-size="9">clé primaire · colonnes · contraintes</text>
+
+  <circle class="halo" cx="360" cy="172" r="58" fill="#A8B97D" fill-opacity=".2"/>
+  <rect x="329" y="126" width="62" height="92" rx="14" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="360" y="151" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing=".8">HIBERNATE</text>
+  <path d="M344 165h32M344 179h32M344 193h20" stroke="#A8B97D" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  <path d="M340 160l-26 12 26 12" stroke="#72865A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 160l26 12-26 12" stroke="#72865A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M316 170h-12M404 170h-12" stroke="url(#bridge)" stroke-width="2" stroke-dasharray="3 5"/>
+  <circle class="flow" cx="318" cy="170" r="4.5" fill="#4F7A3F"/>
+  <circle class="flow flow--back" cx="402" cy="170" r="4.5" fill="#4F7A3F"/>
+
+  <text x="360" y="330" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">HIBERNATE TRADUIT LES ANNOTATIONS EN SQL</text>
+</svg>

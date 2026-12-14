@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Flux Angular : login et session locale, intercepteur Bearer, guards et redirection sur 401</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .edge { stroke-dasharray: 5 6; animation: dash 1.8s linear infinite; }
+      .packet { animation: packet 2.8s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -22; } }
+      @keyframes packet {
+        0% { transform: translateX(0); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(26px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge, .packet { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.2">CONNEXION</text>
+  <rect x="42" y="72" width="196" height="82" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="58" y="92" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">LOGIN</text>
+  <text x="58" y="112" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">AuthService.login()</text>
+  <text x="58" y="128" fill="#363B31" font-family="monospace" font-size="7">POST /api/auth/login</text>
+  <text x="58" y="144" fill="#4F7A3F" font-family="monospace" font-size="7">&#8594; localStorage cc.session</text>
+
+  <path class="edge" d="M238 113h26" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m257 107 9 6-9 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="246" cy="113" r="3.5" fill="#4F7A3F"/>
+
+  <rect x="268" y="72" width="196" height="82" rx="11" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="284" y="92" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">REQUÊTE API</text>
+  <text x="284" y="112" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">authInterceptor</text>
+  <text x="284" y="128" fill="#363B31" font-family="monospace" font-size="7">Authorization: Bearer &lt;jwt&gt;</text>
+  <text x="284" y="144" fill="#8C9183" font-family="monospace" font-size="7">token &#8594; req.clone()</text>
+
+  <path class="edge" d="M464 113h26" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m483 107 9 6-9 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="494" y="72" width="184" height="82" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="510" y="92" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">API SPRING</text>
+  <text x="510" y="114" fill="#fff" font-family="monospace" font-size="10" font-weight="700">200 OK</text>
+  <text x="510" y="132" fill="#E7E0CF" font-family="Arial,sans-serif" font-size="7">jeton vérifié par le filtre</text>
+
+  <path d="M586 154v14" stroke="#A63D32" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="m580 162 6 7 6-7" stroke="#A63D32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="42" y="176" width="636" height="28" rx="9" fill="#F7E7E4" stroke="#D68F85" stroke-width="2"/>
+  <circle cx="62" cy="190" r="4.5" fill="#A63D32"/>
+  <text x="74" y="193" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7.8" font-weight="700">401 sur un appel &#8594; auth.clear() + redirection /login?expired=1</text>
+  <text x="658" y="193" text-anchor="end" fill="#A63D32" font-family="monospace" font-size="7" font-weight="700">auth.interceptor.ts</text>
+
+  <text x="42" y="232" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.2">NAVIGATION</text>
+  <rect x="42" y="240" width="196" height="76" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="58" y="260" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">GUARD</text>
+  <text x="58" y="280" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">authGuard</text>
+  <text x="58" y="296" fill="#363B31" font-family="monospace" font-size="7">isAuthenticated()</text>
+  <text x="58" y="310" fill="#8C9183" font-family="monospace" font-size="6.8">expiresAt &gt; now</text>
+
+  <path class="edge" d="M238 278h26" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m257 272 9 6-9 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="246" cy="278" r="3.5" fill="#4F7A3F"/>
+
+  <rect x="268" y="240" width="196" height="76" rx="11" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+  <text x="284" y="260" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">JETON VALIDE</text>
+  <text x="284" y="280" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">route activée</text>
+  <text x="284" y="296" fill="#72865A" font-family="Arial,sans-serif" font-size="7">l'écran demandé s'affiche</text>
+
+  <path class="edge" d="M464 278h26" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m483 272 9 6-9 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="494" y="240" width="184" height="76" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="510" y="260" fill="#A63D32" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">SINON</text>
+  <text x="510" y="280" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">/login</text>
+  <text x="510" y="296" fill="#363B31" font-family="monospace" font-size="6.8">?returnUrl=…</text>
+  <text x="510" y="310" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8">URL mémorisée</text>
+
+  <text x="360" y="346" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">UN INTERCEPTEUR, DEUX GUARDS : AUCUN EN-TÊTE MANUEL</text>
+</svg>

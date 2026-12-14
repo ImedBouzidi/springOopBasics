@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Diagramme de séquence d'une requête protégée : le filtre JWT valide le jeton avant le contrôleur</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .life { stroke-dasharray: 3 6; }
+      .msg { stroke-dasharray: 6 5; animation: dash 1.8s linear infinite; }
+      .ret { stroke-dasharray: 4 5; }
+      .packet { animation: packet 2.6s ease-in-out infinite; }
+      .packet2 { animation-delay: 1.2s; }
+      @keyframes dash { to { stroke-dashoffset: -22; } }
+      @keyframes packet {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translateX(152px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .msg, .packet { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <g font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".9" text-anchor="middle">
+    <rect x="40" y="50" width="150" height="32" rx="9" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+    <text x="115" y="70" fill="#C9D6A4">ANGULAR</text>
+    <rect x="285" y="50" width="150" height="32" rx="9" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="360" y="70" fill="#252E20">FILTRE JWT</text>
+    <rect x="530" y="50" width="150" height="32" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="605" y="70" fill="#252E20">CONTRÔLEUR</text>
+  </g>
+
+  <g class="life" stroke="#B9B09B" stroke-width="1.6">
+    <path d="M115 82v242"/>
+    <path d="M360 82v242"/>
+    <path d="M605 82v242"/>
+  </g>
+
+  <path class="msg" d="M115 110h158" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m266 104 10 6-10 6" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="122" cy="110" r="4" fill="#4F7A3F"/>
+  <text x="201" y="101" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="8" font-weight="700">GET /api/missions</text>
+  <text x="201" y="122" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="7">Authorization: Bearer &lt;jwt&gt;</text>
+
+  <rect x="238" y="138" width="284" height="78" rx="9" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="252" y="157" fill="#C9D6A4" font-family="monospace" font-size="7.5" font-weight="700">JwtDecoder — avant le contrôleur</text>
+  <g font-family="monospace" font-size="7.5" fill="#E7E0CF">
+    <text x="252" y="175">✓ signature HS256</text>
+    <text x="252" y="190">✓ expiration (exp) + émetteur (iss)</text>
+    <text x="252" y="205">✓ jti non révoqué</text>
+  </g>
+
+  <path class="msg" d="M360 234h170" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m523 228 10 6-10 6" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet packet2" cx="367" cy="234" r="4" fill="#4F7A3F"/>
+  <text x="445" y="225" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="8" font-weight="700">Authentication</text>
+  <text x="445" y="250" text-anchor="middle" fill="#72865A" font-family="Arial,sans-serif" font-size="7">rôles convertis en autorités</text>
+
+  <path class="ret" d="M530 276H127" stroke="#72865A" stroke-width="2" stroke-linecap="round"/>
+  <path d="m135 270-9 6 9 6" stroke="#72865A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="328" y="267" text-anchor="middle" fill="#4F7A3F" font-family="monospace" font-size="8" font-weight="700">200 · JSON</text>
+
+  <rect x="42" y="296" width="636" height="30" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <circle cx="62" cy="311" r="5" fill="#A63D32"/>
+  <text x="74" y="314" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7.7" font-weight="700">401 · jeton absent, expiré ou révoqué</text>
+  <path d="M376 302v18" stroke="#E4DECF" stroke-width="2"/>
+  <circle cx="392" cy="311" r="5" fill="#A9772A"/>
+  <text x="404" y="314" fill="#7A541C" font-family="Arial,sans-serif" font-size="7.7" font-weight="700">403 · jeton valide, rôle insuffisant</text>
+  <text x="658" y="314" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="7">ApiError</text>
+
+  <text x="360" y="346" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">LE CONTRÔLEUR NE VOIT QUE DES REQUÊTES AUTHENTIFIÉES</text>
+</svg>

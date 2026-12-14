@@ -96,6 +96,7 @@
               <td>
                 <div class="actions">
                   <button type="button" class="btn btn--sm" (click)="view(mission)">Détail</button>
+                  <button type="button" class="btn btn--sm" (click)="openEdit(mission)" title="Modifier">Éditer</button>
                   <button type="button" class="btn btn--sm btn--danger" (click)="askDelete(mission)">Suppr.</button>
                 </div>
               </td>
@@ -202,6 +203,7 @@
       </div>
 
       <footer class="modal__foot">
+        <button type="button" class="btn" (click)="openEdit(mission)">Éditer la mission</button>
         @if (mission.status === 'PLANIFIEE') {
           <button type="button" class="btn btn--primary" [disabled]="busy()" (click)="startMission(mission)">
             {{ busy() ? 'Démarrage…' : 'Démarrer la mission' }}
@@ -230,8 +232,14 @@
     <section class="modal modal--wide" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
       <header class="modal__head">
         <div>
-          <h2>Nouvelle mission</h2>
-          <p>Le code est stable. Une mission démarre toujours au statut « Planifiée ».</p>
+          <h2>{{ editingId() ? 'Modifier la mission' : 'Nouvelle mission' }}</h2>
+          <p>
+            @if (editingId()) {
+              Le code est immuable ; le statut et les affectations ne changent pas ici.
+            } @else {
+              Le code est stable. Une mission démarre toujours au statut « Planifiée ».
+            }
+          </p>
         </div>
         <button type="button" class="modal__close" (click)="closeForm()" aria-label="Fermer">×</button>
       </header>
@@ -298,7 +306,7 @@
         <footer class="modal__foot">
           <button type="button" class="btn" (click)="closeForm()">Annuler</button>
           <button type="submit" class="btn btn--primary" [disabled]="saving()">
-            {{ saving() ? 'Création…' : 'Créer la mission' }}
+            {{ saving() ? 'Enregistrement…' : (editingId() ? 'Enregistrer' : 'Créer la mission') }}
           </button>
         </footer>
       </form>

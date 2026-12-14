@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Diagramme de séquence du login : Angular, AuthController et AuthenticationManager avec BCrypt</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .life { stroke-dasharray: 3 6; }
+      .msg { stroke-dasharray: 6 5; animation: dash 1.8s linear infinite; }
+      .ret { stroke-dasharray: 4 5; }
+      .packet { animation: packet 2.6s ease-in-out infinite; }
+      .pulse { animation: pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes dash { to { stroke-dashoffset: -22; } }
+      @keyframes packet {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translateX(152px); opacity: 0; }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .msg, .packet, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <g font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing=".9" text-anchor="middle">
+    <rect x="40" y="52" width="150" height="32" rx="9" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+    <text x="115" y="72" fill="#C9D6A4">ANGULAR</text>
+    <rect x="285" y="52" width="150" height="32" rx="9" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="360" y="72" fill="#252E20">AUTHCONTROLLER</text>
+    <rect x="530" y="52" width="150" height="32" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="605" y="72" fill="#252E20">AUTH MANAGER</text>
+  </g>
+
+  <g class="life" stroke="#B9B09B" stroke-width="1.6">
+    <path d="M115 84v240"/>
+    <path d="M360 84v240"/>
+    <path d="M605 84v240"/>
+  </g>
+
+  <path class="msg" d="M115 112h158" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m266 106 10 6-10 6" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="122" cy="112" r="4" fill="#4F7A3F"/>
+  <text x="201" y="103" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="8" font-weight="700">POST /api/auth/login</text>
+  <text x="201" y="124" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="7">&#123; username, password &#125;</text>
+
+  <path class="msg" d="M360 148h170" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m523 142 10 6-10 6" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="445" y="139" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="8" font-weight="700">authenticate(username, password)</text>
+
+  <rect x="452" y="160" width="222" height="48" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="464" y="178" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">AppUserDetailsService</text>
+  <text x="464" y="193" fill="#4F7A3F" font-family="monospace" font-size="7.5">&#8594; BCrypt.matches(raw, hash)</text>
+
+  <path class="ret" d="M530 226H373" stroke="#72865A" stroke-width="2" stroke-linecap="round"/>
+  <path d="m381 220-9 6 9 6" stroke="#72865A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="445" y="217" text-anchor="middle" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">Authentification OK</text>
+
+  <rect x="230" y="238" width="250" height="46" rx="8" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="242" y="256" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">JwtTokenService.issue(account)</text>
+  <text x="242" y="271" fill="#4F7A3F" font-family="monospace" font-size="7.5">&#8594; JWT signé (HS256, jti, exp 8 h)</text>
+
+  <path class="ret" d="M285 300H127" stroke="#72865A" stroke-width="2" stroke-linecap="round"/>
+  <path d="m135 294-9 6 9 6" stroke="#72865A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="pulse" cx="122" cy="300" r="5" fill="#4F7A3F"/>
+  <text x="201" y="291" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="8" font-weight="700">200 · AuthResponse</text>
+  <text x="201" y="313" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="7">&#123; accessToken, user &#125;</text>
+
+  <text x="360" y="344" text-anchor="middle" fill="#7E2F27" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">MOT DE PASSE INVALIDE &#8594; 401, SANS DÉTAIL SUR LA CAUSE</text>
+</svg>

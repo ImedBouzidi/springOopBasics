@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Le contrat ReportService déclare une exception vérifiée que le service lance et que le handler traduit en 422</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .edge { stroke-dasharray: 5 6; animation: dash 1.8s linear infinite; }
+      .flow { animation: flow 2.8s ease-in-out infinite; }
+      .pulse { animation: pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes dash { to { stroke-dashoffset: -22; } }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        22% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(22px); opacity: 0; }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge, .flow, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="42" y="62" width="306" height="106" rx="13" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="60" y="84" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">INTERFACE · CONTRAT</text>
+  <text x="60" y="107" fill="#252E20" font-family="monospace" font-size="13" font-weight="700">ReportService</text>
+  <text x="60" y="128" fill="#363B31" font-family="monospace" font-size="8.5">String generateUnitReport(Long unitId)</text>
+  <text x="60" y="146" fill="#4F7A3F" font-family="monospace" font-size="8.5" font-weight="700">        throws ReportGenerationException;</text>
+
+  <path class="edge" d="M195 168v20" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m189 182 6 7 6-7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="210" y="183" fill="#72865A" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">impose</text>
+
+  <rect x="42" y="192" width="306" height="86" rx="13" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="60" y="213" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">IMPLÉMENTATION</text>
+  <text x="60" y="234" fill="#252E20" font-family="monospace" font-size="12" font-weight="700">TextReportService</text>
+  <text x="60" y="254" fill="#363B31" font-family="monospace" font-size="8">if (members.isEmpty())</text>
+  <text x="60" y="268" fill="#A63D32" font-family="monospace" font-size="8" font-weight="700">    throw new ReportGenerationException(…)</text>
+
+  <path d="M348 235h32" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m373 229 8 6-8 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="352" cy="235" r="4.5" fill="#4F7A3F"/>
+  <text x="352" y="222" fill="#72865A" font-family="monospace" font-size="7.5">throws</text>
+
+  <rect x="390" y="62" width="288" height="216" rx="14" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="408" y="86" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">HANDLER → RÉPONSE</text>
+  <g>
+    <circle class="pulse" cx="596" cy="108" r="24" fill="#A8B97D" fill-opacity=".2"/>
+    <circle cx="596" cy="108" r="19" fill="#A8B97D"/>
+    <text x="596" y="113" text-anchor="middle" fill="#252E20" font-family="Arial,sans-serif" font-size="10" font-weight="800">422</text>
+  </g>
+  <text x="408" y="120" fill="#C9D6A4" font-family="monospace" font-size="8">&#64;ExceptionHandler</text>
+  <text x="408" y="134" fill="#E7E0CF" font-family="monospace" font-size="8">(ReportGenerationException.class)</text>
+  <path d="M408 148h252" stroke="#D9E1C5" stroke-opacity=".18" stroke-width="2"/>
+  <text x="408" y="170" fill="#8C9183" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">MESSAGE RENVOYÉ</text>
+  <text x="408" y="190" fill="#fff" font-family="Arial,sans-serif" font-size="9">Impossible de générer le rapport :</text>
+  <text x="408" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="9">l’unité 1RE-C ne contient aucun</text>
+  <text x="408" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="9">personnel.</text>
+  <rect x="408" y="236" width="150" height="22" rx="11" fill="#A8B97D" fill-opacity=".16" stroke="#A8B97D"/>
+  <text x="483" y="251" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">ÉCHEC MÉTIER ATTENDU</text>
+
+  <text x="360" y="310" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">LE COMPILATEUR OBLIGE À TRAITER L’ÉCHEC</text>
+  <text x="360" y="334" text-anchor="middle" fill="#72865A" font-family="monospace" font-size="8">checked → throws → 422</text>
+</svg>

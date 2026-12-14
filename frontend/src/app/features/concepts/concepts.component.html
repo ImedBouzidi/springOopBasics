@@ -183,8 +183,13 @@
                 <div class="modal__body oop-pillar-modal__body">
                   <div class="oop-pillar-scene">
                     <figure class="oop-pillar-visual">
-                      <img [src]="detail.image" [alt]="detail.imageAlt"
-                           width="720" height="360" decoding="async">
+                      <button type="button" class="oop-pillar-visual__zoom"
+                              [attr.aria-label]="'Agrandir l’image : ' + detail.imageAlt"
+                              (click)="openImageZoom(detail.image, detail.imageAlt)">
+                        <img [src]="detail.image" [alt]="detail.imageAlt"
+                             width="720" height="360" decoding="async">
+                        <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                      </button>
                       <figcaption>{{ detail.imageCaption }}</figcaption>
                     </figure>
 
@@ -319,8 +324,13 @@
             <div class="modal__body oop-pillar-modal__body">
               <div class="oop-pillar-scene">
                 <figure class="oop-pillar-visual">
-                  <img [src]="detail.image" [alt]="detail.imageAlt"
-                       width="720" height="360" decoding="async">
+                  <button type="button" class="oop-pillar-visual__zoom"
+                          [attr.aria-label]="'Agrandir l’image : ' + detail.imageAlt"
+                          (click)="openImageZoom(detail.image, detail.imageAlt)">
+                    <img [src]="detail.image" [alt]="detail.imageAlt"
+                         width="720" height="360" decoding="async">
+                    <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                  </button>
                   <figcaption>{{ detail.imageCaption }}</figcaption>
                 </figure>
 
@@ -357,6 +367,114 @@
   <!-- ============================================================ JPA -->
   @if (activeTab() === 'jpa') {
     <section class="stack">
+      <article class="oop-walkthrough" aria-labelledby="jpa-walkthrough-title">
+        <div class="oop-walkthrough__header">
+          <div>
+            <p class="oop-kicker"><span class="oop-kicker__dot"></span> Étude de cas · Charger une mission</p>
+            <h2 id="jpa-walkthrough-title">De la table à l’objet</h2>
+            <p>Suivez une mission, de la ligne SQL jusqu’au DTO, et voyez à quel moment Hibernate déclenche une requête.</p>
+          </div>
+          <span class="oop-case-badge">MISSION <strong>07</strong><span>·</span> DÉTAIL</span>
+        </div>
+
+        <nav class="oop-steps" aria-label="Étapes du parcours JPA">
+          @for (step of jpaSteps; track step.label; let index = $index) {
+            <button type="button" class="oop-step"
+                    [class.oop-step--active]="activeJpaStep() === index"
+                    [attr.aria-current]="activeJpaStep() === index ? 'step' : null"
+                    (click)="selectJpaStep(index)">
+              <span class="oop-step__number">0{{ index + 1 }}</span>
+              <span>{{ step.label }}</span>
+            </button>
+          }
+        </nav>
+
+        <div class="oop-workbench">
+          <div class="oop-workbench__visual">
+            <div class="oop-scene-heading">
+              <span class="oop-scene-heading__label">MAPPING OBJET ↔ TABLE</span>
+              <span class="oop-scene-heading__status">
+                <span></span>{{ activeJpaStep() === 3 ? 'REQUÊTE MAÎTRISÉE' : 'SESSION HIBERNATE' }}
+              </span>
+            </div>
+
+            <div class="oop-flow" aria-label="Service, entité Mission, unité et personnel">
+              <div class="oop-node oop-node--mission"
+                   [class.oop-node--active]="activeJpaStep() === 0 || activeJpaStep() === 3">
+                <span class="oop-node__type">APPELANT</span>
+                <strong>Service</strong>
+                <code>findDetailedById(id)</code>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__core">
+                <div class="oop-node oop-node--base" [class.oop-node--active]="true">
+                  <span class="oop-node__type">ENTITÉ · TABLE</span>
+                  <strong>Mission</strong>
+                  <code>missions</code>
+                </div>
+                <span class="oop-flow__connector oop-flow__connector--implements" aria-hidden="true">JOIN unit_id</span>
+                <div class="oop-node oop-node--contract"
+                     [class.oop-node--active]="activeJpaStep() !== 2">
+                  <span class="oop-node__type">ENTITÉ JOINTE</span>
+                  <strong>Unit</strong>
+                  <code>EAGER</code>
+                </div>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__roles">
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeJpaStep() >= 2">
+                  <span class="oop-node__type">COLLECTION</span>
+                  <strong>Personnel</strong>
+                  <code>LAZY</code>
+                </div>
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeJpaStep() === 3">
+                  <span class="oop-node__type">VUE LECTURE</span>
+                  <strong>MissionSummary</strong>
+                  <code>projection · count</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="oop-dispatch-note" [class.oop-dispatch-note--active]="activeJpaStep() === 3">
+              <span class="oop-dispatch-note__icon" aria-hidden="true">↳</span>
+              <span>Hibernate choisit la requête selon le fetch et l’<code>EntityGraph</code>.</span>
+              <span class="oop-dispatch-note__live">SQL</span>
+            </div>
+          </div>
+
+          @for (step of [selectedJpaStep()]; track activeJpaStep()) {
+            <div class="oop-workbench__lesson" aria-live="polite">
+              <div class="oop-lesson-heading">
+                <span class="oop-lesson-heading__step">ÉTAPE 0{{ activeJpaStep() + 1 }}</span>
+                <span class="oop-lesson-heading__language">JPA · HIBERNATE</span>
+              </div>
+              <h3>{{ step.title }}</h3>
+              <p class="oop-lesson-copy">{{ step.explanation }}</p>
+              <pre class="oop-code"><code>{{ step.code }}</code></pre>
+              <div class="oop-takeaway">
+                <span class="oop-takeaway__check" aria-hidden="true">✓</span>
+                <p>{{ step.result }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="oop-walkthrough__footer">
+          <p><strong>À retenir :</strong> le fetch se choisit <strong>requête par requête</strong> ; un EAGER global est rarement la bonne réponse.</p>
+          <div class="oop-controls">
+            <button type="button" class="oop-control oop-control--quiet" (click)="moveJpaStep(-1)">
+              <span aria-hidden="true">←</span> Précédent
+            </button>
+            <span class="oop-controls__count">0{{ activeJpaStep() + 1 }} <span>/</span> 0{{ jpaSteps.length }}</span>
+            <button type="button" class="oop-control oop-control--next" (click)="moveJpaStep(1)">
+              Suivant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
       <article class="card card--accent">
         <h2 class="section-title">JPA : charger juste ce qu’il faut</h2>
         <p class="section-intro">
@@ -367,79 +485,193 @@
       </article>
 
       <div class="concept-list">
-        <article class="card concept-card">
-          <h3>EAGER — charger tout de suite</h3>
-          <p>
-            <span class="mono">Unit.base</span> et <span class="mono">Mission.unit</span> sont EAGER :
-            on affiche presque toujours le nom de la base ou de l’unité. Une jointure dans la même requête
-            évite des allers-retours.
-          </p>
-          <pre class="code-block">&#64;ManyToOne(fetch = FetchType.EAGER, optional = false)
-&#64;JoinColumn(name = "base_id")
-private Base base;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>LAZY — charger à la demande</h3>
-          <p>
-            <span class="mono">Personnel.unit</span>, les compétences et les missions affectées sont LAZY :
-            charger 500 militaires ne doit pas déclencher 500 requêtes pour des collections rarement
-            affichées.
-          </p>
-          <pre class="code-block">&#64;ManyToMany(mappedBy = "assignedPersonnel", fetch = FetchType.LAZY)
-private Set&lt;Mission&gt; missions = new LinkedHashSet&lt;&gt;();</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Le problème N+1</h3>
-          <p>
-            On charge N missions (1 requête), puis pour chaque mission on appelle
-            <span class="mono">getUnit().getName()</span> (N requêtes). Total : N+1. Solution :
-            <span class="mono">&#64;EntityGraph</span> ou une projection SQL qui joint les colonnes utiles.
-          </p>
-          <pre class="code-block">&#64;EntityGraph(attributePaths = &#123;"unit", "assignedPersonnel"&#125;)
-&#64;Query("select m from Mission m where m.id = :id")
-Optional&lt;Mission&gt; findDetailedById(Long id);</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Projections &amp; DTO</h3>
-          <p>
-            Les listes ne chargent pas d’entités : une requête renvoie directement des compteurs.
-            On évite ainsi les collections LAZY et on expose uniquement les champs nécessaires au front.
-          </p>
-          <p class="where">Où ? <span class="mono">UnitRepository.findAllSummaries()</span>, <span class="mono">MissionRepository.findAllSummaries()</span>.</p>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Héritage JOINED</h3>
-          <p>
-            <span class="mono">Personnel</span> est abstraite et utilise
-            <span class="mono">InheritanceType.JOINED</span> : une table commune + une table
-            <span class="mono">soldiers</span> + une table <span class="mono">officers</span>.
-            Pas de colonnes NULL inutiles, et les contraintes restent propres.
-          </p>
-          <pre class="code-block">&#64;Inheritance(strategy = InheritanceType.JOINED)
-&#64;DiscriminatorColumn(name = "personnel_type")
-public abstract class Personnel &#123; ... &#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Verrouillage optimiste</h3>
-          <p>
-            Chaque entité porte un champ <span class="mono">&#64;Version</span>. Si deux utilisateurs modifient
-            la même ligne, le second reçoit un HTTP 409 au lieu d’écraser silencieusement le travail du premier.
-          </p>
-          <pre class="code-block">&#64;Version
-private long version;</pre>
-        </article>
+        @for (detail of jpaDetails; track detail.name; let index = $index) {
+          <article class="card pillar-card" role="button" tabindex="0"
+                   aria-haspopup="dialog"
+                   [attr.aria-label]="detail.name + '. Ouvrir l’explication détaillée'"
+                   (click)="openJpa(index)"
+                   (keydown.enter)="openJpa(index)"
+                   (keydown.space)="$event.preventDefault(); openJpa(index)">
+            <h3>{{ detail.name }}</h3>
+            <p>{{ detail.summary }}</p>
+            <pre class="code-block">{{ detail.code }}</pre>
+            <div class="live-example"><strong>Dans ce projet :</strong> {{ detail.liveExample }}</div>
+            <span class="pillar-card__hint">Ouvrir l’explication <span aria-hidden="true">↗</span></span>
+          </article>
+        }
       </div>
+
+      <dialog #jpaDialog class="oop-dialog" aria-modal="true"
+              aria-labelledby="jpa-dialog-title"
+              (click)="onJpaDialogClick($event)"
+              (cancel)="selectedJpaIndex.set(null)">
+        @if (selectedJpa(); as detail) {
+          <section class="modal oop-pillar-modal">
+            <header class="modal__head">
+              <div>
+                <span class="oop-pillar-modal__eyebrow">CONCEPT JPA · 0{{ selectedJpaIndex()! + 1 }}</span>
+                <h2 id="jpa-dialog-title">{{ detail.name }}</h2>
+                <p>{{ detail.title }}</p>
+              </div>
+              <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                      (click)="closeJpaDialog()">×</button>
+            </header>
+
+            <div class="modal__body oop-pillar-modal__body">
+              <div class="oop-pillar-scene">
+                <figure class="oop-pillar-visual">
+                  <button type="button" class="oop-pillar-visual__zoom"
+                          [attr.aria-label]="'Agrandir l’image : ' + detail.imageAlt"
+                          (click)="openImageZoom(detail.image, detail.imageAlt)">
+                    <img [src]="detail.image" [alt]="detail.imageAlt"
+                         width="720" height="360" decoding="async">
+                    <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                  </button>
+                  <figcaption>{{ detail.imageCaption }}</figcaption>
+                </figure>
+
+                <div class="oop-pillar-explanation">
+                  <span class="oop-pillar-explanation__label">LE PRINCIPE</span>
+                  <p>{{ detail.explanation }}</p>
+                </div>
+              </div>
+
+              <div class="oop-pillar-code">
+                <div class="oop-pillar-code__header">
+                  <span>EXEMPLE JAVA</span>
+                  <span>JPA · HIBERNATE</span>
+                </div>
+                <pre class="code-block"><code>{{ detail.code }}</code></pre>
+              </div>
+
+              <div class="oop-pillar-live">
+                <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+                <p><strong>Dans ce projet</strong>{{ detail.liveExample }}</p>
+              </div>
+            </div>
+
+            <footer class="modal__foot oop-pillar-modal__foot">
+              <span class="oop-pillar-source"><span>CODE SOURCE</span>{{ detail.source }}</span>
+              <button type="button" class="btn btn--primary" (click)="closeJpaDialog()">Compris</button>
+            </footer>
+          </section>
+        }
+      </dialog>
     </section>
   }
 
   <!-- ============================================================ Exceptions -->
   @if (activeTab() === 'exceptions') {
     <section class="stack">
+      <article class="oop-walkthrough" aria-labelledby="exception-walkthrough-title">
+        <div class="oop-walkthrough__header">
+          <div>
+            <p class="oop-kicker"><span class="oop-kicker__dot"></span> Étude de cas · Rapport d’une unité vide</p>
+            <h2 id="exception-walkthrough-title">De l’exception à la réponse HTTP</h2>
+            <p>Suivez un échec métier, de la règle qui le détecte jusqu’au JSON renvoyé au client.</p>
+          </div>
+          <span class="oop-case-badge">RAPPORT <strong>422</strong><span>·</span> MÉTIER</span>
+        </div>
+
+        <nav class="oop-steps" aria-label="Étapes du parcours Exceptions">
+          @for (step of exceptionSteps; track step.label; let index = $index) {
+            <button type="button" class="oop-step"
+                    [class.oop-step--active]="activeExceptionStep() === index"
+                    [attr.aria-current]="activeExceptionStep() === index ? 'step' : null"
+                    (click)="selectExceptionStep(index)">
+              <span class="oop-step__number">0{{ index + 1 }}</span>
+              <span>{{ step.label }}</span>
+            </button>
+          }
+        </nav>
+
+        <div class="oop-workbench">
+          <div class="oop-workbench__visual">
+            <div class="oop-scene-heading">
+              <span class="oop-scene-heading__label">HIÉRARCHIE &amp; TRAITEMENT</span>
+              <span class="oop-scene-heading__status">
+                <span></span>{{ activeExceptionStep() === 3 ? 'RÉPONSE NORMALISÉE' : 'FLUX D’ERREUR' }}
+              </span>
+            </div>
+
+            <div class="oop-flow" aria-label="Service, exceptions vérifiée et non vérifiée, handler et réponse">
+              <div class="oop-node oop-node--mission"
+                   [class.oop-node--active]="activeExceptionStep() === 0 || activeExceptionStep() === 3">
+                <span class="oop-node__type">APPELANT</span>
+                <strong>Service</strong>
+                <code>generateUnitReport()</code>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__core">
+                <div class="oop-node oop-node--base"
+                     [class.oop-node--active]="activeExceptionStep() <= 1 || activeExceptionStep() === 3">
+                  <span class="oop-node__type">NON VÉRIFIÉE</span>
+                  <strong>RuntimeException</strong>
+                  <code>404 · 409</code>
+                </div>
+                <span class="oop-flow__connector oop-flow__connector--implements" aria-hidden="true">extends</span>
+                <div class="oop-node oop-node--contract"
+                     [class.oop-node--active]="activeExceptionStep() === 0 || activeExceptionStep() === 2 || activeExceptionStep() === 3">
+                  <span class="oop-node__type">VÉRIFIÉE</span>
+                  <strong>Exception</strong>
+                  <code>422</code>
+                </div>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__roles">
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeExceptionStep() === 3">
+                  <span class="oop-node__type">HANDLER</span>
+                  <strong>GlobalExceptionHandler</strong>
+                  <code>&#64;RestControllerAdvice</code>
+                </div>
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeExceptionStep() === 3">
+                  <span class="oop-node__type">RÉPONSE</span>
+                  <strong>ApiError</strong>
+                  <code>statut + message</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="oop-dispatch-note" [class.oop-dispatch-note--active]="activeExceptionStep() === 3">
+              <span class="oop-dispatch-note__icon" aria-hidden="true">↳</span>
+              <span>Le handler choisit le statut : <code>404</code>, <code>409</code>, <code>422</code> ou <code>500</code>.</span>
+              <span class="oop-dispatch-note__live">HTTP</span>
+            </div>
+          </div>
+
+          @for (step of [selectedExceptionStep()]; track activeExceptionStep()) {
+            <div class="oop-workbench__lesson" aria-live="polite">
+              <div class="oop-lesson-heading">
+                <span class="oop-lesson-heading__step">ÉTAPE 0{{ activeExceptionStep() + 1 }}</span>
+                <span class="oop-lesson-heading__language">JAVA 17</span>
+              </div>
+              <h3>{{ step.title }}</h3>
+              <p class="oop-lesson-copy">{{ step.explanation }}</p>
+              <pre class="oop-code"><code>{{ step.code }}</code></pre>
+              <div class="oop-takeaway">
+                <span class="oop-takeaway__check" aria-hidden="true">✓</span>
+                <p>{{ step.result }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="oop-walkthrough__footer">
+          <p><strong>À retenir :</strong> checked = échec attendu déclaré ; unchecked = erreur d’usage interceptée par le handler.</p>
+          <div class="oop-controls">
+            <button type="button" class="oop-control oop-control--quiet" (click)="moveExceptionStep(-1)">
+              <span aria-hidden="true">←</span> Précédent
+            </button>
+            <span class="oop-controls__count">0{{ activeExceptionStep() + 1 }} <span>/</span> 0{{ exceptionSteps.length }}</span>
+            <button type="button" class="oop-control oop-control--next" (click)="moveExceptionStep(1)">
+              Suivant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
       <article class="card card--accent">
         <h2 class="section-title">Checked vs unchecked : la vraie différence</h2>
         <p class="section-intro">
@@ -451,52 +683,78 @@ private long version;</pre>
       </article>
 
       <div class="concept-list">
-        <article class="card concept-card">
-          <h3>Unchecked — erreur d’usage</h3>
-          <p>
-            <span class="mono">ResourceNotFoundException</span>, <span class="mono">DuplicateMatriculeException</span>
-            et <span class="mono">BusinessRuleException</span> étendent <span class="mono">RuntimeException</span>.
-            On ne pollue pas les signatures : le handler les traduit en 404, 409 ou 400.
-          </p>
-          <pre class="code-block">public class ResourceNotFoundException extends RuntimeException &#123;
-    public ResourceNotFoundException(String resource, Object id) &#123; ... &#125;
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Checked — échec attendu</h3>
-          <p>
-            <span class="mono">ReportGenerationException</span> étend <span class="mono">Exception</span>.
-            Générer un rapport peut échouer pour une raison prévue (unité vide) : l’appelant doit en tenir compte.
-          </p>
-          <pre class="code-block">public interface ReportService &#123;
-    String generateUnitReport(Long unitId) throws ReportGenerationException;
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Handler global</h3>
-          <p>
-            <span class="mono">&#64;RestControllerAdvice</span> centralise la traduction exception → HTTP.
-            Le front reçoit toujours le même JSON <span class="mono">ApiError</span>, avec les erreurs
-            de validation champ par champ.
-          </p>
-          <pre class="code-block">&#64;ExceptionHandler(ResourceNotFoundException.class)
-ResponseEntity&lt;ApiError&gt; handleNotFound(...) &#123;
-    return build(HttpStatus.NOT_FOUND, ex.getMessage(), request, Map.of());
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Bonnes pratiques</h3>
-          <p>
-            Ne jamais exposer une stack trace au client. Logguer côté serveur, renvoyer un message
-            compréhensible côté client, et garder un handler « filet de sécurité » pour les erreurs
-            imprévues (HTTP 500).
-          </p>
-          <p class="where">Où ? <span class="mono">web/GlobalExceptionHandler.java</span></p>
-        </article>
+        @for (detail of exceptionDetails; track detail.name; let index = $index) {
+          <article class="card pillar-card" role="button" tabindex="0"
+                   aria-haspopup="dialog"
+                   [attr.aria-label]="detail.name + '. Ouvrir l’explication détaillée'"
+                   (click)="openException(index)"
+                   (keydown.enter)="openException(index)"
+                   (keydown.space)="$event.preventDefault(); openException(index)">
+            <h3>{{ detail.name }}</h3>
+            <p>{{ detail.summary }}</p>
+            <pre class="code-block">{{ detail.code }}</pre>
+            <div class="live-example"><strong>Dans ce projet :</strong> {{ detail.liveExample }}</div>
+            <span class="pillar-card__hint">Ouvrir l’explication <span aria-hidden="true">↗</span></span>
+          </article>
+        }
       </div>
+
+      <dialog #exceptionDialog class="oop-dialog" aria-modal="true"
+              aria-labelledby="exception-dialog-title"
+              (click)="onExceptionDialogClick($event)"
+              (cancel)="selectedExceptionIndex.set(null)">
+        @if (selectedException(); as detail) {
+          <section class="modal oop-pillar-modal">
+            <header class="modal__head">
+              <div>
+                <span class="oop-pillar-modal__eyebrow">CONCEPT EXCEPTIONS · 0{{ selectedExceptionIndex()! + 1 }}</span>
+                <h2 id="exception-dialog-title">{{ detail.name }}</h2>
+                <p>{{ detail.title }}</p>
+              </div>
+              <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                      (click)="closeExceptionDialog()">×</button>
+            </header>
+
+            <div class="modal__body oop-pillar-modal__body">
+              <div class="oop-pillar-scene">
+                <figure class="oop-pillar-visual">
+                  <button type="button" class="oop-pillar-visual__zoom"
+                          [attr.aria-label]="'Agrandir l’image : ' + detail.imageAlt"
+                          (click)="openImageZoom(detail.image, detail.imageAlt)">
+                    <img [src]="detail.image" [alt]="detail.imageAlt"
+                         width="720" height="360" decoding="async">
+                    <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                  </button>
+                  <figcaption>{{ detail.imageCaption }}</figcaption>
+                </figure>
+
+                <div class="oop-pillar-explanation">
+                  <span class="oop-pillar-explanation__label">LE PRINCIPE</span>
+                  <p>{{ detail.explanation }}</p>
+                </div>
+              </div>
+
+              <div class="oop-pillar-code">
+                <div class="oop-pillar-code__header">
+                  <span>EXEMPLE JAVA</span>
+                  <span>JAVA 17</span>
+                </div>
+                <pre class="code-block"><code>{{ detail.code }}</code></pre>
+              </div>
+
+              <div class="oop-pillar-live">
+                <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+                <p><strong>Dans ce projet</strong>{{ detail.liveExample }}</p>
+              </div>
+            </div>
+
+            <footer class="modal__foot oop-pillar-modal__foot">
+              <span class="oop-pillar-source"><span>CODE SOURCE</span>{{ detail.source }}</span>
+              <button type="button" class="btn btn--primary" (click)="closeExceptionDialog()">Compris</button>
+            </footer>
+          </section>
+        }
+      </dialog>
 
       <article class="card">
         <div class="card__head">
@@ -528,6 +786,115 @@ ResponseEntity&lt;ApiError&gt; handleNotFound(...) &#123;
   <!-- ============================================================ Sécurité -->
   @if (activeTab() === 'securite') {
     <section class="stack">
+      <article class="oop-walkthrough" aria-labelledby="security-walkthrough-title">
+        <div class="oop-walkthrough__header">
+          <div>
+            <p class="oop-kicker"><span class="oop-kicker__dot"></span> Étude de cas · Se connecter puis appeler l’API</p>
+            <h2 id="security-walkthrough-title">De l’identifiant à la requête signée</h2>
+            <p>Suivez un login, du mot de passe vérifié jusqu’au jeton accepté par le filtre.</p>
+          </div>
+          <span class="oop-case-badge">LOGIN <strong>JWT</strong><span>·</span> HS256</span>
+        </div>
+
+        <nav class="oop-steps" aria-label="Étapes du parcours Sécurité">
+          @for (step of securitySteps; track step.label; let index = $index) {
+            <button type="button" class="oop-step"
+                    [class.oop-step--active]="activeSecurityStep() === index"
+                    [attr.aria-current]="activeSecurityStep() === index ? 'step' : null"
+                    (click)="selectSecurityStep(index)">
+              <span class="oop-step__number">0{{ index + 1 }}</span>
+              <span>{{ step.label }}</span>
+            </button>
+          }
+        </nav>
+
+        <div class="oop-workbench">
+          <div class="oop-workbench__visual">
+            <div class="oop-scene-heading">
+              <span class="oop-scene-heading__label">JWT &amp; FILTRE</span>
+              <span class="oop-scene-heading__status">
+                <span></span>{{ activeSecurityStep() === 3 ? 'JETON RÉVOQUÉ' : 'FLUX AUTHENTIFIÉ' }}
+              </span>
+            </div>
+
+            <div class="oop-flow" aria-label="Angular, jeton JWT, filtre, API protégée et réponse">
+              <div class="oop-node oop-node--mission"
+                   [class.oop-node--active]="activeSecurityStep() === 0 || activeSecurityStep() === 2">
+                <span class="oop-node__type">CLIENT</span>
+                <strong>Angular</strong>
+                <code>Bearer · cc.session</code>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__core">
+                <div class="oop-node oop-node--base"
+                     [class.oop-node--active]="activeSecurityStep() <= 1 || activeSecurityStep() === 3">
+                  <span class="oop-node__type">JETON</span>
+                  <strong>JWT HS256</strong>
+                  <code>jti · exp 8 h</code>
+                </div>
+                <span class="oop-flow__connector oop-flow__connector--implements" aria-hidden="true">signé</span>
+                <div class="oop-node oop-node--contract"
+                     [class.oop-node--active]="activeSecurityStep() === 1 || activeSecurityStep() === 2">
+                  <span class="oop-node__type">FILTRE</span>
+                  <strong>JwtDecoder</strong>
+                  <code>signature · exp · jti</code>
+                </div>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__roles">
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeSecurityStep() === 2">
+                  <span class="oop-node__type">CONTRÔLEUR</span>
+                  <strong>API protégée</strong>
+                  <code>&#64;PreAuthorize</code>
+                </div>
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeSecurityStep() === 2 || activeSecurityStep() === 3">
+                  <span class="oop-node__type">RÉPONSE</span>
+                  <strong>200 / 401 / 403</strong>
+                  <code>ApiError</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="oop-dispatch-note" [class.oop-dispatch-note--active]="activeSecurityStep() === 3">
+              <span class="oop-dispatch-note__icon" aria-hidden="true">↳</span>
+              <span>Le logout révoque le <code>jti</code> : le même jeton devient invalide.</span>
+              <span class="oop-dispatch-note__live">401</span>
+            </div>
+          </div>
+
+          @for (step of [selectedSecurityStep()]; track activeSecurityStep()) {
+            <div class="oop-workbench__lesson" aria-live="polite">
+              <div class="oop-lesson-heading">
+                <span class="oop-lesson-heading__step">ÉTAPE 0{{ activeSecurityStep() + 1 }}</span>
+                <span class="oop-lesson-heading__language">JAVA 17</span>
+              </div>
+              <h3>{{ step.title }}</h3>
+              <p class="oop-lesson-copy">{{ step.explanation }}</p>
+              <pre class="oop-code"><code>{{ step.code }}</code></pre>
+              <div class="oop-takeaway">
+                <span class="oop-takeaway__check" aria-hidden="true">✓</span>
+                <p>{{ step.result }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="oop-walkthrough__footer">
+          <p><strong>À retenir :</strong> le mot de passe est vérifié une fois ; ensuite, chaque requête prouve son identité avec un jeton signé.</p>
+          <div class="oop-controls">
+            <button type="button" class="oop-control oop-control--quiet" (click)="moveSecurityStep(-1)">
+              <span aria-hidden="true">←</span> Précédent
+            </button>
+            <span class="oop-controls__count">0{{ activeSecurityStep() + 1 }} <span>/</span> 0{{ securitySteps.length }}</span>
+            <button type="button" class="oop-control oop-control--next" (click)="moveSecurityStep(1)">
+              Suivant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
       <article class="card card--accent">
         <h2 class="section-title">JWT : authentifier sans session serveur</h2>
         <p class="section-intro">
@@ -540,91 +907,78 @@ ResponseEntity&lt;ApiError&gt; handleNotFound(...) &#123;
       </article>
 
       <div class="concept-list">
-        <article class="card concept-card">
-          <h3>1. Login : vérifier le mot de passe</h3>
-          <p>
-            <span class="mono">POST /api/auth/login</span> reçoit un identifiant et un mot de passe.
-            Spring Security charge l’utilisateur, compare le mot de passe au hash BCrypt, puis le
-            service signe un JWT. En cas d’échec : HTTP 401, jamais de détail sur la cause exacte.
-          </p>
-          <pre class="code-block">&#64;PostMapping("/login")
-public AuthResponse login(&#64;Valid &#64;RequestBody LoginRequest request) &#123;
-    return service.login(request);
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>2. Anatomie d’un JWT</h3>
-          <p>
-            Trois parties séparées par des points : <span class="mono">header.payload.signature</span>.
-            Le payload est simplement encodé en Base64URL, donc <strong>lisible par tous</strong>.
-            La signature HMAC garantit qu’il n’a pas été modifié. On n’y met jamais de secret.
-          </p>
-          <pre class="code-block">&#123;
-  "sub": "admin",
-  "iss": "military-management",
-  "exp": 1765564800,
-  "jti": "6f1c…",
-  "roles": ["ROLE_ADMIN"]
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>3. La chaîne de filtres</h3>
-          <p>
-            Chaque requête passe par le filtre <span class="mono">BearerTokenAuthenticationFilter</span> :
-            il lit l’en-tête, vérifie la signature et l’expiration, puis place l’utilisateur dans le
-            contexte de sécurité. Seul <span class="mono">/api/auth/login</span> est public.
-          </p>
-          <pre class="code-block">http
-  .csrf(AbstractHttpConfigurer::disable)
-  .sessionManagement(s -&gt;
-      s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-  .authorizeHttpRequests(auth -&gt; auth
-      .requestMatchers("/api/auth/login").permitAll()
-      .requestMatchers("/api/**").authenticated());</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>4. Logout : révoquer le jeton</h3>
-          <p>
-            Un JWT signé reste valide jusqu’à son expiration, même si l’utilisateur clique sur
-            « Déconnexion ». Pour un logout immédiat, on mémorise son identifiant
-            <span class="mono">jti</span> dans une liste de révocation jusqu’à sa date d’expiration.
-            Le validateur refuse ensuite ce jeton.
-          </p>
-          <pre class="code-block">public void logout(String tokenId, Instant expiresAt) &#123;
-    blacklist.revoke(tokenId, expiresAt);
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>5. BCrypt, pas de mot de passe en clair</h3>
-          <p>
-            BCrypt est lent et salé : deux utilisateurs avec le même mot de passe n’ont pas le même
-            hash. La base ne contient que le hash. On ne peut donc pas « relire » un mot de passe,
-            seulement vérifier une saisie.
-          </p>
-          <pre class="code-block">&#64;Bean
-PasswordEncoder passwordEncoder() &#123;
-    return new BCryptPasswordEncoder();
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>6. Côté Angular : intercepteur + guards</h3>
-          <p>
-            L’intercepteur ajoute le jeton à chaque appel API. Sur un 401, il nettoie la session et
-            renvoie vers <span class="mono">/login</span>. Les guards empêchent l’accès aux écrans
-            sans session valide et mémorisent l’URL demandée.
-          </p>
-          <pre class="code-block">const authenticated = token
-  ? req.clone(&#123; setHeaders: &#123;
-      Authorization: `Bearer $&#123;token&#125;`
-    &#125;&#125;)
-  : req;</pre>
-        </article>
+        @for (detail of securityDetails; track detail.name; let index = $index) {
+          <article class="card pillar-card" role="button" tabindex="0"
+                   aria-haspopup="dialog"
+                   [attr.aria-label]="detail.name + '. Ouvrir l’explication détaillée'"
+                   (click)="openSecurity(index)"
+                   (keydown.enter)="openSecurity(index)"
+                   (keydown.space)="$event.preventDefault(); openSecurity(index)">
+            <h3>{{ detail.name }}</h3>
+            <p>{{ detail.summary }}</p>
+            <pre class="code-block">{{ detail.code }}</pre>
+            <div class="live-example"><strong>Dans ce projet :</strong> {{ detail.liveExample }}</div>
+            <span class="pillar-card__hint">Ouvrir l’explication <span aria-hidden="true">↗</span></span>
+          </article>
+        }
       </div>
+
+      <dialog #securityDialog class="oop-dialog" aria-modal="true"
+              aria-labelledby="security-dialog-title"
+              (click)="onSecurityDialogClick($event)"
+              (cancel)="selectedSecurityIndex.set(null)">
+        @if (selectedSecurity(); as detail) {
+          <section class="modal oop-pillar-modal">
+            <header class="modal__head">
+              <div>
+                <span class="oop-pillar-modal__eyebrow">CONCEPT SÉCURITÉ · 0{{ selectedSecurityIndex()! + 1 }}</span>
+                <h2 id="security-dialog-title">{{ detail.name }}</h2>
+                <p>{{ detail.title }}</p>
+              </div>
+              <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                      (click)="closeSecurityDialog()">×</button>
+            </header>
+
+            <div class="modal__body oop-pillar-modal__body">
+              <div class="oop-pillar-scene">
+                <figure class="oop-pillar-visual">
+                  <button type="button" class="oop-pillar-visual__zoom"
+                          [attr.aria-label]="'Agrandir l’image : ' + detail.imageAlt"
+                          (click)="openImageZoom(detail.image, detail.imageAlt)">
+                    <img [src]="detail.image" [alt]="detail.imageAlt"
+                         width="720" height="360" decoding="async">
+                    <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                  </button>
+                  <figcaption>{{ detail.imageCaption }}</figcaption>
+                </figure>
+
+                <div class="oop-pillar-explanation">
+                  <span class="oop-pillar-explanation__label">LE PRINCIPE</span>
+                  <p>{{ detail.explanation }}</p>
+                </div>
+              </div>
+
+              <div class="oop-pillar-code">
+                <div class="oop-pillar-code__header">
+                  <span>EXEMPLE JAVA</span>
+                  <span>JAVA 17</span>
+                </div>
+                <pre class="code-block"><code>{{ detail.code }}</code></pre>
+              </div>
+
+              <div class="oop-pillar-live">
+                <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+                <p><strong>Dans ce projet</strong>{{ detail.liveExample }}</p>
+              </div>
+            </div>
+
+            <footer class="modal__foot oop-pillar-modal__foot">
+              <span class="oop-pillar-source"><span>CODE SOURCE</span>{{ detail.source }}</span>
+              <button type="button" class="btn btn--primary" (click)="closeSecurityDialog()">Compris</button>
+            </footer>
+          </section>
+        }
+      </dialog>
 
       <article class="card">
         <div class="card__head">
@@ -663,6 +1017,115 @@ PasswordEncoder passwordEncoder() &#123;
   <!-- ============================================================ Structures -->
   @if (activeTab() === 'structures') {
     <section class="stack">
+      <article class="oop-walkthrough" aria-labelledby="structure-walkthrough-title">
+        <div class="oop-walkthrough__header">
+          <div>
+            <p class="oop-kicker"><span class="oop-kicker__dot"></span> Étude de cas · Choisir sa collection</p>
+            <h2 id="structure-walkthrough-title">Lire, chercher, trier ou prioriser</h2>
+            <p>Quatre questions suffisent pour choisir la structure adaptée à l’opération dominante.</p>
+          </div>
+          <span class="oop-case-badge">LIST <strong>SET</strong><span>·</span> MAP · QUEUE</span>
+        </div>
+
+        <nav class="oop-steps" aria-label="Étapes du parcours Structures">
+          @for (step of structureSteps; track step.label; let index = $index) {
+            <button type="button" class="oop-step"
+                    [class.oop-step--active]="activeStructureStep() === index"
+                    [attr.aria-current]="activeStructureStep() === index ? 'step' : null"
+                    (click)="selectStructureStep(index)">
+              <span class="oop-step__number">0{{ index + 1 }}</span>
+              <span>{{ step.label }}</span>
+            </button>
+          }
+        </nav>
+
+        <div class="oop-workbench">
+          <div class="oop-workbench__visual">
+            <div class="oop-scene-heading">
+              <span class="oop-scene-heading__label">COLLECTIONS JAVA</span>
+              <span class="oop-scene-heading__status">
+                <span></span>8 STRUCTURES · DÉMO API
+              </span>
+            </div>
+
+            <div class="oop-flow" aria-label="Besoins, listes, ensembles, tables et files">
+              <div class="oop-node oop-node--mission"
+                   [class.oop-node--active]="activeStructureStep() === 0">
+                <span class="oop-node__type">BESOIN</span>
+                <strong>Opération dominante</strong>
+                <code>lire · chercher · trier</code>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__core">
+                <div class="oop-node oop-node--base"
+                     [class.oop-node--active]="activeStructureStep() === 1">
+                  <span class="oop-node__type">LIST · SET</span>
+                  <strong>Index / unicité</strong>
+                  <code>ArrayList · HashSet</code>
+                </div>
+                <span class="oop-flow__connector oop-flow__connector--implements" aria-hidden="true">et</span>
+                <div class="oop-node oop-node--contract"
+                     [class.oop-node--active]="activeStructureStep() === 2">
+                  <span class="oop-node__type">MAP</span>
+                  <strong>Clé → valeur</strong>
+                  <code>HashMap · TreeMap</code>
+                </div>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__roles">
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeStructureStep() === 3">
+                  <span class="oop-node__type">QUEUE</span>
+                  <strong>File &amp; priorité</strong>
+                  <code>ArrayDeque · PriorityQueue</code>
+                </div>
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeStructureStep() === 2 || activeStructureStep() === 3">
+                  <span class="oop-node__type">COÛT</span>
+                  <strong>O(1) → O(log n)</strong>
+                  <code>jamais de tri complet</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="oop-dispatch-note" [class.oop-dispatch-note--active]="activeStructureStep() === 2">
+              <span class="oop-dispatch-note__icon" aria-hidden="true">↳</span>
+              <span>Le choix se mesure en complexité : <code>get</code>, <code>contains</code>, <code>poll</code>.</span>
+              <span class="oop-dispatch-note__live">Big-O</span>
+            </div>
+          </div>
+
+          @for (step of [selectedStructureStep()]; track activeStructureStep()) {
+            <div class="oop-workbench__lesson" aria-live="polite">
+              <div class="oop-lesson-heading">
+                <span class="oop-lesson-heading__step">ÉTAPE 0{{ activeStructureStep() + 1 }}</span>
+                <span class="oop-lesson-heading__language">JAVA 17</span>
+              </div>
+              <h3>{{ step.title }}</h3>
+              <p class="oop-lesson-copy">{{ step.explanation }}</p>
+              <pre class="oop-code"><code>{{ step.code }}</code></pre>
+              <div class="oop-takeaway">
+                <span class="oop-takeaway__check" aria-hidden="true">✓</span>
+                <p>{{ step.result }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="oop-walkthrough__footer">
+          <p><strong>À retenir :</strong> ArrayList par défaut, HashSet pour l’unicité, HashMap pour la clé, TreeMap pour le tri, ArrayDeque pour la file, PriorityQueue pour la priorité.</p>
+          <div class="oop-controls">
+            <button type="button" class="oop-control oop-control--quiet" (click)="moveStructureStep(-1)">
+              <span aria-hidden="true">←</span> Précédent
+            </button>
+            <span class="oop-controls__count">0{{ activeStructureStep() + 1 }} <span>/</span> 0{{ structureSteps.length }}</span>
+            <button type="button" class="oop-control oop-control--next" (click)="moveStructureStep(1)">
+              Suivant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
       @if (structures(); as demo) {
         <article class="card card--accent">
           <h2 class="section-title">{{ demo.title }}</h2>
@@ -673,21 +1136,181 @@ PasswordEncoder passwordEncoder() &#123;
             <span class="badge badge--neutral">{{ demo.priorityOrder.length }} missions priorisées</span>
           </div>
         </article>
+      }
 
-        <div class="concept-list">
-          @for (card of demo.structures; track card.name) {
-            <article class="card concept-card">
-              <div class="row">
-                <h3>{{ card.name }}</h3>
-                <span class="badge badge--neutral">{{ card.family }}</span>
-              </div>
-              <p><strong>Usage :</strong> {{ card.usage }}</p>
-              <p>{{ card.explanation }}</p>
-              <p class="where">Complexité : {{ card.complexity }} · démo : {{ card.demoSize }} élément(s)</p>
-            </article>
-          }
+      <article class="card hierarchy-card" aria-labelledby="hierarchy-card-title">
+        <figure class="hierarchy-card__visual">
+          <button type="button" class="oop-pillar-visual__zoom"
+                  [attr.aria-label]="'Agrandir l’image : ' + hierarchy.imageAlt"
+                  (click)="openImageZoom(hierarchy.image, hierarchy.imageAlt)">
+            <img [src]="hierarchy.image" [alt]="hierarchy.imageAlt"
+                 width="1600" height="900" decoding="async">
+            <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+          </button>
+        </figure>
+
+        <div class="hierarchy-card__body">
+          <span class="oop-pillar-modal__eyebrow">VUE D’ENSEMBLE</span>
+          <h3 id="hierarchy-card-title">{{ hierarchy.title }}</h3>
+          <p>{{ hierarchy.summary }}</p>
+          <div class="hierarchy-legend" aria-label="Légende du schéma">
+            <span><i class="hierarchy-legend__swatch hierarchy-legend__swatch--interface"></i>Interface</span>
+            <span><i class="hierarchy-legend__swatch hierarchy-legend__swatch--class"></i>Classe</span>
+            <span><i class="hierarchy-legend__line"></i>implements</span>
+            <span><i class="hierarchy-legend__line hierarchy-legend__line--dashed"></i>extends</span>
+          </div>
+          <button type="button" class="btn btn--primary btn--sm" (click)="openHierarchy()">
+            Comprendre la hiérarchie <span aria-hidden="true">↗</span>
+          </button>
         </div>
+      </article>
 
+      <dialog #hierarchyDialog class="oop-dialog" aria-modal="true"
+              aria-labelledby="hierarchy-dialog-title"
+              (click)="onHierarchyDialogClick($event)"
+              (cancel)="closeHierarchy()">
+        <section class="modal oop-pillar-modal">
+          <header class="modal__head">
+            <div>
+              <span class="oop-pillar-modal__eyebrow">STRUCTURES DE DONNÉES · VUE D’ENSEMBLE</span>
+              <h2 id="hierarchy-dialog-title">{{ hierarchy.title }}</h2>
+              <p>Deux arbres, un même framework : des éléments (<code>Collection</code>) et des associations clé → valeur (<code>Map</code>).</p>
+            </div>
+            <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                    (click)="closeHierarchy()">×</button>
+          </header>
+
+          <div class="modal__body oop-pillar-modal__body">
+            <div class="oop-pillar-scene">
+              <figure class="oop-pillar-visual hierarchy-visual">
+                <button type="button" class="oop-pillar-visual__zoom"
+                        [attr.aria-label]="'Agrandir l’image : ' + hierarchy.imageAlt"
+                        (click)="openImageZoom(hierarchy.image, hierarchy.imageAlt)">
+                  <img [src]="hierarchy.image" [alt]="hierarchy.imageAlt"
+                       width="1600" height="900" decoding="async">
+                  <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                </button>
+                <figcaption>{{ hierarchy.imageCaption }}</figcaption>
+              </figure>
+
+              <div class="oop-pillar-explanation">
+                <span class="oop-pillar-explanation__label">COMMENT LIRE LE SCHÉMA</span>
+                <p>{{ hierarchy.principle }}</p>
+                <ul class="hierarchy-points">
+                  @for (point of hierarchy.points; track point.label) {
+                    <li>
+                      <strong>{{ point.label }}</strong>
+                      <span>{{ point.text }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="oop-pillar-code">
+              <div class="oop-pillar-code__header">
+                <span>LES DEUX RACINES</span>
+                <span>JAVA 17</span>
+              </div>
+              <pre class="code-block"><code>{{ hierarchy.code }}</code></pre>
+            </div>
+
+            <div class="oop-pillar-live">
+              <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+              <p><strong>Dans ce projet</strong>{{ hierarchy.liveExample }}</p>
+            </div>
+          </div>
+
+          <footer class="modal__foot oop-pillar-modal__foot">
+            <span class="oop-pillar-source"><span>SCHÉMA</span>Java Collections Framework</span>
+            <button type="button" class="btn btn--primary" (click)="closeHierarchy()">Compris</button>
+          </footer>
+        </section>
+      </dialog>
+
+      <div class="concept-list">
+        @for (detail of structureDetails; track detail.name; let index = $index) {
+          <article class="card pillar-card" role="button" tabindex="0"
+                   aria-haspopup="dialog"
+                   [attr.aria-label]="detail.name + '. Ouvrir l’explication détaillée'"
+                   (click)="openStructure(index)"
+                   (keydown.enter)="openStructure(index)"
+                   (keydown.space)="$event.preventDefault(); openStructure(index)">
+            <div class="row">
+              <h3>{{ detail.name }}</h3>
+              <span class="badge badge--neutral">{{ detail.family }}</span>
+            </div>
+            <p>{{ detail.summary }}</p>
+            <p class="where">{{ detail.complexity }}</p>
+            <pre class="code-block">{{ detail.code }}</pre>
+            <div class="live-example"><strong>Dans ce projet :</strong> {{ detail.liveExample }}</div>
+            <span class="pillar-card__hint">Voir le schéma animé <span aria-hidden="true">↗</span></span>
+          </article>
+        }
+      </div>
+
+      <dialog #structureDialog class="oop-dialog" aria-modal="true"
+              aria-labelledby="structure-dialog-title"
+              (click)="onStructureDialogClick($event)"
+              (cancel)="selectedStructureIndex.set(null)">
+        @if (selectedStructure(); as detail) {
+          <section class="modal oop-pillar-modal">
+            <header class="modal__head">
+              <div>
+                <span class="oop-pillar-modal__eyebrow">STRUCTURE DE DONNÉES · 0{{ selectedStructureIndex()! + 1 }}</span>
+                <h2 id="structure-dialog-title">{{ detail.name }}</h2>
+                <p>{{ detail.title }}</p>
+                <div class="row mt-1">
+                  <span class="badge badge--neutral">{{ detail.family }}</span>
+                  <span class="badge badge--dark">{{ detail.complexity }}</span>
+                </div>
+              </div>
+              <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                      (click)="closeStructureDialog()">×</button>
+            </header>
+
+            <div class="modal__body oop-pillar-modal__body">
+              <div class="oop-pillar-scene">
+                <figure class="oop-pillar-visual">
+                  <button type="button" class="oop-pillar-visual__zoom"
+                          [attr.aria-label]="'Agrandir l’image : ' + detail.imageAlt"
+                          (click)="openImageZoom(detail.image, detail.imageAlt)">
+                    <img [src]="detail.image" [alt]="detail.imageAlt"
+                         width="720" height="360" decoding="async">
+                    <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                  </button>
+                  <figcaption>{{ detail.imageCaption }}</figcaption>
+                </figure>
+
+                <div class="oop-pillar-explanation">
+                  <span class="oop-pillar-explanation__label">LE PRINCIPE</span>
+                  <p>{{ detail.explanation }}</p>
+                </div>
+              </div>
+
+              <div class="oop-pillar-code">
+                <div class="oop-pillar-code__header">
+                  <span>EXEMPLE JAVA</span>
+                  <span>JAVA 17</span>
+                </div>
+                <pre class="code-block"><code>{{ detail.code }}</code></pre>
+              </div>
+
+              <div class="oop-pillar-live">
+                <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+                <p><strong>Dans ce projet</strong>{{ detail.liveExample }}</p>
+              </div>
+            </div>
+
+            <footer class="modal__foot oop-pillar-modal__foot">
+              <span class="oop-pillar-source"><span>CODE SOURCE</span>{{ detail.source }}</span>
+              <button type="button" class="btn btn--primary" (click)="closeStructureDialog()">Compris</button>
+            </footer>
+          </section>
+        }
+      </dialog>
+
+      @if (structures(); as demo) {
         <div class="grid grid--2">
           <article class="card">
             <h3 class="card__title">LinkedList — ordre de patrouille</h3>
@@ -754,6 +1377,115 @@ PasswordEncoder passwordEncoder() &#123;
   <!-- ============================================================ Angular -->
   @if (activeTab() === 'angular') {
     <section class="stack">
+      <article class="oop-walkthrough" aria-labelledby="angular-walkthrough-title">
+        <div class="oop-walkthrough__header">
+          <div>
+            <p class="oop-kicker"><span class="oop-kicker__dot"></span> Étude de cas · Ouvrir l’écran Personnel</p>
+            <h2 id="angular-walkthrough-title">De l’URL au tableau rendu</h2>
+            <p>Suivez une navigation, de la route lazy jusqu’à l’appel HTTP signé et à la vue mise à jour.</p>
+          </div>
+          <span class="oop-case-badge">ANGULAR <strong>19</strong><span>·</span> STANDALONE</span>
+        </div>
+
+        <nav class="oop-steps" aria-label="Étapes du parcours Angular">
+          @for (step of angularSteps; track step.label; let index = $index) {
+            <button type="button" class="oop-step"
+                    [class.oop-step--active]="activeAngularStep() === index"
+                    [attr.aria-current]="activeAngularStep() === index ? 'step' : null"
+                    (click)="selectAngularStep(index)">
+              <span class="oop-step__number">0{{ index + 1 }}</span>
+              <span>{{ step.label }}</span>
+            </button>
+          }
+        </nav>
+
+        <div class="oop-workbench">
+          <div class="oop-workbench__visual">
+            <div class="oop-scene-heading">
+              <span class="oop-scene-heading__label">ROUTE · COMPOSANT · ÉTAT · HTTP</span>
+              <span class="oop-scene-heading__status">
+                <span></span>{{ activeAngularStep() === 3 ? 'REQUÊTE SIGNÉE' : 'ÉTAT LOCAL' }}
+              </span>
+            </div>
+
+            <div class="oop-flow" aria-label="Route lazy, composant standalone, signals et intercepteurs HTTP">
+              <div class="oop-node oop-node--mission"
+                   [class.oop-node--active]="activeAngularStep() === 0">
+                <span class="oop-node__type">NAVIGATION</span>
+                <strong>Route</strong>
+                <code>loadComponent()</code>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__core">
+                <div class="oop-node oop-node--base"
+                     [class.oop-node--active]="activeAngularStep() === 1">
+                  <span class="oop-node__type">COMPOSANT</span>
+                  <strong>Standalone</strong>
+                  <code>imports: [KeyValuePipe]</code>
+                </div>
+                <span class="oop-flow__connector oop-flow__connector--implements" aria-hidden="true">lit</span>
+                <div class="oop-node oop-node--contract"
+                     [class.oop-node--active]="activeAngularStep() === 2">
+                  <span class="oop-node__type">ÉTAT</span>
+                  <strong>Signal · computed</strong>
+                  <code>OnPush</code>
+                </div>
+              </div>
+              <span class="oop-flow__connector" aria-hidden="true">→</span>
+              <div class="oop-flow__roles">
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeAngularStep() === 3">
+                  <span class="oop-node__type">HTTP</span>
+                  <strong>authInterceptor</strong>
+                  <code>Bearer &lt;jwt&gt;</code>
+                </div>
+                <div class="oop-node oop-node--role"
+                     [class.oop-node--active]="activeAngularStep() === 3">
+                  <span class="oop-node__type">ERREUR</span>
+                  <strong>errorInterceptor</strong>
+                  <code>ApiError → toast</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="oop-dispatch-note" [class.oop-dispatch-note--active]="activeAngularStep() === 3">
+              <span class="oop-dispatch-note__icon" aria-hidden="true">↳</span>
+              <span>Le jeton part dans l’en-tête ; un 401 nettoie la session et redirige.</span>
+              <span class="oop-dispatch-note__live">HTTP</span>
+            </div>
+          </div>
+
+          @for (step of [selectedAngularStep()]; track activeAngularStep()) {
+            <div class="oop-workbench__lesson" aria-live="polite">
+              <div class="oop-lesson-heading">
+                <span class="oop-lesson-heading__step">ÉTAPE 0{{ activeAngularStep() + 1 }}</span>
+                <span class="oop-lesson-heading__language">ANGULAR 19</span>
+              </div>
+              <h3>{{ step.title }}</h3>
+              <p class="oop-lesson-copy">{{ step.explanation }}</p>
+              <pre class="oop-code"><code>{{ step.code }}</code></pre>
+              <div class="oop-takeaway">
+                <span class="oop-takeaway__check" aria-hidden="true">✓</span>
+                <p>{{ step.result }}</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="oop-walkthrough__footer">
+          <p><strong>À retenir :</strong> standalone pour charger à la demande, signals pour l’état, intercepteurs fonctionnels pour le réseau.</p>
+          <div class="oop-controls">
+            <button type="button" class="oop-control oop-control--quiet" (click)="moveAngularStep(-1)">
+              <span aria-hidden="true">←</span> Précédent
+            </button>
+            <span class="oop-controls__count">0{{ activeAngularStep() + 1 }} <span>/</span> 0{{ angularSteps.length }}</span>
+            <button type="button" class="oop-control oop-control--next" (click)="moveAngularStep(1)">
+              Suivant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
       <article class="card card--accent">
         <h2 class="section-title">Angular 19 : les choix du projet</h2>
         <p class="section-intro">
@@ -764,78 +1496,88 @@ PasswordEncoder passwordEncoder() &#123;
       </article>
 
       <div class="concept-list">
-        <article class="card concept-card">
-          <h3>Standalone &amp; lazy loading</h3>
-          <p>
-            <span class="mono">loadComponent</span> télécharge le code d’un écran seulement quand on
-            navigue vers lui. Le bundle initial reste petit.
-          </p>
-          <pre class="code-block">&#123;
-  path: 'personnel',
-  loadComponent: () =&gt;
-    import('./features/personnel/personnel.component')
-      .then(m =&gt; m.PersonnelComponent)
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Signals</h3>
-          <p>
-            Un signal est une valeur réactive : quand il change, Angular sait exactement quelles vues
-            doivent être recalculées. Avec <span class="mono">OnPush</span>, on évite les vérifications
-            inutiles de tout l’arbre.
-          </p>
-          <pre class="code-block">readonly missions = signal&lt;MissionSummary[]&gt;([]);
-readonly totals = computed(() =&gt; (&#123; ... &#125;));</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Control flow intégré</h3>
-          <p>
-            Angular 19 fournit <span class="mono">&#64;if</span>, <span class="mono">&#64;for</span> et
-            <span class="mono">&#64;empty</span> directement dans le template. Plus besoin de
-            <span class="mono">*ngIf</span> / <span class="mono">*ngFor</span> ni d’importer
-            <span class="mono">CommonModule</span> pour ça.
-          </p>
-          <pre class="code-block">&#64;for (mission of missions(); track mission.id) &#123;
-  &lt;tr&gt;...&lt;/tr&gt;
-&#125; &#64;empty &#123;
-  &lt;p&gt;Aucune mission&lt;/p&gt;
-&#125;</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Formulaires réactifs</h3>
-          <p>
-            Les règles de saisie sont dans le TypeScript
-            (<span class="mono">Validators.required</span>, <span class="mono">pattern</span>), pas dans le HTML.
-            On peut tester le formulaire sans le DOM et afficher les erreurs de l’API champ par champ.
-          </p>
-          <pre class="code-block">this.fb.group(&#123;
-  matricule: ['', [Validators.required, Validators.pattern(/^MIL-\\d&#123;4&#125;$/)]],
-  unitId: this.fb.control&lt;number | null&gt;(null, Validators.required)
-&#125;);</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>Intercepteur fonctionnel</h3>
-          <p>
-            Toutes les erreurs HTTP passent par <span class="mono">errorInterceptor</span>, qui affiche
-            un toast lisible. Les composants ne répètent pas la même logique de gestion d’erreur.
-          </p>
-          <pre class="code-block">provideHttpClient(withInterceptors([errorInterceptor]))</pre>
-        </article>
-
-        <article class="card concept-card">
-          <h3>DTO côté front</h3>
-          <p>
-            Les interfaces TypeScript (<span class="mono">PersonnelSummary</span>,
-            <span class="mono">MissionDetail</span>) reproduisent les DTO du backend. Le front ne dépend
-            jamais de la forme des entités JPA.
-          </p>
-          <p class="where">Où ? <span class="mono">core/models/</span></p>
-        </article>
+        @for (detail of angularDetails; track detail.name; let index = $index) {
+          <article class="card pillar-card" role="button" tabindex="0"
+                   aria-haspopup="dialog"
+                   [attr.aria-label]="detail.name + '. Ouvrir l’explication détaillée'"
+                   (click)="openAngular(index)"
+                   (keydown.enter)="openAngular(index)"
+                   (keydown.space)="$event.preventDefault(); openAngular(index)">
+            <h3>{{ detail.name }}</h3>
+            <p>{{ detail.summary }}</p>
+            <pre class="code-block">{{ detail.code }}</pre>
+            <div class="live-example"><strong>Dans ce projet :</strong> {{ detail.liveExample }}</div>
+            <span class="pillar-card__hint">Voir le schéma animé <span aria-hidden="true">↗</span></span>
+          </article>
+        }
       </div>
+
+      <dialog #angularDialog class="oop-dialog" aria-modal="true"
+              aria-labelledby="angular-dialog-title"
+              (click)="onAngularDialogClick($event)"
+              (cancel)="selectedAngularIndex.set(null)">
+        @if (selectedAngular(); as detail) {
+          <section class="modal oop-pillar-modal">
+            <header class="modal__head">
+              <div>
+                <span class="oop-pillar-modal__eyebrow">CONCEPT ANGULAR · 0{{ selectedAngularIndex()! + 1 }}</span>
+                <h2 id="angular-dialog-title">{{ detail.name }}</h2>
+                <p>{{ detail.title }}</p>
+              </div>
+              <button type="button" class="modal__close" aria-label="Fermer l’explication"
+                      (click)="closeAngularDialog()">×</button>
+            </header>
+
+            <div class="modal__body oop-pillar-modal__body">
+              <div class="oop-pillar-scene">
+                <figure class="oop-pillar-visual">
+                  <button type="button" class="oop-pillar-visual__zoom"
+                          [attr.aria-label]="'Agrandir l’image : ' + detail.imageAlt"
+                          (click)="openImageZoom(detail.image, detail.imageAlt)">
+                    <img [src]="detail.image" [alt]="detail.imageAlt"
+                         width="720" height="360" decoding="async">
+                    <span class="oop-pillar-visual__zoom-hint" aria-hidden="true">Agrandir</span>
+                  </button>
+                  <figcaption>{{ detail.imageCaption }}</figcaption>
+                </figure>
+
+                <div class="oop-pillar-explanation">
+                  <span class="oop-pillar-explanation__label">LE PRINCIPE</span>
+                  <p>{{ detail.explanation }}</p>
+                </div>
+              </div>
+
+              <div class="oop-pillar-code">
+                <div class="oop-pillar-code__header">
+                  <span>EXEMPLE TYPESCRIPT</span>
+                  <span>ANGULAR 19</span>
+                </div>
+                <pre class="code-block"><code>{{ detail.code }}</code></pre>
+              </div>
+
+              <div class="oop-pillar-live">
+                <span class="oop-pillar-live__mark" aria-hidden="true">✓</span>
+                <p><strong>Dans ce projet</strong>{{ detail.liveExample }}</p>
+              </div>
+            </div>
+
+            <footer class="modal__foot oop-pillar-modal__foot">
+              <span class="oop-pillar-source"><span>CODE SOURCE</span>{{ detail.source }}</span>
+              <button type="button" class="btn btn--primary" (click)="closeAngularDialog()">Compris</button>
+            </footer>
+          </section>
+        }
+      </dialog>
     </section>
   }
 </div>
+
+<dialog #zoomDialog class="image-zoom-dialog" aria-modal="true" aria-label="Image agrandie"
+        (click)="onZoomDialogClick($event)"
+        (cancel)="closeImageZoom()">
+  @if (zoomedImage(); as zoom) {
+    <button type="button" class="image-zoom-dialog__close" aria-label="Fermer l’image agrandie"
+            (click)="closeImageZoom()">×</button>
+    <img [src]="zoom.src" [alt]="zoom.alt" (click)="closeImageZoom()">
+  }
+</dialog>

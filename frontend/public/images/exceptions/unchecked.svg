@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Un service lance une ResourceNotFoundException non vérifiée, traduite en 404 par le handler</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .flow { animation: flow 2.8s ease-in-out infinite; }
+      .flow2 { animation-delay: 1.4s; }
+      .pulse { animation: pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(22px); opacity: 0; }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .pulse { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <rect x="42" y="62" width="252" height="196" rx="14" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="60" y="86" fill="#8C9183" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.3">SERVICE</text>
+  <text x="60" y="109" fill="#252E20" font-family="monospace" font-size="13" font-weight="700">UnitServiceImpl</text>
+  <rect x="60" y="119" width="98" height="20" rx="10" fill="#F7E7E4"/>
+  <text x="109" y="133" text-anchor="middle" fill="#A63D32" font-family="monospace" font-size="7.5" font-weight="700">aucun throws</text>
+  <path d="M60 150h216" stroke="#E4DECF" stroke-width="2"/>
+  <text x="60" y="172" fill="#363B31" font-family="monospace" font-size="9">throw new</text>
+  <text x="60" y="190" fill="#A63D32" font-family="monospace" font-size="9" font-weight="700">ResourceNotFoundException(</text>
+  <text x="72" y="208" fill="#363B31" font-family="monospace" font-size="9">"Unité", unitId);</text>
+  <text x="60" y="237" fill="#8C9183" font-family="Arial,sans-serif" font-size="8">extends RuntimeException</text>
+
+  <path d="M294 160h26" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m313 154 8 6-8 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="298" cy="160" r="4.5" fill="#4F7A3F"/>
+
+  <rect x="326" y="108" width="84" height="104" rx="12" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="368" y="130" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing="1">HANDLER</text>
+  <rect x="352" y="140" width="32" height="32" rx="8" fill="#A8B97D" fill-opacity=".18" stroke="#A8B97D"/>
+  <path d="M362 150h12M362 156h12M362 162h8" stroke="#C9D6A4" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="368" y="188" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7.5" font-weight="700">&#64;Exception</text>
+  <text x="368" y="200" text-anchor="middle" fill="#fff" font-family="monospace" font-size="7.5" font-weight="700">Handler</text>
+
+  <path d="M410 160h26" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m429 154 8 6-8 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow flow2" cx="414" cy="160" r="4.5" fill="#4F7A3F"/>
+
+  <rect x="444" y="62" width="234" height="196" rx="14" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="462" y="86" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.3">RÉPONSE HTTP</text>
+  <g>
+    <circle class="pulse" cx="640" cy="100" r="21" fill="#A63D32" fill-opacity=".22"/>
+    <circle cx="640" cy="100" r="17" fill="#A63D32"/>
+    <text x="640" y="105" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="800">404</text>
+  </g>
+  <g font-family="monospace" font-size="8.5" fill="#E7E0CF">
+    <text x="462" y="120">{</text>
+    <text x="474" y="136" fill="#C9D6A4">"status"</text>
+    <text x="536" y="136">: 404,</text>
+    <text x="474" y="153" fill="#C9D6A4">"error"</text>
+    <text x="536" y="153">: "Not Found",</text>
+    <text x="474" y="170" fill="#C9D6A4">"message"</text>
+    <text x="536" y="170">: "Unité…",</text>
+    <text x="474" y="187" fill="#C9D6A4">"path"</text>
+    <text x="536" y="187">: "/api/units/12"</text>
+    <text x="462" y="204">}</text>
+  </g>
+  <rect x="462" y="220" width="120" height="22" rx="11" fill="#A8B97D"/>
+  <text x="522" y="235" text-anchor="middle" fill="#252E20" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">APIERROR STABLE</text>
+
+  <rect x="42" y="276" width="636" height="36" rx="10" fill="#EEF2E7" stroke="#A8B97D"/>
+  <text x="60" y="299" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700">RuntimeException reste hors de la signature : le handler choisit le statut HTTP.</text>
+  <text x="658" y="299" text-anchor="end" fill="#72865A" font-family="monospace" font-size="8.5">404</text>
+
+  <text x="360" y="340" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ERREUR D’USAGE → RÉPONSE NORMALISÉE</text>
+</svg>

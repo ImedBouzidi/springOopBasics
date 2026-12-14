@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Chaîne d'intercepteurs fonctionnels : authInterceptor ajoute le Bearer, errorInterceptor centralise les toasts</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .packet { animation: packet 3.4s ease-in-out infinite; }
+      .p2 { animation-delay: .5s; }
+      .p3 { animation-delay: 1s; }
+      .err { animation: err 3.4s ease-in-out infinite; animation-delay: 1.7s; }
+      @keyframes packet {
+        0% { transform: translateX(0); opacity: 0; }
+        14% { opacity: 1; }
+        72% { opacity: 1; }
+        100% { transform: translateX(46px); opacity: 0; }
+      }
+      @keyframes err {
+        0% { transform: translateY(0); opacity: 0; }
+        20% { opacity: 1; }
+        75% { opacity: 1; }
+        100% { transform: translateY(34px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .packet, .err { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">APP.CONFIG.TS</text>
+  <rect x="42" y="72" width="278" height="52" rx="10" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="58" y="92" fill="#C9D6A4" font-family="monospace" font-size="7.6">provideHttpClient(</text>
+  <text x="74" y="108" fill="#fff" font-family="monospace" font-size="7.6">withInterceptors([authInterceptor, errorInterceptor]))</text>
+
+  <rect x="42" y="150" width="132" height="86" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="56" y="170" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">APPELANT</text>
+  <text x="56" y="190" fill="#252E20" font-family="monospace" font-size="7.6">service.personnel()</text>
+  <text x="56" y="206" fill="#363B31" font-family="Arial,sans-serif" font-size="6.8">HttpClient.get()</text>
+  <text x="56" y="220" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8">aucun en-tête manuel</text>
+
+  <path d="M178 193h34" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m205 186 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="186" cy="193" r="4" fill="#4F7A3F"/>
+
+  <rect x="216" y="150" width="146" height="86" rx="11" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="230" y="170" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">AUTH INTERCEPTOR</text>
+  <text x="230" y="190" fill="#252E20" font-family="monospace" font-size="7.2">token = auth.token()</text>
+  <text x="230" y="206" fill="#252E20" font-family="monospace" font-size="7.2">req.clone(&#123; setHeaders</text>
+  <text x="230" y="220" fill="#252E20" font-family="monospace" font-size="7.2">  : &#123; Authorization: Bearer &#125; &#125;)</text>
+
+  <path d="M366 193h34" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m393 186 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet p2" cx="374" cy="193" r="4" fill="#4F7A3F"/>
+
+  <rect x="404" y="150" width="140" height="86" rx="11" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="418" y="170" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">ERROR INTERCEPTOR</text>
+  <text x="418" y="190" fill="#252E20" font-family="monospace" font-size="7.2">catchError(error =&gt;</text>
+  <text x="418" y="206" fill="#252E20" font-family="monospace" font-size="7.2">  notifications.error(...)</text>
+  <text x="418" y="220" fill="#252E20" font-family="monospace" font-size="7.2">  throwError(() =&gt; error))</text>
+
+  <path d="M548 193h30" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m571 186 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet p3" cx="556" cy="193" r="4" fill="#4F7A3F"/>
+
+  <rect x="582" y="150" width="96" height="86" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="596" y="170" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">API</text>
+  <text x="630" y="196" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9" font-weight="700">200</text>
+  <text x="630" y="216" text-anchor="middle" fill="#E7E0CF" font-family="Arial,sans-serif" font-size="6.6">JSON</text>
+
+  <rect x="42" y="262" width="636" height="66" rx="11" fill="#F7E7E4" stroke="#D68F85" stroke-width="2"/>
+  <circle class="err" cx="66" cy="287" r="5" fill="#A63D32"/>
+  <text x="82" y="284" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7.6" font-weight="700">Réponse d’erreur : ApiError &#123; message, status, fieldErrors &#125;</text>
+  <text x="82" y="302" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7">Un seul toast lisible : « Validation échouée — corrigez les champs indiqués. »</text>
+  <text x="82" y="318" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7">Le login est silencieux : il affiche son erreur en ligne, pas en toast redondant.</text>
+  <text x="664" y="284" text-anchor="end" fill="#A63D32" font-family="monospace" font-size="7">error.interceptor.ts</text>
+
+  <text x="360" y="348" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">DEUX FONCTIONS, UNE SEULE CHAÎNE HTTP</text>
+</svg>

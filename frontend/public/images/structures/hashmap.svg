@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>HashMap : la clé passe par hashCode, puis equals, pour retrouver la valeur en O(1) moyen</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .packet { animation: packet 3.8s ease-in-out infinite; }
+      .ok1 { animation: ok1 3.8s ease-in-out infinite; }
+      .ok2 { animation: ok2 3.8s ease-in-out infinite; }
+      .hit { animation: hit 3.8s ease-in-out infinite; }
+      @keyframes packet {
+        0% { transform: translateX(0); opacity: 0; }
+        10% { opacity: 1; }
+        45% { transform: translateX(84px); opacity: 1; }
+        60% { transform: translateX(84px); opacity: 1; }
+        100% { transform: translateX(84px); opacity: 0; }
+      }
+      @keyframes ok1 {
+        0%, 40% { opacity: .35; }
+        50%, 100% { opacity: 1; }
+      }
+      @keyframes ok2 {
+        0%, 62% { opacity: .35; }
+        72%, 100% { opacity: 1; }
+      }
+      @keyframes hit {
+        0%, 60% { fill: #fff; }
+        70%, 100% { fill: #EEF2E7; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .packet, .ok1, .ok2, .hit { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">HASHMAP · CLÉ → BUCKET → VALEUR</text>
+  <text x="678" y="64" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="8">get("MIL-0003")</text>
+
+  <rect x="42" y="82" width="150" height="54" rx="10" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="117" y="103" text-anchor="middle" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="6.8" font-weight="700" letter-spacing="1">CLÉ</text>
+  <text x="117" y="123" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9" font-weight="700">MIL-0003</text>
+
+  <path d="M198 109h32" stroke="#4F7A3F" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M222 103l9 6-9 6" stroke="#4F7A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="206" cy="109" r="4" fill="#4F7A3F"/>
+
+  <rect x="238" y="82" width="152" height="54" rx="10" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="314" y="101" text-anchor="middle" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="6.8" font-weight="700" letter-spacing="1">HASHCODE</text>
+  <text x="314" y="118" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">hash(key)</text>
+  <text x="314" y="130" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="6.8">→ index 3</text>
+
+  <path d="M396 109h32" stroke="#4F7A3F" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M420 103l9 6-9 6" stroke="#4F7A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="monospace" font-size="7.5" fill="#8C9183">
+    <text x="474" y="84" text-anchor="middle">bucket</text>
+  </g>
+  <g>
+    <rect x="446" y="92" width="84" height="26" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="446" y="124" width="84" height="26" rx="6" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect class="hit" x="446" y="156" width="84" height="26" rx="6" fill="#fff" stroke="#4F7A3F" stroke-width="2.5"/>
+    <text x="488" y="109" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="7">0</text>
+    <text x="488" y="141" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="7">1</text>
+    <text x="488" y="173" text-anchor="middle" fill="#4F7A3F" font-family="monospace" font-size="7" font-weight="700">3</text>
+  </g>
+
+  <path class="ok1" d="M540 105h26" stroke="#72865A" stroke-width="2"/>
+  <path class="ok1" d="m559 100 8 5-8 5" stroke="#72865A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="ok2" d="M540 169h26" stroke="#4F7A3F" stroke-width="2.2"/>
+  <path class="ok2" d="m559 164 8 5-8 5" stroke="#4F7A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="574" y="82" width="104" height="48" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="626" y="102" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.5" font-weight="700">equals()</text>
+  <text x="626" y="118" text-anchor="middle" fill="#363B31" font-family="monospace" font-size="7">MIL-0002 → ?</text>
+
+  <rect class="ok2" x="574" y="146" width="104" height="46" rx="9" fill="#EEF2E7" stroke="#4F7A3F" stroke-width="2"/>
+  <text x="626" y="165" text-anchor="middle" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="6.5" font-weight="700">VALEUR TROUVÉE</text>
+  <text x="626" y="181" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7.5" font-weight="700">Jean Dupont</text>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <text x="42" y="176" fill="#8C9183" font-size="7" font-weight="700" letter-spacing="1.1">COLLISION</text>
+    <text x="42" y="194" fill="#363B31">Deux clés dans la même case :</text>
+    <text x="42" y="209" fill="#363B31">equals tranche, la liste du bucket</text>
+    <text x="42" y="224" fill="#363B31">reste courte.</text>
+  </g>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="42" y="266" width="176" height="34" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="56" y="287" fill="#4F7A3F" font-weight="700">get / put · O(1) moy.</text>
+    <rect x="230" y="266" width="196" height="34" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="244" y="287" fill="#7A541C" font-weight="700">collisions · dégradation O(n)</text>
+    <rect x="438" y="266" width="240" height="34" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="452" y="287" fill="#363B31" font-weight="700">clés uniques · valeurs libres</text>
+  </g>
+
+  <text x="360" y="342" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">LE HACHAGE SAUTE DIRECTEMENT À LA BONNE CASE</text>
+</svg>

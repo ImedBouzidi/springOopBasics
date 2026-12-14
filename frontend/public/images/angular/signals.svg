@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Un signal source notifie un computed, puis le template du composant OnPush, sans vérifier le reste de l'arbre</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .pulse { animation: pulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .wire { stroke-dasharray: 4 5; animation: wire 1.6s linear infinite; }
+      .tick { animation: tick 3s ease-in-out infinite; }
+      .other { animation: other 3s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: .75; }
+        50% { transform: scale(1.06); opacity: 1; }
+      }
+      @keyframes wire { to { stroke-dashoffset: -18; } }
+      @keyframes tick {
+        0%, 25% { opacity: .3; }
+        50%, 80% { opacity: 1; }
+        100% { opacity: .3; }
+      }
+      @keyframes other {
+        0%, 100% { opacity: .38; }
+        50% { opacity: .2; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .wire, .tick, .other { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">ÉTAT LOCAL</text>
+  <rect x="42" y="72" width="176" height="92" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="58" y="94" fill="#C9D6A4" font-family="monospace" font-size="8">signal&lt;Personnel[]&gt;([])</text>
+  <text x="58" y="116" fill="#fff" font-family="monospace" font-size="12" font-weight="700">roster</text>
+  <text x="58" y="136" fill="#E7E0CF" font-family="Arial,sans-serif" font-size="7">set() · update()</text>
+  <text x="58" y="152" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">la source de vérité</text>
+
+  <path class="wire" d="M226 118h56" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m274 111 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="pulse" cx="244" cy="118" r="4.5" fill="#4F7A3F"/>
+
+  <rect x="290" y="72" width="176" height="92" rx="11" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="306" y="94" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">DÉRIVÉ · MÉMOÏSÉ</text>
+  <text x="306" y="116" fill="#252E20" font-family="monospace" font-size="9" font-weight="700">computed()</text>
+  <text x="306" y="138" fill="#363B31" font-family="monospace" font-size="7.4">totals · countByRank</text>
+  <text x="306" y="154" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">recalculé seulement si roster change</text>
+
+  <path class="wire" d="M474 118h56" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m522 111 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="pulse" cx="492" cy="118" r="4.5" fill="#4F7A3F" style="animation-delay:.4s"/>
+
+  <rect x="538" y="72" width="140" height="92" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="554" y="94" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">TEMPLATE</text>
+  <text x="554" y="116" fill="#252E20" font-family="monospace" font-size="7.6">{{ roster().length }}</text>
+  <text x="554" y="134" fill="#252E20" font-family="monospace" font-size="7.6">{{ totals().allowance }}</text>
+  <text x="554" y="152" fill="#8C9183" font-family="Arial,sans-serif" font-size="7">lecture par appel ()</text>
+
+  <rect x="42" y="206" width="636" height="120" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="58" y="228" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">COMPOSANT ONPUSH</text>
+  <rect x="58" y="240" width="304" height="44" rx="9" fill="#E8EDDC" stroke="#A8B97D" stroke-width="2"/>
+  <text x="72" y="258" fill="#252E20" font-family="monospace" font-size="7.2">changeDetection: ChangeDetectionStrategy.OnPush</text>
+  <text x="72" y="275" fill="#363B31" font-family="Arial,sans-serif" font-size="7">Vérifié sur entrée, signal ou événement local</text>
+
+  <g class="tick">
+    <circle cx="394" cy="262" r="16" fill="#E8EDDC" stroke="#72865A" stroke-width="2"/>
+    <path d="M387 262l5 5 10-11" stroke="#4F7A3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="422" y="252" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.4" font-weight="700">vue notifiée</text>
+  <text x="422" y="266" fill="#363B31" font-family="Arial,sans-serif" font-size="7">uniquement les consommateurs</text>
+  <text x="422" y="279" fill="#363B31" font-family="Arial,sans-serif" font-size="7">du signal concerné</text>
+
+  <g class="other">
+    <rect x="548" y="240" width="114" height="44" rx="9" fill="#F2EEE2" stroke="#D8D0BE" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="605" y="258" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="7">autres composants</text>
+    <text x="605" y="273" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8">non parcourus</text>
+  </g>
+
+  <text x="360" y="346" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">SIGNAL → COMPUTED → TEMPLATE, SANS ZONE GLOBALE</text>
+</svg>

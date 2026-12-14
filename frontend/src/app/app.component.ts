@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './core/services/auth.service';
+import { ExecutionWorkflowComponent } from './shared/workflow/execution-workflow.component';
+import { WorkflowService } from './shared/workflow/workflow.service';
 import { ToastComponent } from './shared/toast.component';
 
 interface NavItem {
@@ -13,13 +15,14 @@ interface NavItem {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ToastComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, ExecutionWorkflowComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
   readonly auth = inject(AuthService);
+  readonly workflow = inject(WorkflowService);
   private readonly router = inject(Router);
 
   readonly menuOpen = signal(false);

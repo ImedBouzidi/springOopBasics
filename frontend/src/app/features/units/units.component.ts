@@ -9,11 +9,19 @@ import {
   UNIT_TYPES,
   Unit,
   UnitRequest,
+  UnitUpdateRequest,
   UnitType
 } from '../../core/models/unit.model';
 import { BaseService } from '../../core/services/base.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { UnitService } from '../../core/services/unit.service';
+import { WorkflowService } from '../../shared/workflow/workflow.service';
+import {
+  unitCreateTrace,
+  unitDeleteTrace,
+  unitReadTrace,
+  unitUpdateTrace
+} from '../../shared/workflow/steps/unit.steps';
 
 @Component({
   selector: 'app-units',
@@ -27,6 +35,7 @@ export class UnitsComponent implements OnInit {
   private readonly api = inject(UnitService);
   private readonly baseApi = inject(BaseService);
   private readonly notifications = inject(NotificationService);
+  private readonly workflow = inject(WorkflowService);
   private readonly fb = inject(FormBuilder);
 
   readonly unitTypes = UNIT_TYPES;
@@ -38,6 +47,7 @@ export class UnitsComponent implements OnInit {
 
   readonly formOpen = signal(false);
   readonly saving = signal(false);
+  readonly editingId = signal<number | null>(null);
   readonly fieldErrors = signal<Record<string, string>>({});
   readonly deleteTarget = signal<Unit | null>(null);
   readonly deleting = signal(false);
@@ -78,6 +88,7 @@ export class UnitsComponent implements OnInit {
   }
 
   openCreate(): void {
+    this.editingId.set(null);
     this.fieldErrors.set({});
     this.form.reset({
       code: '',
@@ -85,11 +96,27 @@ export class UnitsComponent implements OnInit {
       type: 'INFANTERIE',
       baseId: this.bases()[0]?.id ?? null
     });
+    this.form.controls.code.enable();
+    this.formOpen.set(true);
+  }
+
+  openEdit(unit: Unit): void {
+    this.editingId.set(unit.id);
+    this.fieldErrors.set({});
+    this.form.reset({
+      code: unit.code,
+      name: unit.name,
+      type: unit.type,
+      baseId: unit.baseId
+    });
+    this.form.controls.code.disable();
     this.formOpen.set(true);
   }
 
   closeForm(): void {
     this.formOpen.set(false);
+    this.editingId.set(null);
+    this.form.controls.code.enable();
   }
 
   submit(): void {
@@ -101,28 +128,61 @@ export class UnitsComponent implements OnInit {
     if (raw.baseId == null) {
       return;
     }
-    const request: UnitRequest = {
-      code: raw.code ?? '',
+
+    this.saving.set(true);
+    this.fieldErrors.set({});
+    const id = this.editingId();
+
+    if (id == null) {
+      const request: UnitRequest = {
+        code: raw.code ?? '',
+        name: raw.name ?? '',
+        type: raw.type ?? 'INFANTERIE',
+        baseId: raw.baseId
+      };
+      this.api.create(request).subscribe({
+        next: unit => {
+          this.saving.set(false);
+          this.formOpen.set(false);
+          this.notifications.success(`Unité créée : ${unit.code} — ${unit.name}`);
+          this.load();
+          this.workflow.show(unitCreateTrace(unit));
+        },
+        error: error => this.afterSaveError(error)
+      });
+      return;
+    }
+
+    const request: UnitUpdateRequest = {
       name: raw.name ?? '',
       type: raw.type ?? 'INFANTERIE',
       baseId: raw.baseId
     };
-    this.saving.set(true);
-    this.fieldErrors.set({});
-    this.api.create(request).subscribe({
+    this.api.update(id, request).subscribe({
       next: unit => {
         this.saving.set(false);
         this.formOpen.set(false);
-        this.notifications.success(`Unité créée : ${unit.code} — ${unit.name}`);
+        this.editingId.set(null);
+        this.form.controls.code.enable();
+        this.notifications.success(`Unité mise à jour : ${unit.code} — ${unit.name}`);
         this.load();
+        this.workflow.show(unitUpdateTrace(unit));
       },
-      error: error => {
-        this.saving.set(false);
-        const apiError = extractApiError(error);
-        if (apiError?.fieldErrors) {
-          this.fieldErrors.set(apiError.fieldErrors);
-        }
-      }
+      error: error => this.afterSaveError(error)
+    });
+  }
+
+  private afterSaveError(error: unknown): void {
+    this.saving.set(false);
+    const apiError = extractApiError(error);
+    if (apiError?.fieldErrors) {
+      this.fieldErrors.set(apiError.fieldErrors);
+    }
+  }
+
+  readUnit(unit: Unit): void {
+    this.api.get(unit.id).subscribe({
+      next: detail => this.workflow.show(unitReadTrace(detail))
     });
   }
 
@@ -142,6 +202,7 @@ export class UnitsComponent implements OnInit {
         this.deleteTarget.set(null);
         this.notifications.success(`Unité supprimée : ${target.code}`);
         this.load();
+        this.workflow.show(unitDeleteTrace(target));
       },
       error: () => this.deleting.set(false)
     });

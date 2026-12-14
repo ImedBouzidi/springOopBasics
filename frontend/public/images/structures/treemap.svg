@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>TreeMap : un arbre rouge-noir garde les clés triées, la recherche suit O(log n) nœuds</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .path1 { animation: path1 4.2s ease-in-out infinite; }
+      .path2 { animation: path2 4.2s ease-in-out infinite; }
+      .path3 { animation: path3 4.2s ease-in-out infinite; }
+      .travel { animation: travel 4.2s ease-in-out infinite; }
+      .order { animation: order 4.2s linear infinite; }
+      @keyframes path1 {
+        0%, 12% { stroke: #B9B09B; }
+        22%, 100% { stroke: #4F7A3F; }
+      }
+      @keyframes path2 {
+        0%, 38% { stroke: #B9B09B; }
+        48%, 100% { stroke: #4F7A3F; }
+      }
+      @keyframes path3 {
+        0%, 62% { stroke: #B9B09B; }
+        72%, 100% { stroke: #4F7A3F; }
+      }
+      @keyframes travel {
+        0% { transform: translate(0, 0); opacity: 0; }
+        8% { opacity: 1; }
+        33% { transform: translate(0, 52px); opacity: 1; }
+        58% { transform: translate(74px, 104px); opacity: 1; }
+        84% { transform: translate(74px, 104px); opacity: 0; }
+        100% { transform: translate(74px, 104px); opacity: 0; }
+      }
+      @keyframes order { to { stroke-dashoffset: -20; } }
+      @media (prefers-reduced-motion: reduce) {
+        .path1, .path2, .path3, .travel, .order { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">TREEMAP · ARBRE ROUGE-NOIR TRIÉ</text>
+  <text x="678" y="64" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="8">get(grade)</text>
+
+  <g stroke-width="2.2" stroke-linecap="round">
+    <path class="path1" d="M318 126 226 176"/>
+    <path class="path1" d="M318 126 410 176"/>
+    <path class="path2" d="M226 176 160 226"/>
+    <path class="path2" d="M226 176 282 226"/>
+    <path class="path3" d="M410 176 500 226"/>
+  </g>
+
+  <g>
+    <circle cx="318" cy="112" r="24" fill="#313C29" stroke="#A8B97D" stroke-width="2.5"/>
+    <text x="318" y="110" text-anchor="middle" fill="#C9D6A4" font-family="monospace" font-size="8.5" font-weight="700">Sergent</text>
+    <text x="318" y="122" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="6.5">racine</text>
+
+    <circle cx="226" cy="174" r="21" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="226" y="177" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7" font-weight="700">Caporal</text>
+
+    <circle cx="410" cy="174" r="21" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="410" y="177" text-anchor="middle" fill="#252E20" font-family="monospace" font-size="7" font-weight="700">Lieutenant</text>
+
+    <circle cx="160" cy="226" r="19" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="160" y="229" text-anchor="middle" fill="#363B31" font-family="monospace" font-size="6.5" font-weight="700">Soldat</text>
+
+    <circle cx="282" cy="226" r="19" fill="#EEF2E7" stroke="#4F7A3F" stroke-width="2.5"/>
+    <text x="282" y="229" text-anchor="middle" fill="#4F7A3F" font-family="monospace" font-size="6.5" font-weight="700">Major</text>
+
+    <circle cx="500" cy="226" r="19" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="500" y="229" text-anchor="middle" fill="#363B31" font-family="monospace" font-size="6.5" font-weight="700">Colonel</text>
+  </g>
+
+  <circle class="travel" cx="318" cy="112" r="5" fill="#4F7A3F"/>
+
+  <text x="318" y="266" text-anchor="middle" fill="#8C9183" font-family="monospace" font-size="7">à chaque comparaison : plus petit à gauche, plus grand à droite</text>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="42" y="286" width="180" height="36" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="56" y="308" fill="#7A541C" font-weight="700">get / put · O(log n)</text>
+    <rect x="232" y="286" width="220" height="36" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="246" y="308" fill="#4F7A3F" font-weight="700">parcours trié · O(n) complet</text>
+    <rect x="462" y="286" width="216" height="36" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="476" y="308" fill="#363B31" font-weight="700">premier / dernier · O(log n)</text>
+  </g>
+
+  <text x="360" y="348" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">TRIÉ EN PERMANENCE, DONC PLUS LENT QU'UNE HASHMAP</text>
+</svg>

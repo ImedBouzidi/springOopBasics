@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>ArrayDeque : tableau circulaire, ajout et retrait en O(1) aux deux extrémités, FIFO</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .in { animation: in 4s ease-in-out infinite; }
+      .out { animation: out 4s ease-in-out infinite; }
+      .slotIn { animation: slotIn 4s ease-in-out infinite; }
+      .slotOut { animation: slotOut 4s ease-in-out infinite; }
+      @keyframes in {
+        0% { transform: translateX(-46px); opacity: 0; }
+        15% { opacity: 1; }
+        45% { transform: translateX(0); opacity: 1; }
+        60%, 100% { transform: translateX(0); opacity: 0; }
+      }
+      @keyframes out {
+        0%, 45% { transform: translateX(0); opacity: 0; }
+        55% { opacity: 1; }
+        85% { transform: translateX(42px); opacity: 1; }
+        100% { transform: translateX(42px); opacity: 0; }
+      }
+      @keyframes slotIn {
+        0%, 42% { fill: #fff; }
+        52%, 94% { fill: #EEF2E7; }
+        100% { fill: #fff; }
+      }
+      @keyframes slotOut {
+        0%, 46% { fill: #F8EEDA; }
+        60%, 100% { fill: #fff; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .in, .out, .slotIn, .slotOut { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">ARRAYDEQUE · TABLEAU CIRCULAIRE FIFO</text>
+  <text x="678" y="64" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="8">addLast / pollFirst</text>
+
+  <text x="96" y="92" text-anchor="middle" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">TÊTE · poll</text>
+  <text x="624" y="92" text-anchor="middle" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1">QUEUE · add</text>
+
+  <g font-family="monospace" font-size="7" fill="#8C9183" text-anchor="middle">
+    <text x="96" y="128">head</text><text x="166" y="128">1</text><text x="236" y="128">2</text>
+    <text x="306" y="128">3</text><text x="376" y="128">4</text><text x="446" y="128">5</text>
+    <text x="516" y="128">6</text><text x="586" y="128">tail</text>
+  </g>
+
+  <g>
+    <rect x="66" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="136" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="206" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="276" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="346" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="416" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect x="486" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <rect class="slotIn" x="556" y="138" width="60" height="70" rx="8" fill="#fff" stroke="#A8B97D" stroke-width="2.5"/>
+    <rect class="slotOut" x="66" y="138" width="60" height="70" rx="8" fill="#F8EEDA" fill-opacity=".7" stroke="#D9B56A" stroke-width="2"/>
+  </g>
+  <g font-family="monospace" font-size="8.5" font-weight="700" fill="#252E20" text-anchor="middle">
+    <text x="96" y="178">M-01</text><text x="166" y="178">M-02</text><text x="236" y="178">M-03</text>
+    <text x="306" y="178">M-04</text><text x="376" y="178">M-05</text><text x="446" y="178">M-06</text>
+    <text x="516" y="178">M-07</text><text x="586" y="178">M-08</text>
+  </g>
+
+  <circle class="in" cx="598" cy="173" r="5" fill="#4F7A3F"/>
+  <circle class="out" cx="96" cy="173" r="5" fill="#A9772A"/>
+
+  <path d="M630 173h-22" stroke="#4F7A3F" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="m615 168-7 5 7 5" stroke="#4F7A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 173H28" stroke="#A9772A" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="m35 168-7 5 7 5" stroke="#A9772A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="360" y="232" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="7.5">Quand tail arrive au bout, il repart à l'indice 0 : aucune recopie du tableau.</text>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="42" y="252" width="206" height="34" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="56" y="273" fill="#4F7A3F" font-weight="700">addFirst/Last · pollFirst/Last O(1)</text>
+    <rect x="260" y="252" width="204" height="34" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="274" y="273" fill="#7A541C" font-weight="700">get(i) · O(1) ou O(n) selon le bout</text>
+    <rect x="476" y="252" width="202" height="34" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="490" y="273" fill="#363B31" font-weight="700">pas d'accès aléatoire “liste”</text>
+  </g>
+
+  <g font-family="Arial,sans-serif" font-size="7.5" fill="#363B31">
+    <text x="42" y="312" font-weight="700" fill="#415033">FIFO DÉMO :</text>
+    <text x="122" y="312">M-01 entre, puis sort en premier — la file avance sans déplacer les autres cases.</text>
+  </g>
+
+  <text x="360" y="344" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">DEUX EXTRÉMITÉS EN O(1), SANS RECOPIER LE TABLEAU</text>
+</svg>

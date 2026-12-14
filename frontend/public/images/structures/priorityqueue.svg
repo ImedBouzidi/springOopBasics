@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>PriorityQueue : un tas binaire fait remonter la mission la plus prioritaire en O(log n)</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .rise { animation: rise 4.4s ease-in-out infinite; }
+      .root { animation: root 4.4s ease-in-out infinite; }
+      .edge { animation: edge 4.4s ease-in-out infinite; }
+      @keyframes rise {
+        0% { transform: translate(0, 0); opacity: 0; }
+        10% { opacity: 1; }
+        38% { transform: translate(0, 0); opacity: 1; }
+        62% { transform: translate(-84px, -82px); opacity: 1; }
+        78%, 100% { transform: translate(-84px, -82px); opacity: 0; }
+      }
+      @keyframes root {
+        0%, 58% { fill: #313C29; }
+        68%, 92% { fill: #4F7A3F; }
+        100% { fill: #313C29; }
+      }
+      @keyframes edge { to { stroke-dashoffset: -22; } }
+      @media (prefers-reduced-motion: reduce) {
+        .rise, .root, .edge { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">PRIORITYQUEUE · TAS BINAIRE (MIN-HEAP)</text>
+  <text x="678" y="64" text-anchor="end" fill="#8C9183" font-family="monospace" font-size="8">poll() → priorité max</text>
+
+  <g stroke="#B9B09B" stroke-width="2" stroke-linecap="round">
+    <path d="M198 130 146 178"/>
+    <path d="M198 130 250 178"/>
+    <path d="M146 178 108 226"/>
+    <path d="M146 178 184 226"/>
+    <path d="M250 178 302 226"/>
+  </g>
+  <path class="edge" d="M302 226 348 178" stroke="#4F7A3F" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
+
+  <g text-anchor="middle" font-family="monospace" font-weight="700">
+    <circle class="root" cx="198" cy="116" r="24" fill="#313C29" stroke="#A8B97D" stroke-width="2.5"/>
+    <text x="198" y="120" fill="#fff" font-size="8.5">CRITIQUE</text>
+    <circle cx="146" cy="176" r="21" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="146" y="180" fill="#252E20" font-size="7.5">HAUTE</text>
+    <circle cx="250" cy="176" r="21" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+    <text x="250" y="180" fill="#252E20" font-size="7.5">HAUTE</text>
+    <circle cx="108" cy="226" r="19" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="108" y="230" fill="#363B31" font-size="7">MOY.</text>
+    <circle cx="184" cy="226" r="19" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="184" y="230" fill="#363B31" font-size="7">BASSE</text>
+    <circle cx="302" cy="226" r="19" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="302" y="230" fill="#363B31" font-size="7">BASSE</text>
+  </g>
+
+  <rect x="368" y="156" width="120" height="40" rx="9" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="428" y="173" text-anchor="middle" fill="#4F7A3F" font-family="monospace" font-size="7.5" font-weight="700">nouvelle mission</text>
+  <text x="428" y="188" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8">priorité critique</text>
+
+  <circle class="rise" cx="470" cy="176" r="6" fill="#4F7A3F"/>
+  <path d="M462 176h-8" stroke="#4F7A3F" stroke-width="2"/>
+  <path d="m458 171-6 5 6 5" stroke="#4F7A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="352" y="284" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8" text-anchor="middle">sift-up : on échange avec le parent tant que la priorité est plus forte</text>
+
+  <g font-family="Arial,sans-serif" font-size="7.5">
+    <rect x="42" y="296" width="170" height="34" rx="9" fill="#F8EEDA" stroke="#D9B56A" stroke-width="2"/>
+    <text x="56" y="317" fill="#7A541C" font-weight="700">add · O(log n)</text>
+    <rect x="222" y="296" width="200" height="34" rx="9" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="236" y="317" fill="#4F7A3F" font-weight="700">poll · O(log n), pas O(n log n)</text>
+    <rect x="432" y="296" width="246" height="34" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="446" y="317" fill="#363B31" font-weight="700">peek · O(1) sur la racine</text>
+  </g>
+
+  <text x="360" y="348" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">LE PLUS CRITIQUE REMONTE EN RACINE, SANS TRIER TOUT</text>
+</svg>

@@ -31,6 +31,15 @@ import { Unit } from '../../core/models/unit.model';
 import { NotificationService } from '../../core/services/notification.service';
 import { PersonnelService } from '../../core/services/personnel.service';
 import { UnitService } from '../../core/services/unit.service';
+import { WorkflowService } from '../../shared/workflow/workflow.service';
+import {
+  personnelActiveTrace,
+  personnelCreateTrace,
+  personnelDeleteTrace,
+  personnelPromoteTrace,
+  personnelReadTrace,
+  personnelUpdateTrace
+} from '../../shared/workflow/steps/personnel.steps';
 
 type FormMode = 'create' | 'edit';
 
@@ -46,6 +55,7 @@ export class PersonnelComponent implements OnInit {
   private readonly api = inject(PersonnelService);
   private readonly unitApi = inject(UnitService);
   private readonly notifications = inject(NotificationService);
+  private readonly workflow = inject(WorkflowService);
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
@@ -174,6 +184,7 @@ export class PersonnelComponent implements OnInit {
       next: detail => {
         this.selected.set(detail);
         this.detailLoading.set(false);
+        this.workflow.show(personnelReadTrace(detail));
       },
       error: () => this.detailLoading.set(false)
     });
@@ -311,7 +322,7 @@ export class PersonnelComponent implements OnInit {
         commandLevel: raw.type === 'OFFICIER' ? raw.commandLevel : null
       };
       this.api.create(request).subscribe({
-        next: detail => this.afterSave(detail, 'Militaire créé'),
+        next: detail => this.afterSave(detail, 'Militaire créé', true),
         error: error => this.afterSaveError(error)
       });
     } else {
@@ -337,11 +348,14 @@ export class PersonnelComponent implements OnInit {
     }
   }
 
-  private afterSave(detail: PersonnelDetail, message: string): void {
+  private afterSave(detail: PersonnelDetail, message: string, created = false): void {
     this.saving.set(false);
     this.formOpen.set(false);
     this.notifications.success(`${message} : ${detail.rankLabel} ${detail.fullName}`);
     this.load();
+    this.workflow.show(
+      created ? personnelCreateTrace(detail) : personnelUpdateTrace(detail)
+    );
   }
 
   private afterSaveError(error: unknown): void {
@@ -368,6 +382,7 @@ export class PersonnelComponent implements OnInit {
         this.deleteTarget.set(null);
         this.notifications.success(`Militaire supprimé : ${target.fullName}`);
         this.load();
+        this.workflow.show(personnelDeleteTrace(target));
       },
       error: () => this.deleting.set(false)
     });
@@ -380,6 +395,7 @@ export class PersonnelComponent implements OnInit {
           `${detail.fullName} est maintenant ${detail.active ? 'actif' : 'inactif'}`
         );
         this.load();
+        this.workflow.show(personnelActiveTrace(detail));
       }
     });
   }
@@ -402,11 +418,12 @@ export class PersonnelComponent implements OnInit {
     this.api.promote(target.id, this.promotePolicy()).subscribe({
       next: result => {
         this.promoting.set(false);
-        this.promoteTarget.set(result.personnel);
+        this.promoteTarget.set(null);
         this.notifications.success(
           `${result.personnel.fullName} : ${this.rankLabels[result.previousRank]} → ${this.rankLabels[result.newRank]}`
         );
         this.load();
+        this.workflow.show(personnelPromoteTrace(result));
       },
       error: () => this.promoting.set(false)
     });

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Le control flow intégré @if, @for et @empty remplace les directives structurelles et CommonModule</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .pass { animation: pass 3.2s ease-in-out infinite; }
+      .old { animation: old 3.2s ease-in-out infinite; }
+      .draw { stroke-dasharray: 54; stroke-dashoffset: 54; animation: draw 3.2s ease-in-out infinite; }
+      @keyframes pass {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        78% { opacity: 1; }
+        100% { transform: translateX(74px); opacity: 0; }
+      }
+      @keyframes old {
+        0%, 100% { opacity: .35; }
+        50% { opacity: .2; }
+      }
+      @keyframes draw {
+        0%, 8% { stroke-dashoffset: 54; opacity: 0; }
+        38%, 80% { stroke-dashoffset: 0; opacity: 1; }
+        94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pass, .old, .draw { animation: none; }
+        .draw { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#8C9183" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">AVANT · DIRECTIVES STRUCTURELLES</text>
+  <rect class="old" x="42" y="74" width="246" height="132" rx="11" fill="#F2EEE2" stroke="#C9C0AC" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="58" y="98" fill="#8C9183" font-family="monospace" font-size="8">*ngIf="loading()"</text>
+  <text x="58" y="120" fill="#8C9183" font-family="monospace" font-size="8">*ngFor="let m of missions()"</text>
+  <text x="58" y="142" fill="#8C9183" font-family="monospace" font-size="8">*ngIf="!missions().length"</text>
+  <text x="58" y="170" fill="#8C9183" font-family="Arial,sans-serif" font-size="7.2">Nécessite CommonModule</text>
+  <text x="58" y="186" fill="#8C9183" font-family="Arial,sans-serif" font-size="7.2">et des imports dans le composant</text>
+
+  <path d="M300 140h44" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m337 133 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="pass" cx="310" cy="140" r="4" fill="#4F7A3F"/>
+  <text x="322" y="126" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.8" font-weight="700" letter-spacing=".7">ANGULAR 19</text>
+
+  <text x="356" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">APRÈS · CONTROL FLOW INTÉGRÉ</text>
+  <rect x="356" y="74" width="322" height="132" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="372" y="98" fill="#C9D6A4" font-family="monospace" font-size="8">&#64;if (loading()) &#123; &lt;p&gt;Chargement…&lt;/p&gt; &#125;</text>
+  <text x="372" y="120" fill="#C9D6A4" font-family="monospace" font-size="8">&#64;for (m of missions(); track m.id) &#123; … &#125;</text>
+  <text x="372" y="142" fill="#C9D6A4" font-family="monospace" font-size="8">&#64;empty &#123; &lt;p&gt;Aucune mission&lt;/p&gt; &#125;</text>
+  <text x="372" y="170" fill="#E7E0CF" font-family="Arial,sans-serif" font-size="7.2">Syntaxe du template : aucun import de module</text>
+  <text x="372" y="186" fill="#E7E0CF" font-family="Arial,sans-serif" font-size="7.2">nécessaire pour les blocs de contrôle</text>
+
+  <rect x="42" y="232" width="636" height="94" rx="11" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="58" y="254" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">DOM PRODUIT</text>
+
+  <rect x="58" y="266" width="180" height="42" rx="8" fill="#E8EDDC" stroke="#A8B97D" stroke-width="2"/>
+  <text x="72" y="284" fill="#252E20" font-family="monospace" font-size="7.2">&#64;if → bloc présent</text>
+  <text x="72" y="298" fill="#363B31" font-family="Arial,sans-serif" font-size="6.8">ou absent, sans conteneur parasite</text>
+
+  <g class="draw">
+    <path d="M252 287h18" stroke="#4F7A3F" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m264 282 7 5-7 5" stroke="#4F7A3F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <rect x="282" y="266" width="196" height="42" rx="8" fill="#E8EDDC" stroke="#A8B97D" stroke-width="2"/>
+  <text x="296" y="284" fill="#252E20" font-family="monospace" font-size="7.2">&#64;for → une ligne par élément</text>
+  <text x="296" y="298" fill="#363B31" font-family="Arial,sans-serif" font-size="6.8">track m.id : réconciliation stable</text>
+
+  <rect x="490" y="266" width="172" height="42" rx="8" fill="#F7E7E4" stroke="#D68F85" stroke-width="2"/>
+  <text x="504" y="284" fill="#7E2F27" font-family="monospace" font-size="7.2">&#64;empty → liste vide</text>
+  <text x="504" y="298" fill="#7E2F27" font-family="Arial,sans-serif" font-size="6.8">un seul bloc, pas de doublon de test</text>
+
+  <text x="360" y="346" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">LE TEMPLATE EXPRIME LE CAS, PAS UNE DIRECTIVE</text>
+</svg>

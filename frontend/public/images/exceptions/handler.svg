@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Plusieurs exceptions convergent vers le handler global qui produit une réponse ApiError unique</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .edge { stroke-dasharray: 5 6; animation: dash 1.8s linear infinite; }
+      .flow { animation: flow 2.8s ease-in-out infinite; }
+      .f2 { animation-delay: .3s; }
+      .f3 { animation-delay: .6s; }
+      .f4 { animation-delay: .9s; }
+      .glow { animation: glow 2.8s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -22; } }
+      @keyframes flow {
+        0% { transform: translateX(0); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(24px); opacity: 0; }
+      }
+      @keyframes glow {
+        0%, 100% { opacity: .3; }
+        50% { opacity: .78; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge, .flow, .glow { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 44h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <g font-family="monospace">
+    <rect x="42" y="58" width="226" height="54" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="58" y="79" fill="#363B31" font-size="8.5" font-weight="700">ResourceNotFoundException</text>
+    <text x="58" y="96" fill="#8C9183" font-size="7.5">ressource absente</text>
+    <rect x="204" y="70" width="48" height="20" rx="10" fill="#F7E7E4"/>
+    <text x="228" y="84" text-anchor="middle" fill="#A63D32" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">404</text>
+
+    <rect x="42" y="126" width="226" height="54" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="58" y="147" fill="#363B31" font-size="8.5" font-weight="700">DuplicateResourceException</text>
+    <text x="58" y="164" fill="#8C9183" font-size="7.5">valeur unique déjà présente</text>
+    <rect x="204" y="138" width="48" height="20" rx="10" fill="#F8EEDA"/>
+    <text x="228" y="152" text-anchor="middle" fill="#A9772A" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">409</text>
+
+    <rect x="42" y="194" width="226" height="54" rx="10" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+    <text x="58" y="215" fill="#363B31" font-size="8.5" font-weight="700">BusinessRuleException</text>
+    <text x="58" y="232" fill="#8C9183" font-size="7.5">règle métier violée</text>
+    <rect x="204" y="206" width="48" height="20" rx="10" fill="#F8EEDA"/>
+    <text x="228" y="220" text-anchor="middle" fill="#A9772A" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">409</text>
+
+    <rect x="42" y="262" width="226" height="54" rx="10" fill="#EEF2E7" stroke="#A8B97D" stroke-width="2"/>
+    <text x="58" y="283" fill="#363B31" font-size="8.5" font-weight="700">ReportGenerationException</text>
+    <text x="58" y="300" fill="#4F7A3F" font-size="7.5">échec métier attendu · checked</text>
+    <rect x="204" y="274" width="48" height="20" rx="10" fill="#E8EDDC"/>
+    <text x="228" y="288" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="7.5" font-weight="700">422</text>
+  </g>
+
+  <g class="edge" stroke="#72865A" stroke-width="2" stroke-linecap="round">
+    <path d="M268 85h26"/>
+    <path d="M268 153h26"/>
+    <path d="M268 221h26"/>
+    <path d="M268 289h26"/>
+  </g>
+  <g fill="#72865A">
+    <path d="m288 81 7 4-7 4"/>
+    <path d="m288 149 7 4-7 4"/>
+    <path d="m288 217 7 4-7 4"/>
+    <path d="m288 285 7 4-7 4"/>
+  </g>
+  <circle class="flow" cx="272" cy="85" r="4" fill="#4F7A3F"/>
+  <circle class="flow f2" cx="272" cy="153" r="4" fill="#4F7A3F"/>
+  <circle class="flow f3" cx="272" cy="221" r="4" fill="#4F7A3F"/>
+  <circle class="flow f4" cx="272" cy="289" r="4" fill="#4F7A3F"/>
+
+  <rect class="glow" x="310" y="100" width="154" height="168" rx="20" fill="none" stroke="#A8B97D" stroke-width="2"/>
+  <rect x="316" y="106" width="142" height="156" rx="14" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="334" y="128" fill="#C9D6A4" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.1">CONSEIL REST</text>
+  <text x="334" y="148" fill="#fff" font-family="monospace" font-size="9.5" font-weight="700">GlobalException</text>
+  <text x="334" y="162" fill="#fff" font-family="monospace" font-size="9.5" font-weight="700">Handler</text>
+  <rect x="334" y="174" width="108" height="20" rx="7" fill="#A8B97D" fill-opacity=".18"/>
+  <text x="340" y="188" fill="#C9D6A4" font-family="monospace" font-size="7">&#64;RestControllerAdvice</text>
+  <path d="M334 202h108" stroke="#D9E1C5" stroke-opacity=".18" stroke-width="2"/>
+  <text x="334" y="220" fill="#E7E0CF" font-family="monospace" font-size="7.5">&#64;ExceptionHandler(…)</text>
+  <text x="334" y="234" fill="#E7E0CF" font-family="monospace" font-size="7.5">→ build(status, msg)</text>
+  <text x="334" y="248" fill="#E7E0CF" font-family="monospace" font-size="7.5">→ log côté serveur</text>
+
+  <path d="M464 184h34" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m491 178 8 6-8 6" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="flow" cx="468" cy="184" r="4.5" fill="#4F7A3F"/>
+
+  <rect x="506" y="112" width="172" height="144" rx="13" fill="#F7F4EA" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="524" y="134" fill="#8C9183" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.1">RÉPONSE UNIQUE</text>
+  <text x="524" y="156" fill="#252E20" font-family="monospace" font-size="12" font-weight="700">ApiError</text>
+  <text x="524" y="177" fill="#363B31" font-family="monospace" font-size="7.5">{</text>
+  <text x="534" y="191" fill="#72865A" font-family="monospace" font-size="7.5">timestamp, status,</text>
+  <text x="534" y="204" fill="#72865A" font-family="monospace" font-size="7.5">error, message,</text>
+  <text x="534" y="217" fill="#72865A" font-family="monospace" font-size="7.5">path, fieldErrors</text>
+  <text x="524" y="232" fill="#363B31" font-family="monospace" font-size="7.5">}</text>
+  <rect x="524" y="240" width="136" height="20" rx="10" fill="#E8EDDC"/>
+  <text x="592" y="254" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="7" font-weight="700">MÊME FORMAT PARTOUT</text>
+
+  <text x="360" y="340" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">UN SEUL ENDROIT TRADUIT EXCEPTION → HTTP</text>
+</svg>

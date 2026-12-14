@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" fill="none" role="img">
+  <title>Les interfaces TypeScript reprennent les DTO du backend sans jamais exposer les entités JPA</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="720" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E5"/>
+      <stop offset="1" stop-color="#E8E1CF"/>
+    </linearGradient>
+    <style>
+      .packet { animation: packet 3.2s ease-in-out infinite; }
+      .back { animation: back 3.2s ease-in-out infinite; animation-delay: 1.2s; }
+      .cross { stroke-dasharray: 40; stroke-dashoffset: 40; animation: cross 3.2s ease-in-out infinite; }
+      @keyframes packet {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        72% { opacity: 1; }
+        100% { transform: translateX(62px); opacity: 0; }
+      }
+      @keyframes back {
+        0% { transform: translateX(0); opacity: 0; }
+        18% { opacity: 1; }
+        72% { opacity: 1; }
+        100% { transform: translateX(-116px); opacity: 0; }
+      }
+      @keyframes cross {
+        0%, 10% { stroke-dashoffset: 40; opacity: 0; }
+        40%, 80% { stroke-dashoffset: 0; opacity: 1; }
+        94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .packet, .back, .cross { animation: none; }
+        .cross { stroke-dashoffset: 0; }
+      }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="url(#paper)"/>
+  <circle cx="612" cy="52" r="96" fill="#D9E1C5" fill-opacity=".5"/>
+  <circle cx="74" cy="322" r="104" fill="#D6CDB8" fill-opacity=".42"/>
+  <path d="M36 40h648" stroke="#C9C0AC" stroke-dasharray="3 8"/>
+
+  <text x="42" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">API SPRING · JSON</text>
+  <rect x="42" y="72" width="284" height="118" rx="11" fill="#313C29" stroke="#A8B97D" stroke-width="2"/>
+  <text x="58" y="94" fill="#C9D6A4" font-family="monospace" font-size="8" font-weight="700">PersonnelSummaryResponse</text>
+  <text x="58" y="112" fill="#E7E0CF" font-family="monospace" font-size="7.2">record(Long id, String matricule,</text>
+  <text x="58" y="126" fill="#E7E0CF" font-family="monospace" font-size="7.2">       String fullName, String rank,</text>
+  <text x="58" y="140" fill="#E7E0CF" font-family="monospace" font-size="7.2">       String unitCode, String status)</text>
+  <text x="58" y="162" fill="#A8B97D" font-family="Arial,sans-serif" font-size="7">Un DTO de sortie : pas de référence circulaire</text>
+  <text x="58" y="176" fill="#A8B97D" font-family="Arial,sans-serif" font-size="7">ni de collection LAZY sérialisée.</text>
+
+  <path d="M338 132h44" stroke="#72865A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m375 125 9 7-9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="packet" cx="348" cy="132" r="4" fill="#4F7A3F"/>
+  <text x="360" y="118" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.6" font-weight="700" letter-spacing=".7">HTTP JSON</text>
+
+  <text x="394" y="64" fill="#415033" font-family="Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">FRONT ANGULAR · TYPESCRIPT</text>
+  <rect x="394" y="72" width="284" height="118" rx="11" fill="#fff" stroke="#A8B97D" stroke-width="2"/>
+  <text x="410" y="94" fill="#4F7A3F" font-family="monospace" font-size="8" font-weight="700">export interface PersonnelSummary</text>
+  <text x="410" y="112" fill="#252E20" font-family="monospace" font-size="7.2">&#123; id: number; matricule: string;</text>
+  <text x="410" y="126" fill="#252E20" font-family="monospace" font-size="7.2">  fullName: string; rank: Rank;</text>
+  <text x="410" y="140" fill="#252E20" font-family="monospace" font-size="7.2">  unitCode: string; status: PersonnelStatus; &#125;</text>
+  <text x="410" y="162" fill="#363B31" font-family="Arial,sans-serif" font-size="7">Le service HTTP est typé : les composants</text>
+  <text x="410" y="176" fill="#363B31" font-family="Arial,sans-serif" font-size="7">consomment un contrat, pas une forme devinée.</text>
+
+  <path d="M536 250H274" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="m282 243 -9 7 9 7" stroke="#72865A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="back" cx="480" cy="250" r="4" fill="#4F7A3F"/>
+  <text x="470" y="236" text-anchor="middle" fill="#8C9183" font-family="Arial,sans-serif" font-size="6.6" font-weight="700" letter-spacing=".7">DTO ↔ INTERFACE</text>
+
+  <rect x="42" y="212" width="212" height="112" rx="11" fill="#F7E7E4" stroke="#D68F85" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="58" y="234" fill="#7E2F27" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="1">ENTITÉ JPA · INTERDITE</text>
+  <text x="58" y="254" fill="#7E2F27" font-family="monospace" font-size="7.4">&#64;Entity Personnel</text>
+  <text x="58" y="270" fill="#7E2F27" font-family="monospace" font-size="7.2">  List&lt;Mission&gt; missions</text>
+  <text x="58" y="286" fill="#7E2F27" font-family="monospace" font-size="7.2">  Unit unit · Set&lt;String&gt; skills</text>
+  <g class="cross">
+    <path d="M124 306l92-52" stroke="#A63D32" stroke-width="4" stroke-linecap="round"/>
+    <path d="M126 254l88 50" stroke="#A63D32" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <rect x="274" y="286" width="404" height="38" rx="9" fill="#fff" stroke="#D8D0BE" stroke-width="2"/>
+  <text x="288" y="302" fill="#4F7A3F" font-family="Arial,sans-serif" font-size="7.4" font-weight="700" letter-spacing=".8">POURQUOI DES DTO ?</text>
+  <text x="288" y="316" fill="#363B31" font-family="Arial,sans-serif" font-size="7">Pas de fuite de champs sensibles, pas de boucle JSON, pas de lazy loading à la sérialisation.</text>
+
+  <text x="360" y="348" text-anchor="middle" fill="#415033" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">LE FRONT DÉPEND DU CONTRAT, PAS DE LA PERSISTANCE</text>
+</svg>
