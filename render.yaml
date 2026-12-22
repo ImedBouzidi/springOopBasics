@@ -1,0 +1,51 @@
+# ============================================================================
+# Render.com deployment specification
+#
+# Deploys Military Management as:
+#   • 1 Web Service (Docker) — Spring Boot backend + Angular frontend
+#   • 1 PostgreSQL database (Render-managed)
+#
+# Steps:
+#   1. Push this repo to GitHub
+#   2. In Render: "Blueprint" → connect this repo → click "Apply"
+#   3. Render auto-creates the Web Service + PostgreSQL database
+# ============================================================================
+
+services:
+  - type: web
+    name: military-backend
+    env: docker
+    region: ohio          # change to your preferred region (ohio, frankfurt, oregon, etc.)
+    branch: main
+    dockerfile: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL
+        fromDatabase:
+          name: military-db
+          property: connectionString
+      - key: DB_USER
+        fromDatabase:
+          name: military-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: military-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SERVER_PORT
+        value: 8080
+      - key: APP_CORS_ALLOWED-ORIGINS
+        value: https://military-frontend.onrender.com
+    healthCheckPath: /api/auth/me
+    autoDeploy: true
+
+databases:
+  - name: military-db
+    databaseName: military
+    user: military
+    ipAllowList: []
+    plan: free            # or "starter", "standard", etc.

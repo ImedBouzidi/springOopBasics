@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="versusTitle versusDesc">
+  <title id="versusTitle">Héritage vs composition</title>
+  <desc id="versusDesc">Comparaison : hérite de (est-un) à gauche, a-un (composition) à droite. La composition est préférée par défaut.</desc>
+  <defs>
+    <style>
+      .box { fill: #faf8f1; stroke: #415033; stroke-width: 2; rx: 8; ry: 8; }
+      .box--warn { fill: #f7e7e4; stroke: #a63d32; stroke-width: 2; rx: 8; ry: 8; }
+      .box--ok { fill: #eaf1e4; stroke: #4f7a3f; stroke-width: 2; rx: 8; ry: 8; }
+      .label { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #191d17; text-anchor: middle; }
+      .sub { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; fill: #6c7361; text-anchor: middle; }
+      .arrow { stroke: #4f554d; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow--red { stroke: #a63d32; marker-end: url(#arrowheadRed); }
+      .arrow--green { stroke: #4f7a3f; marker-end: url(#arrowheadGreen); }
+      .tag { font-family: system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4f554d"/>
+    </marker>
+    <marker id="arrowheadRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#a63d32"/>
+    </marker>
+    <marker id="arrowheadGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4f7a3f"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Inheritance -->
+  <g transform="translate(60, 100)">
+    <rect class="box--warn" width="220" height="140" />
+    <text x="110" y="45" class="label">Héritage « est-un »</text>
+    <text x="110" y="72" class="sub">Soldier extends Personnel</text>
+    <text x="110" y="130" class="sub">Fort couplage au parent</text>
+    <text x="110" y="158" class="sub">Difficile à tester seul</text>
+  </g>
+  <text x="110" y="225" class="tag">⚠ Couplé</text>
+
+  <!-- divider -->
+  <line x1="350" y1="60" x2="350" y2="300" stroke="#b8ad93" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- Right: Composition -->
+  <g transform="translate(440, 100)">
+    <rect class="box--ok" width="220" height="140" />
+    <text x="110" y="45" class="label">Composition « a-un »</text>
+    <text x="110" y="72" class="sub">Mission a un Personnel</text>
+    <text x="110" y="130" class="sub">Faible couplage, échangeable</text>
+    <text x="110" y="158" class="sub">Facile à tester (mock)</text>
+  </g>
+  <text x="110" y="225" class="tag">✓ Découplé</text>
+
+  <!-- arrows between -->
+  <line x1="280" y1="170" x2="440" y2="170" class="arrow--red" />
+  <line x1="280" y1="190" x2="440" y2="190" class="arrow--red" />
+
+  <text x="360" y="345" class="sub" text-anchor="middle">« Préférez la composition à l'héritage » — Design Patterns (GoF)</text>
+</svg>

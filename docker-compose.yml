@@ -1,4 +1,5 @@
 services:
+  # ------------------------------------------------------------ PostgreSQL
   postgres:
     image: postgres:16-alpine
     container_name: military-postgres
@@ -6,8 +7,6 @@ services:
       POSTGRES_DB: military
       POSTGRES_USER: military
       POSTGRES_PASSWORD: military
-    ports:
-      - "5432:5432"
     volumes:
       - military-pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -15,6 +14,34 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    ports:
+      - "5432:5432"
+
+  # ------------------------------------------------------------ Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: military-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/military
+      DB_USER: military
+      DB_PASSWORD: military
+      JWT_SECRET: ${JWT_SECRET:-bWlsaXRhcnktbWFuYWdlbWVudC1kZW1vLWp3dC1zZWNyZXQtY2hhbmdlLW1lLTIwMjYh}
+      SERVER_PORT: 8080
+      APP_CORS_ALLOWED-ORIGINS: http://localhost:4200
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep java > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
 
 volumes:
   military-pgdata:

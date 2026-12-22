@@ -261,6 +261,49 @@ public class Officer extends Personnel {
       image: '/images/oop/polymorphism.svg',
       imageAlt: 'Une liste de personnel utilise le même appel de calcul; le résultat dépend du soldat ou de l’officier réel.',
       imageCaption: 'Le même ordre produit un calcul adapté au rôle réel de chaque personne.'
+    },
+    {
+      title: 'Héritage — « est-un »',
+      explanation: 'Soldier et Officer sont des Personnel : ils héritent de l’identité, du grade et de l’unité du parent, puis ajoutent leur propre spécialité. L’héritage réutilise le code, mais lie étroitement les classes entre elles.',
+      code: `public class Soldier extends Personnel {
+    private Specialty specialty;
+}
+
+public class Officer extends Personnel {
+    private int commandLevel;
+}`,
+      source: 'domain/Soldier.java · domain/Officer.java',
+      image: '/images/oop/inheritance.svg',
+      imageAlt: 'Soldier et Officer héritent d’une classe Personnel commune ; chacun ajoute ses propres champs.',
+      imageCaption: 'Des rôles différents partagent une identité commune via l’héritage.'
+    },
+    {
+      title: 'Composition — « a-un »',
+      explanation: 'Une Mission n’est pas un militaire : elle a un Personnel affecté via assign(). Un Personnel a une Unit et une Specialty. Chaque objet garde sa propre identité et son propre cycle de vie, sans être une sorte d’autre objet.',
+      code: `mission.assign(personnel);   // Mission « a-un » Personnel
+
+public class Personnel {
+    private Unit unit;
+    private Specialty specialty;
+}`,
+      source: 'oop/Mission.java · domain/Personnel.java',
+      image: '/images/oop/composition.svg',
+      imageAlt: 'Mission a un Personnel affecté ; Personnel a une Unit et une Specialty. Relation « a-un », pas « est-un ».',
+      imageCaption: 'Chaque objet possède ses propres composants, avec un cycle de vie indépendant.'
+    },
+    {
+      title: 'Héritage ou composition ?',
+      explanation: 'L’héritage est réservé au vrai lien « est-un » (Soldier est un Personnel). La composition est le choix par défaut : moins de couplage, plus facile à tester, et les composants peuvent être échangés à l’exécution.',
+      code: `// Héritage : seulement pour un vrai « est-un »
+public class Soldier extends Personnel { ... }
+
+// Composition : par défaut
+mission.assign(personnel);
+public class Personnel { private Unit unit; ... }`,
+      source: 'Règle de conception (GoF)',
+      image: '/images/oop/versus.svg',
+      imageAlt: 'Comparaison héritage « est-un » couplé versus composition « a-un » découplée.',
+      imageCaption: 'Préférez la composition ; n’utilisez l’héritage que pour une spécialisation vraie.'
     }
   ];
 
@@ -1390,7 +1433,11 @@ export interface PersonnelSummary {
   readonly selectedOopStep = computed(() => this.oopSteps[this.activeOopStep()]);
   readonly selectedPillar = computed(() => {
     const index = this.selectedPillarIndex();
-    return index === null ? null : this.oop()?.pillars[index] ?? null;
+    if (index === null) return null;
+    const apiPillar = this.oop()?.pillars[index];
+    if (apiPillar) return apiPillar;
+    const detail = this.oopPillarDetails[index];
+    return detail ? { name: detail.title, liveExample: detail.source } : null;
   });
   readonly selectedPillarDetail = computed(() => {
     const index = this.selectedPillarIndex();
@@ -1454,10 +1501,9 @@ export interface PersonnelSummary {
   }
 
   openPillar(index: number): void {
-    if (!this.oop()?.pillars[index] || !this.oopPillarDetails[index]) {
+    if (!this.oopPillarDetails[index]) {
       return;
     }
-
     this.selectedPillarIndex.set(index);
     this.pillarDialog.nativeElement.showModal();
   }

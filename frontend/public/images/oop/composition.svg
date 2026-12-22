@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="compositionTitle compositionDesc">
+  <title id="compositionTitle">Composition : « a-un »</title>
+  <desc id="compositionDesc">Diagramme de composition : Mission a un Personnel affecté ; Personnel a une Unit et une Specialty. Chaque objet garde son cycle de vie propre.</desc>
+  <defs>
+    <style>
+      .box { fill: #faf8f1; stroke: #415033; stroke-width: 2; rx: 8; ry: 8; }
+      .box--highlight { fill: #f7e7e4; stroke: #a63d32; stroke-width: 2.5; rx: 8; ry: 8; }
+      .label { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #191d17; text-anchor: middle; }
+      .sub { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; fill: #6c7361; text-anchor: middle; }
+      .arrow { stroke: #4f554d; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .diamond { fill: #a63d32; stroke: #a63d32; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4f554d"/>
+    </marker>
+  </defs>
+
+  <!-- Mission -->
+  <g transform="translate(60, 120)">
+    <rect class="box--highlight" width="200" height="120" />
+    <text x="100" y="45" class="label">Mission</text>
+    <text x="100" y="70" class="sub">APPELANT</text>
+    <text x="100" y="98" class="sub">assign(personnel)</text>
+    <text x="100" y="130" class="sub">« a-un » Personnel</text>
+  </g>
+
+  <!-- diamond on line -->
+  <g transform="translate(315, 170)">
+    <polygon points="0,0 18,18 0,36 -18,18" class="diamond"/>
+  </g>
+
+  <!-- Personnel -->
+  <g transform="translate(420, 110)">
+    <rect class="box" width="200" height="140" />
+    <text x="100" y="40" class="label">Personnel</text>
+    <text x="100" y="65" class="sub">identité, grade, unité</text>
+    <text x="100" y="95" class="sub">« a-un » Unit</text>
+    <text x="100" y="120" class="sub">« a-un » Specialty</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="260" y1="180" x2="305" y2="180" class="arrow" />
+  <line x1="425" y1="180" x2="425" y2="300" class="arrow" />
+  <line x1="425" y1="250" x2="520" y2="250" class="arrow" />
+
+  <!-- Unit -->
+  <g transform="translate(370, 300)">
+    <rect class="box" width="100" height="50" />
+    <text x="50" y="35" class="label">Unit</text>
+  </g>
+
+  <!-- Specialty -->
+  <g transform="translate(470, 250)">
+    <rect class="box" width="100" height="50" />
+    <text x="50" y="35" class="label">Specialty</text>
+  </g>
+
+  <!-- caption -->
+  <text x="360" y="345" class="sub" text-anchor="middle">Chaque objet garde sa propre identité et son cycle de vie.</text>
+</svg>

@@ -271,6 +271,25 @@
           </p>
           <p class="where">Les deux sont utilisés dans ce projet.</p>
         </article>
+
+        <div class="concept-list">
+          @for (detail of oopPillarDetails; track detail.title; let index = $index) {
+            @if (index >= 4) {
+              <article class="card pillar-card" role="button" tabindex="0"
+                       aria-haspopup="dialog"
+                       [attr.aria-label]="detail.title + '. Ouvrir l’explication détaillée'"
+                       (click)="openPillar(index)"
+                       (keydown.enter)="openPillar(index)"
+                       (keydown.space)="$event.preventDefault(); openPillar(index)">
+                <h3>{{ detail.title }}</h3>
+                <p>{{ detail.explanation }}</p>
+                <pre class="code-block code-block--compact">{{ detail.code }}</pre>
+                <div class="live-example"><strong>Source :</strong> {{ detail.source }}</div>
+                <span class="pillar-card__hint">Ouvrir l’explication <span aria-hidden="true">↗</span></span>
+              </article>
+            }
+          }
+        </div>
       </div>
     </section>
   }

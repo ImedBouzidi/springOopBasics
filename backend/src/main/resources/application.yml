@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -43,7 +43,7 @@ app:
   seed:
     enabled: true
   cors:
-    allowed-origins: "http://localhost:4200"
+    allowed-origins: "${APP_CORS_ALLOWED_ORIGINS:http://localhost:4200}"
   security:
     # Comptes de démonstration admin / officier créés au démarrage.
     demo-users:

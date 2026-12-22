@@ -22,11 +22,11 @@
   --accent-400: #c9d6a4;
   --accent-500: #a8b97d;
 
-  --ink-900: #1e211b;
-  --ink-700: #363b31;
-  --ink-600: #4f5548;
-  --ink-500: #6c7263;
-  --ink-400: #8c9183;
+  --ink-900: #191d17;
+  --ink-700: #383f34;
+  --ink-600: #545b4d;
+  --ink-500: #6c7361;
+  --ink-400: #8c9284;
 
   --line: #e2ddcf;
   --line-strong: #cec7b6;
@@ -49,6 +49,10 @@
   --radius-lg: 18px;
   --shadow-sm: 0 1px 2px rgba(30, 33, 27, 0.06);
   --shadow: 0 12px 30px -18px rgba(30, 33, 27, 0.35);
+
+  --measure: 72ch;
+  --line-tight: 1.3;
+  --line-text: 1.75;
 }
 
 * {
@@ -66,17 +70,19 @@ body {
   background: var(--sand-50);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  line-height: var(--line-text);
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 700;
   color: var(--olive-950);
-  line-height: 1.2;
+  line-height: var(--line-tight);
 }
 
 p {
-  line-height: 1.6;
+  line-height: var(--line-text);
+  max-width: var(--measure);
 }
 
 a {
@@ -754,8 +760,8 @@ table.data-table {
 .pillar-card p {
   margin: 0;
   color: var(--ink-600);
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: var(--line-text);
 }
 
 .pillar-card .code-block {
@@ -768,14 +774,15 @@ table.data-table {
 }
 
 .code-block {
-  margin: 0.6rem 0 0;
-  padding: 0.7rem 0.8rem;
+  margin: 0.65rem 0 0;
+  padding: 0.75rem 0.85rem;
   background: var(--olive-950);
   color: var(--accent-400);
+  border: 1px solid rgba(201, 214, 164, 0.15);
   border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.55;
+  font-size: 0.72rem;
+  line-height: 1.6;
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
@@ -1291,8 +1298,9 @@ dialog.oop-dialog::backdrop {
 
 .concept-card p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--ink-600);
+  line-height: var(--line-text);
 }
 
 .concept-card .where {
@@ -1300,6 +1308,32 @@ dialog.oop-dialog::backdrop {
   font-size: 0.7rem;
   color: var(--olive-700);
   font-weight: 700;
+}
+
+.code-block--compact {
+  font-size: 0.66rem;
+  margin: 0.55rem 0 0;
+  padding: 0.55rem 0.65rem;
+}
+
+.versus-list {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--ink-600);
+  line-height: var(--line-text);
+}
+
+.versus-list li strong {
+  color: var(--olive-700);
+}
+
+.versus-list li em {
+  color: var(--ink-500);
+  font-size: 0.78rem;
 }
 
 .tag-list {

@@ -29,8 +29,9 @@
 .section-intro {
   margin: 0.5rem 0 0;
   color: var(--ink-600);
-  font-size: 0.86rem;
-  max-width: 90ch;
+  font-size: 0.9rem;
+  max-width: var(--measure);
+  line-height: var(--line-text);
 }
 
 .live-list {
@@ -448,9 +449,10 @@
 
 .oop-lesson-copy {
   margin: 0.45rem 0 0;
-  color: var(--ink-500);
-  font-size: 0.73rem;
-  line-height: 1.55;
+  color: var(--ink-600);
+  font-size: 0.78rem;
+  line-height: var(--line-text);
+  max-width: var(--measure);
 }
 
 .oop-code {
