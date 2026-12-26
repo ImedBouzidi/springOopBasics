@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:military}?sslmode=${DB_SSLMODE:require}}
+    username: ${DB_USER:military}
+    password: ${DB_PASSWORD:military}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+
+app:
+  seed:
+    enabled: false
+  security:
+    demo-users:
+      enabled: false
+    jwt:
+      secret: ${JWT_SECRET}

@@ -1,0 +1,14 @@
+# Frontend build context exclusions
+node_modules/
+dist/
+.angular/
+.vscode/
+*.md
+*.json
+!angular.json
+!package.json
+!package-lock.json
+!tsconfig*.json
+!proxy.conf.json
+.env*
+.editorconfig

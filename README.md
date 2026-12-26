@@ -455,6 +455,30 @@ mvn spring-boot:run
 | `postgres` | PostgreSQL | `update` | actif (`APP_SEED_ENABLED=false` pour couper) |
 | `prod` | PostgreSQL | `update` | désactivé |
 
+### Configuration de production (Render et Docker Compose)
+
+Le backend charge automatiquement `application-prod.yml` quand `SPRING_PROFILES_ACTIVE=prod`.
+`docker-compose.prod.yml` construit les images Docker Hub et démarre PostgreSQL localement;
+`backend/.env.prod` configure le backend, `postgres/.env.prod` initialise PostgreSQL, et
+`frontend/.env.prod` donne à Nginx l’URL interne du backend. Les fichiers réels sont ignorés par
+Git et les contextes Docker. Des modèles sans secrets sont disponibles dans les fichiers
+`.env.prod.example` correspondants.
+
+Pour construire puis pousser les images :
+
+```bash
+docker compose -f docker-compose.prod.yml build
+docker compose -f docker-compose.prod.yml push backend frontend
+```
+
+Le hostname interne PostgreSQL Render ne fonctionne que depuis un service Render dans la même
+région. Dans Render, `render.yaml` configure l’hostname interne en région Frankfurt; renseignez
+`DB_USER` et `DB_PASSWORD` dans les paramètres du service backend. Le frontend ne reçoit que
+`API_BASE_URL`, jamais les identifiants PostgreSQL.
+Vous pouvez aussi fournir directement `DB_URL` avec une URL JDBC au format
+`jdbc:postgresql://HOST:5432/DATABASE?sslmode=require`; cette variable est prioritaire sur
+`DB_HOST`, `DB_PORT` et `DB_NAME`.
+
 En vraie production, on utiliserait plutôt **Flyway** ou **Liquibase** pour versionner le schéma,
 et les identifiants/mots de passe viendraient de variables d’environnement ou d’un coffre-fort.
 Le secret JWT se surcharge avec `JWT_SECRET` (clé Base64 de 256 bits minimum).

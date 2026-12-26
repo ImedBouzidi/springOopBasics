@@ -1,33 +1,20 @@
-# Git
+# Root build context exclusions
 .git/
 .gitignore
 .github/
-
-# IDE
 .idea/
 .vscode/
 *.iml
 *.ipr
 *.iws
-
-# Build outputs (regenerated during docker build)
-backend/target/
-frontend/dist/
-frontend/node_modules/
-
-# Logs
 logs/
-
-# Docs / assets not needed in image
-docs/
 *.jpeg
 *.jpg
 *.png
 *.svg
-
-# Local env
 .env
 
-# Cache
-**/node_modules/
-**/target/
+# Per-service outputs (ignored by their own .dockerignore)
+backend/target/
+frontend/dist/
+frontend/node_modules/

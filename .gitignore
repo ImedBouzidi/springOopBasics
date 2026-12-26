@@ -29,3 +29,8 @@ logs/
 # Données locales
 *.mv.db
 *.trace.db
+
+# Local production environment files
+/backend/.env.prod
+/frontend/.env.prod
+/postgres/.env.prod

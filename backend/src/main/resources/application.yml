@@ -61,28 +61,6 @@ logging:
     org.springframework.security: INFO
 
 ---
-spring:
-  config:
-    activate:
-      on-profile: prod
-  datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/military}
-    username: ${DB_USER:military}
-    password: ${DB_PASSWORD:military}
-    driver-class-name: org.postgresql.Driver
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: false
-  h2:
-    console:
-      enabled: false
-
-app:
-  seed:
-    enabled: false
-
----
 # ---------------------------------------------------------------------------
 # Profil PostgreSQL (docker compose fourni à la racine).
 #   SPRING_PROFILES_ACTIVE=postgres ./manage.sh start --postgres
