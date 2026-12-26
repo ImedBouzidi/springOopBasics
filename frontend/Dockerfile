@@ -30,6 +30,10 @@ RUN npm run build
 FROM nginx:1.27-alpine
 WORKDIR /usr/share/nginx/html
 
+# Defaults for local Docker runs; Render-provided values override these.
+ENV PORT=80 \
+    API_BASE_URL=http://localhost:8080
+
 # envsubst is needed to inject runtime env vars into nginx.conf
 RUN apk add --no-cache gettext
 
