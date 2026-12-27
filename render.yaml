@@ -43,7 +43,7 @@ services:
     dockerContext: ./frontend
     envVars:
       - key: API_BASE_URL
-        value: https://military-backend.onrender.com
+        value: https://military-management-backend-latest-1.onrender.com
       - key: PORT
         value: 80
     autoDeploy: true
