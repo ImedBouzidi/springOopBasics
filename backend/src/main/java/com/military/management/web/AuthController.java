@@ -5,6 +5,7 @@ import com.military.management.dto.auth.LoginRequest;
 import com.military.management.dto.auth.UserResponse;
 import com.military.management.service.AuthService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -16,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Instant;
+
 /**
  * Endpoints d'authentification.
  *
@@ -24,19 +27,41 @@ import org.springframework.web.bind.annotation.RestController;
  *   <li>{@code POST /api/auth/logout} : authentifié, révoque le JWT courant ;</li>
  *   <li>{@code GET  /api/auth/me} : authentifié, renvoie le profil courant.</li>
  * </ul>
+ *
+ * <p>En mode démo ({@code app.security.demo-mode=true}), l'authentification est
+ * neutralisée : {@code /api/auth/me} renvoie un profil de démonstration et
+ * {@code /api/auth/login} délivre une session factice, sans vérifier de mot de
+ * passe.</p>
  */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final AuthService service;
+    private static final UserResponse DEMO_USER = new UserResponse(
+            0L, "demo", "Capitaine Démo", "ADMIN", "Administrateur"
+    );
+    private static final long DEMO_TTL_SECONDS = 28_800L;
 
-    public AuthController(AuthService service) {
+    private final AuthService service;
+    private final boolean demoMode;
+
+    public AuthController(AuthService service,
+                          @Value("${app.security.demo-mode:false}") boolean demoMode) {
         this.service = service;
+        this.demoMode = demoMode;
     }
 
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
+        if (demoMode) {
+            return new AuthResponse(
+                    "demo-mode",
+                    "Bearer",
+                    DEMO_TTL_SECONDS,
+                    Instant.now().plusSeconds(DEMO_TTL_SECONDS),
+                    DEMO_USER
+            );
+        }
         return service.login(request);
     }
 
@@ -47,13 +72,16 @@ public class AuthController {
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@AuthenticationPrincipal Jwt jwt) {
-        if (jwt != null) {
+        if (!demoMode && jwt != null) {
             service.logout(jwt.getId(), jwt.getExpiresAt());
         }
     }
 
     @GetMapping("/me")
     public UserResponse me(Authentication authentication) {
+        if (demoMode) {
+            return DEMO_USER;
+        }
         return service.currentUser(authentication.getName());
     }
 }

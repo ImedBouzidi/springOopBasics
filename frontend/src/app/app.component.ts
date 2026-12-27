@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { environment } from '../environments/environment';
 import { AuthService } from './core/services/auth.service';
 import { ExecutionWorkflowComponent } from './shared/workflow/execution-workflow.component';
 import { WorkflowService } from './shared/workflow/workflow.service';
@@ -23,6 +24,7 @@ interface NavItem {
 export class AppComponent {
   readonly auth = inject(AuthService);
   readonly workflow = inject(WorkflowService);
+  readonly demoMode = environment.demoMode;
   private readonly router = inject(Router);
 
   readonly menuOpen = signal(false);

@@ -58,7 +58,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    RestAuthenticationEntryPoint entryPoint,
                                                    RestAccessDeniedHandler accessDeniedHandler,
-                                                   JwtAuthenticationConverter jwtAuthenticationConverter)
+                                                   JwtAuthenticationConverter jwtAuthenticationConverter,
+                                                   @Value("${app.security.demo-mode:false}") boolean demoMode)
             throws Exception {
         http
                 // API REST sans formulaire : le CSRF n'a pas de sens ici (pas de cookie de session).
@@ -67,16 +68,23 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // La console H2 utilise des iframes : on autorise same-origin.
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
-                .authorizeHttpRequests(auth -> auth
-                        .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .authorizeHttpRequests(auth -> {
+                    auth.dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
+                            .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                            // Sonde de santé publique (Render health check).
+                            .requestMatchers("/api/health").permitAll()
+                            // Console H2 de développement.
+                            .requestMatchers("/h2-console/**").permitAll();
+                    if (demoMode) {
+                        // Mode démo : toutes les routes sont ouvertes, sans compte ni jeton.
+                        auth.anyRequest().permitAll();
+                    } else {
                         // Seul le login est public.
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                        // Console H2 de développement.
-                        .requestMatchers("/h2-console/**").permitAll()
-                        .requestMatchers("/api/**").authenticated()
-                        .anyRequest().permitAll()
-                )
+                        auth.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                                .requestMatchers("/api/**").authenticated()
+                                .anyRequest().permitAll();
+                    }
+                })
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter))
                         .authenticationEntryPoint(entryPoint)

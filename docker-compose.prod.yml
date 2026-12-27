@@ -1,34 +1,28 @@
+# ============================================================================
+# Military Management — image Docker Hub pour la VERSION DÉMO
+#
+#   docker compose -f docker-compose.prod.yml up --build
+#   docker compose -f docker-compose.prod.yml build
+#   docker compose -f docker-compose.prod.yml push backend frontend
+#
+# Backend en profil "demo" (H2 en mémoire + données de démo, /api/** ouvert).
+# Frontend construit en production = mode démo (accès direct au dashboard).
+# Aucune base PostgreSQL ni fichier .env n'est requis.
+#
+# Sur Render, render.yaml construit directement les Dockerfiles du dépôt :
+# un simple git push sur main déclenche le déploiement (pas besoin de pousser
+# d'image Docker Hub), sauf si vos services Render utilisent ces images.
+# ============================================================================
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: military-postgres-prod
-    env_file:
-      - ./postgres/.env.prod
-    volumes:
-      - military-prod-pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    restart: unless-stopped
-
   backend:
     image: imedbennington/military-management-backend:latest
     build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: military-backend-prod
-    env_file:
-      - ./backend/.env.prod
     environment:
-      SPRING_PROFILES_ACTIVE: prod
+      SPRING_PROFILES_ACTIVE: demo
       SERVER_PORT: 8080
-      DB_HOST: postgres
-      DB_SSLMODE: disable
-    depends_on:
-      postgres:
-        condition: service_healthy
     ports:
       - "8080:8080"
     restart: unless-stopped
@@ -39,14 +33,11 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: military-frontend-prod
-    env_file:
-      - ./frontend/.env.prod
+    environment:
+      API_BASE_URL: http://backend:8080
+      PORT: 80
     depends_on:
-      backend:
-        condition: service_started
+      - backend
     ports:
       - "4200:80"
     restart: unless-stopped
-
-volumes:
-  military-prod-pgdata:

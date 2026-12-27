@@ -45,6 +45,9 @@ app:
   cors:
     allowed-origins: "${APP_CORS_ALLOWED_ORIGINS:http://localhost:4200}"
   security:
+    # Mode démo : aucune authentification requise sur /api/** (activé par le
+    # profil "demo" ou DEMO_MODE=true). À laisser false hors démonstration.
+    demo-mode: ${DEMO_MODE:false}
     # Comptes de démonstration admin / officier créés au démarrage.
     demo-users:
       enabled: true

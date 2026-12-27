@@ -27,6 +27,9 @@
         <p>Java 17 · Spring Boot 4</p>
         <p>JPA / Hibernate · Angular 19</p>
         <p class="sidebar__muted">Démonstrateur pédagogique</p>
+        @if (demoMode) {
+          <p class="sidebar__muted">Mode démo · accès sans authentification</p>
+        }
       </div>
     </aside>
 
@@ -52,10 +55,14 @@
               <span class="user-chip__name">{{ auth.user()?.displayName }}</span>
               <span class="user-chip__role">{{ auth.user()?.roleLabel }}</span>
             </span>
-            <button type="button" class="btn btn--sm user-chip__logout"
-                    [disabled]="loggingOut()" (click)="logout()">
-              {{ loggingOut() ? '…' : 'Déconnexion' }}
-            </button>
+            @if (demoMode) {
+              <span class="user-chip__role">Mode démo</span>
+            } @else {
+              <button type="button" class="btn btn--sm user-chip__logout"
+                      [disabled]="loggingOut()" (click)="logout()">
+                {{ loggingOut() ? '…' : 'Déconnexion' }}
+              </button>
+            }
           </div>
         </div>
       </header>

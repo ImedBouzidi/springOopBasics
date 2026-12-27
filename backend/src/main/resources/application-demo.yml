@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# Profil "demo" : version de démonstration sans authentification.
+#   SPRING_PROFILES_ACTIVE=demo
+#   • H2 en mémoire (aucune base externe requise)
+#   • jeu de données de démonstration chargé au démarrage
+#   • toutes les routes /api/** sont ouvertes (pas de login ni de JWT)
+# ---------------------------------------------------------------------------
+spring:
+  datasource:
+    url: jdbc:h2:mem:military;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: false
+
+app:
+  seed:
+    enabled: true
+  security:
+    demo-mode: true
+    demo-users:
+      enabled: true

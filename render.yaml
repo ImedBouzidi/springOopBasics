@@ -1,15 +1,19 @@
 # ============================================================================
-# Render.com deployment specification
+# Render.com deployment specification — VERSION DÉMONSTRATION (sans auth)
 #
-# Deploys Military Management as:
-#   • 1 Web Service (Docker) — Spring Boot backend
-#   • 1 Web Service (Docker) — Angular frontend (nginx)
-#   • 1 existing Render-managed PostgreSQL database
+# Déploie Military Management en 2 Web Services Docker :
+#   • 1 backend Spring Boot en profil "demo" : H2 en mémoire + données de démo,
+#     aucune base PostgreSQL requise, toutes les routes /api/** ouvertes
+#     (pas de login, pas de JWT).
+#   • 1 frontend Angular (nginx) construit en mode démo : accès direct au
+#     tableau de bord, aucune redirection vers /login.
 #
-# Steps:
-#   1. Push this repo to GitHub
-#   2. In Render: "Blueprint" → connect this repo → click "Apply"
-#   3. Set DB_USER and DB_PASSWORD when prompted; the database is not created by this blueprint
+# IMPORTANT pour le frontend :
+#   API_BASE_URL doit contenir l'URL publique RÉELLE du service backend
+#   (ex. https://military-backend.onrender.com ou
+#   https://<nom-reel-du-backend>.onrender.com). Si Render a ajouté un suffixe
+#   au nom du service backend, reportez ici l'URL affichée dans le dashboard.
+#   C'est la cause du 502 Bad Gateway sur /api/... quand elle ne correspond pas.
 # ============================================================================
 
 services:
@@ -22,26 +26,12 @@ services:
     dockerContext: ./backend
     envVars:
       - key: SPRING_PROFILES_ACTIVE
-        value: prod
+        value: demo
       - key: SERVER_PORT
         value: 8080
-      - key: DB_HOST
-        value: dpg-dcnaptt9fdbs73ddn1r0-a
-      - key: DB_PORT
-        value: "5432"
-      - key: DB_NAME
-        value: oopmilitairy
-      - key: DB_SSLMODE
-        value: require
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: JWT_SECRET
-        generateValue: true
       - key: APP_CORS_ALLOWED_ORIGINS
         value: https://military-management-frontend-latest-1.onrender.com
-    healthCheckPath: /api/auth/me
+    healthCheckPath: /api/health
     autoDeploy: true
 
   - type: web
